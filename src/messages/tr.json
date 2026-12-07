@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "description": "Geliştirdiğimiz ürünler, mühendislik notlarımız ve şirketten haberler."
+  },
+  "navigation": {
+    "label": "Ana menü",
+    "projects": "Projeler",
+    "blog": "Blog",
+    "news": "Haberler",
+    "about": "Hakkımızda",
+    "contact": "İletişim",
+    "home": "Ana sayfa",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "skipToContent": "İçeriğe geç"
+  },
+  "language": {
+    "label": "Dil seçimi",
+    "tr": "Türkçe",
+    "en": "English"
+  },
+  "footer": {
+    "rights": "Tüm hakları saklıdır."
+  },
+  "home": {
+    "eyebrow": "Yazılım ve ürün geliştirme",
+    "titleLines": {
+      "first": "Yazılımı,",
+      "second": "ölçeğe göre",
+      "third": "inşa ediyoruz."
+    },
+    "lead": "Ekiplerin her gün kullandığı ürünleri tasarlıyor, geliştiriyor ve yıllarca ayakta tutuyoruz.",
+    "primaryAction": "Projeleri incele",
+    "secondaryAction": "Bize ulaşın"
+  },
+  "notFound": {
+    "eyebrow": "404",
+    "title": "Aradığınız sayfa bulunamadı.",
+    "description": "Adres değişmiş veya sayfa kaldırılmış olabilir.",
+    "action": "Ana sayfaya dön"
+  }
+}

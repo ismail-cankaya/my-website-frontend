@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "description": "Our products, engineering notes and company news."
+  },
+  "navigation": {
+    "label": "Main menu",
+    "projects": "Projects",
+    "blog": "Blog",
+    "news": "News",
+    "about": "About",
+    "contact": "Contact",
+    "home": "Home",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content"
+  },
+  "language": {
+    "label": "Language",
+    "tr": "Türkçe",
+    "en": "English"
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  },
+  "home": {
+    "eyebrow": "Software and product engineering",
+    "titleLines": {
+      "first": "We build",
+      "second": "software",
+      "third": "at scale."
+    },
+    "lead": "We design, build and maintain the products teams rely on every day, for years.",
+    "primaryAction": "Explore projects",
+    "secondaryAction": "Contact us"
+  },
+  "notFound": {
+    "eyebrow": "404",
+    "title": "We couldn't find that page.",
+    "description": "The address may have changed or the page may have been removed.",
+    "action": "Back to home"
+  }
+}

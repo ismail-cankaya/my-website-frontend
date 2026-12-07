@@ -1,0 +1,22 @@
+/* The outer span is the mask: whatever is below its bottom edge is hidden. */
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em; /* room for descenders like g, ş, ç */
+}
+
+.text {
+  display: block;
+  animation: rise var(--duration-line) var(--ease-out) both;
+  animation-delay: calc(200ms + var(--line-index) * 120ms);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}

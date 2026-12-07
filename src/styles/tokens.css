@@ -1,0 +1,92 @@
+/*
+ * Design tokens: every number and color of the design lives here.
+ * Values: my-website-docs/design/tokens.md and decisions/002-color-palette.md
+ *
+ * Layer 1 (this file): raw palette + scales. Components never use --palette-* directly;
+ * they use the semantic --color-* tokens from themes.css.
+ */
+:root {
+  /* Raw palette */
+  --palette-navy-900: #0f1b2b;
+  --palette-navy-800: #16253a;
+  --palette-navy-700: #1e304a;
+  --palette-navy-600: #27395a;
+  --palette-navy-border: #24324a;
+  --palette-navy-border-raised: #2a3b57;
+  --palette-sand-100: #faf9f5;
+  --palette-sand-200: #f4f2ec;
+  --palette-sand-300: #e7e3d9;
+  --palette-sand-border: #dcd8cd;
+  --palette-ink-muted: #5a6573;
+  --palette-paper: #f1efe9;
+  --palette-paper-muted: #a3adba;
+  --palette-cobalt-500: #2b5ce6;
+  --palette-cobalt-600: #1f4fd1;
+  --palette-cobalt-300: #7fa2f5;
+  --palette-button-text: #f7f6f2;
+  --palette-green-dark: #1e7a4c;
+  --palette-green-light: #5fc08e;
+  --palette-amber-dark: #965a00;
+  --palette-amber-light: #e0a44a;
+  --palette-red-dark: #bc3328;
+  --palette-red-light: #f08a80;
+
+  /* Buttons look the same on every theme */
+  --color-button: var(--palette-cobalt-500);
+  --color-button-hover: var(--palette-cobalt-600);
+  --color-button-text: var(--palette-button-text);
+
+  /* Fonts (--font-instrument-sans and --font-jetbrains-mono come from next/font in fonts.ts) */
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Type scale: mobile value -> desktop value */
+  --text-display: clamp(3rem, 6.1vw, 5.5rem);
+  --text-h1: clamp(2.5rem, 4.45vw, 4rem);
+  --text-h2: clamp(2rem, 3.33vw, 3rem);
+  --text-h3: clamp(1.5rem, 2.22vw, 2rem);
+  --text-h4: clamp(1.25rem, 1.67vw, 1.5rem);
+  --text-lead: clamp(1.125rem, 1.46vw, 1.3125rem);
+  --text-body: clamp(1rem, 1.18vw, 1.0625rem);
+  --text-article: clamp(1.0625rem, 1.32vw, 1.1875rem);
+  --text-small: clamp(0.875rem, 1.04vw, 0.9375rem);
+  --text-caption: clamp(0.75rem, 0.9vw, 0.8125rem);
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-11: 160px;
+  --space-section: clamp(64px, 8.9vw, 128px);
+
+  /* Grid */
+  --content-width: 1280px;
+  --gutter: 24px;
+  --page-margin: clamp(20px, 5.6vw, 80px);
+  --header-height: 72px;
+  --header-height-compact: 56px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-panel: 32px;
+  --radius-pill: 999px;
+
+  /* Motion (decisions/006-motion.md) */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 450ms;
+  --duration-reveal: 800ms;
+  --duration-line: 1100ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --stagger: 80ms;
+}
