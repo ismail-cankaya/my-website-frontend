@@ -1,0 +1,21 @@
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: calc(100dvh - var(--header-height));
+  padding-block: var(--space-section);
+}
+
+.title {
+  margin-top: var(--space-5);
+}
+
+.lead {
+  margin-top: var(--space-6);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-7);
+}
