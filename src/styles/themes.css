@@ -1,0 +1,68 @@
+/*
+ * Layer 2: semantic color tokens. Components only use these names
+ * (--color-background, --color-text...). Each theme maps them to palette colors.
+ *
+ * Page themes (decisions/005-page-themes.md):
+ *   [data-theme="navy"]  marketing pages
+ *   [data-theme="sand"]  article pages and admin
+ * Panels re-declare the same names locally, so everything inside a panel adapts.
+ */
+[data-theme="navy"],
+.panel-navy {
+  --color-background: var(--palette-navy-900);
+  --color-text: var(--palette-paper);
+  --color-text-muted: var(--palette-paper-muted);
+  --color-border: var(--palette-navy-border);
+  --color-card: var(--palette-navy-800);
+  --color-card-strong: var(--palette-navy-700);
+  --color-accent: var(--palette-cobalt-300);
+  --color-success: var(--palette-green-light);
+  --color-warning: var(--palette-amber-light);
+  --color-error: var(--palette-red-light);
+}
+
+[data-theme="sand"],
+.panel-sand {
+  --color-background: var(--palette-sand-200);
+  --color-text: var(--palette-navy-900);
+  --color-text-muted: var(--palette-ink-muted);
+  --color-border: var(--palette-sand-border);
+  --color-card: var(--palette-sand-100);
+  --color-card-strong: var(--palette-sand-300);
+  --color-accent: var(--palette-cobalt-600);
+  --color-success: var(--palette-green-dark);
+  --color-warning: var(--palette-amber-dark);
+  --color-error: var(--palette-red-dark);
+}
+
+/* One step lighter than the navy page: depth without a new background */
+.panel-raised {
+  --color-background: var(--palette-navy-800);
+  --color-text: var(--palette-paper);
+  --color-text-muted: var(--palette-paper-muted);
+  --color-border: var(--palette-navy-border-raised);
+  --color-card: var(--palette-navy-700);
+  --color-card-strong: var(--palette-navy-600);
+  --color-accent: var(--palette-cobalt-300);
+  --color-success: var(--palette-green-light);
+  --color-warning: var(--palette-amber-light);
+  --color-error: var(--palette-red-light);
+}
+
+/* Elements that declare a theme also paint it */
+[data-theme],
+.panel-navy,
+.panel-sand,
+.panel-raised {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+/* The area outside the page (overscroll on phones) matches the page theme */
+html:has([data-theme="navy"]) {
+  background-color: var(--palette-navy-900);
+}
+
+html:has([data-theme="sand"]) {
+  background-color: var(--palette-sand-200);
+}
