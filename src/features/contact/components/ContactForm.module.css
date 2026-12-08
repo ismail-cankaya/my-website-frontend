@@ -1,0 +1,45 @@
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* Name and email side by side on wide screens */
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+/* Moved off screen instead of display: none, which some bots detect */
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.status:empty {
+  display: none;
+}
+
+.status[data-status="success"] {
+  color: var(--color-success);
+}
+
+.status[data-status="error"] {
+  color: var(--color-error);
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
