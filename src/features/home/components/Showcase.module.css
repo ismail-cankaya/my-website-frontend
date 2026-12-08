@@ -1,0 +1,8 @@
+.showcase {
+  padding-block: var(--space-section);
+}
+
+.frame {
+  max-width: 1200px;
+  margin-inline: auto;
+}
