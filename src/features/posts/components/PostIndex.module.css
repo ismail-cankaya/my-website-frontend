@@ -1,0 +1,7 @@
+.section {
+  padding-bottom: var(--space-section);
+}
+
+.list {
+  margin-top: var(--space-section);
+}

@@ -7,6 +7,7 @@ import { Showcase } from "@/features/home/components/Showcase";
 import { Statement } from "@/features/home/components/Statement";
 import { Stats } from "@/features/home/components/Stats";
 import { Story } from "@/features/home/components/Story";
+import { LatestPosts } from "@/features/posts/components/LatestPosts";
 import { FeaturedProjects } from "@/features/projects/components/FeaturedProjects";
 import { buildAlternates } from "@/lib/i18n/alternates";
 
@@ -17,7 +18,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // Home page. Pages stay thin: they only put sections in order.
-// The latest posts section joins in Phase 3b.
 export default function HomePage() {
   return (
     <>
@@ -27,6 +27,7 @@ export default function HomePage() {
       <Showcase />
       <Story />
       <FeaturedProjects />
+      <LatestPosts />
       <ClosingCta />
     </>
   );
