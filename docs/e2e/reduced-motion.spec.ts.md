@@ -1,6 +1,6 @@
 # `e2e/reduced-motion.spec.ts`
 
-> **Özet:** "Hareketi azalt" tercihi açık bir kullanıcı için başlığın animasyonsuz, anında ve tam görünür olduğunu doğrular.
+> **Özet:** "Hareketi azalt" tercihi açık bir kullanıcı için içeriğin animasyonsuz, anında ve tam görünür olduğunu doğrular: başlık, sayılar ve aydınlanan metin.
 
 ## Ne işe yarar?
 Karar 006'nın zorunlu kuralı: hareket hassasiyeti olan kullanıcılar için bütün animasyonlar kapanır. Bu test, kuralın ileride yanlışlıkla bozulmasını engeller (**regression test**).
@@ -9,16 +9,32 @@ Karar 006'nın zorunlu kuralı: hareket hassasiyeti olan kullanıcılar için b�
 ```ts
 test.use({ reducedMotion: "reduce" });
 ```
-Playwright tarayıcıya "kullanıcı işletim sisteminde hareketi azalttı" bilgisini verir; CSS'teki `@media (prefers-reduced-motion: reduce)` devreye girer.
+Playwright tarayıcıya "kullanıcı işletim sisteminde hareketi azalttı" bilgisini verir; CSS'teki `@media (prefers-reduced-motion: reduce)` ve Motion'ın `useReducedMotion` hook'u devreye girer.
 
 ```ts
 const transform = await firstLine.evaluate((element) => getComputedStyle(element).transform);
 expect(["none", "matrix(1, 0, 0, 1, 0, 0)"]).toContain(transform);
 ```
-Başlık satırının o anki `transform` değeri okunur. Animasyon kapalıysa satır zaten son konumundadır: `none` veya **birim matris** (hiç kaydırma yok). Animasyon çalışsaydı ilk anda `translateY(110%)` olurdu ve test kırılırdı.
+Başlık satırı zaten son konumundadır: `none` veya **birim matris**.
+
+```ts
+await expect(stats.locator("[aria-hidden='true']").last()).toHaveText("%99,9");
+await expect(statement).toHaveCSS("opacity", "1");
+```
+**Phase 3a:** Sayaç 0'dan saymaz, doğrudan son değeri gösterir; ifade metni sönük değil, tamamen görünürdür.
+
+```ts
+const misplaced = await page.locator("[data-motion]").evaluateAll((elements) =>
+  elements.map((element) => getComputedStyle(element))
+    .filter((style) => style.opacity !== "1" || style.transform !== "none").length,
+);
+expect(misplaced, path).toBe(0);
+```
+Sayfadaki **bütün** hareketli elementler tek seferde kontrol edilir: hiçbiri saydam ya da kaymış kalmamalı. Bu test Phase 3a'da bulunan bir hatayı korur: sunucunun yazdığı `opacity: 0` hareketi azaltan kullanıcılarda kalıyor ve içerik görünmüyordu (`src/components/motion/Reveal.tsx.md`). Not: Playwright'ın `toBeVisible()` kontrolü `opacity: 0` olan elementi **görünür** sayar; bu yüzden hesaplanmış stil doğrudan okunur.
 
 ## Kullanılan kavramlar
 - **Regression test**, **Media feature emulation**, **Computed style**
 
 ## Bağlantılı dosyalar
 - `src/styles/globals.css`, `src/components/motion/LineReveal.module.css`
+- `src/components/motion/CountUp.tsx`, `WordHighlight.tsx`
