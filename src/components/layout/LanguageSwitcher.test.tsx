@@ -4,27 +4,44 @@ import { describe, expect, it, vi } from "vitest";
 
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
-// Pretend the visitor is on /tr/projects.
+// Pretend the visitor is on /tr/projeler/gorev-takibi.
 vi.mock("next-intl", () => ({
   useLocale: () => "tr",
   useTranslations: () => (key: string) =>
     ({ label: "Dil seçimi", tr: "Türkçe", en: "English" })[key],
 }));
 
-// Simplified Link: builds "/<locale><href>" like the real one does.
+vi.mock("next/navigation", () => ({
+  useParams: () => ({ locale: "tr", slug: "gorev-takibi" }),
+}));
+
+type TestHref = { pathname: string; params: Record<string, string> };
+
+// Simplified Link: fills [slug] in the pathname and adds the locale, like the real one.
 vi.mock("@/lib/i18n/navigation", () => ({
-  usePathname: () => "/projects",
-  Link: ({ href, locale, ...rest }: ComponentProps<"a"> & { locale: string }) => (
-    <a href={`/${locale}${String(href)}`} {...rest} />
-  ),
+  usePathname: () => "/projects/[slug]",
+  Link: ({
+    href,
+    locale,
+    ...rest
+  }: Omit<ComponentProps<"a">, "href"> & {
+    href: TestHref;
+    locale: string;
+  }) => <a href={`/${locale}${href.pathname.replace("[slug]", href.params.slug)}`} {...rest} />,
 }));
 
 describe("LanguageSwitcher", () => {
   it("links to the same page in every language", () => {
     render(<LanguageSwitcher />);
 
-    expect(screen.getByRole("link", { name: "Türkçe" })).toHaveAttribute("href", "/tr/projects");
-    expect(screen.getByRole("link", { name: "English" })).toHaveAttribute("href", "/en/projects");
+    expect(screen.getByRole("link", { name: "Türkçe" })).toHaveAttribute(
+      "href",
+      "/tr/projects/gorev-takibi",
+    );
+    expect(screen.getByRole("link", { name: "English" })).toHaveAttribute(
+      "href",
+      "/en/projects/gorev-takibi",
+    );
   });
 
   it("marks only the current language", () => {
