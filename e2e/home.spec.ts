@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import { clickWhenSettled } from "./helpers";
+
 test.describe("home page", () => {
   test("shows every section in order", async ({ page }) => {
     await page.goto("/tr");
@@ -9,6 +11,7 @@ test.describe("home page", () => {
       "Ekiplerin bütün işi tek ekranda.",
       "Bir fikirden canlı ürüne",
       "Projeler",
+      "Son yazılar",
       "Birlikte bir şey inşa edelim.",
     ]);
   });
@@ -19,8 +22,19 @@ test.describe("home page", () => {
     const featured = page.getByRole("list", { name: "Projeler" });
     await expect(featured.getByRole("link")).toHaveCount(3);
 
-    await featured.getByRole("link").first().click();
+    await clickWhenSettled(featured.getByRole("link").first());
     await expect(page).toHaveURL(/\/tr\/projeler\/gorev-takibi$/);
+  });
+
+  test("lists the latest posts, blog and news mixed", async ({ page }) => {
+    await page.goto("/tr");
+
+    const latest = page.getByRole("list", { name: "Son yazılar" });
+    await expect(latest.getByRole("link")).toHaveCount(3);
+    await expect(latest).toContainText("Haber");
+
+    await clickWhenSettled(latest.getByRole("link").first());
+    await expect(page).toHaveURL(/\/tr\/blog\/monolitten-servislere-gecis$/);
   });
 
   test("numbers end on their final value", async ({ page }) => {
@@ -35,7 +49,15 @@ test.describe("home page", () => {
   test("nothing sticks out sideways on a phone", async ({ page, isMobile }) => {
     test.skip(!isMobile, "horizontal overflow is a small-screen problem");
 
-    for (const path of ["/tr", "/tr/projeler", "/tr/projeler/gorev-takibi"]) {
+    for (const path of [
+      "/tr",
+      "/tr/projeler",
+      "/tr/projeler/gorev-takibi",
+      "/tr/blog",
+      "/tr/blog/monolitten-servislere-gecis",
+      "/tr/hakkimizda",
+      "/tr/iletisim",
+    ]) {
       await page.goto(path);
       const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       const viewportWidth = page.viewportSize()?.width ?? 0;

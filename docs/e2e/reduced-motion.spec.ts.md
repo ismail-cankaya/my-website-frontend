@@ -30,7 +30,7 @@ const misplaced = await page.locator("[data-motion]").evaluateAll((elements) =>
 );
 expect(misplaced, path).toBe(0);
 ```
-Sayfadaki **bütün** hareketli elementler tek seferde kontrol edilir: hiçbiri saydam ya da kaymış kalmamalı. Bu test Phase 3a'da bulunan bir hatayı korur: sunucunun yazdığı `opacity: 0` hareketi azaltan kullanıcılarda kalıyor ve içerik görünmüyordu (`src/components/motion/Reveal.tsx.md`). Not: Playwright'ın `toBeVisible()` kontrolü `opacity: 0` olan elementi **görünür** sayar; bu yüzden hesaplanmış stil doğrudan okunur.
+Sayfadaki **bütün** hareketli elementler tek seferde kontrol edilir: hiçbiri saydam ya da kaymış kalmamalı. Bu test Phase 3a'da bulunan bir hatayı korur: sunucunun yazdığı `opacity: 0` hareketi azaltan kullanıcılarda kalıyor ve içerik görünmüyordu (`src/components/motion/Reveal.tsx.md`). Phase 3b'de kontrol edilen sayfalara makale ve hakkımızda eklendi. Makaledeki okuma çizgisi bilerek `data-motion` taşımaz (`ReadingProgress.tsx.md`), bu yüzden bu kontrole girmez. Not: Playwright'ın `toBeVisible()` kontrolü `opacity: 0` olan elementi **görünür** sayar; bu yüzden hesaplanmış stil doğrudan okunur.
 
 ## Kullanılan kavramlar
 - **Regression test**, **Media feature emulation**, **Computed style**

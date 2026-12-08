@@ -25,7 +25,12 @@ test.describe("reduced motion", () => {
   });
 
   test("nothing moved by JavaScript stays hidden or shifted", async ({ page }) => {
-    for (const path of ["/tr", "/tr/projeler/gorev-takibi"]) {
+    for (const path of [
+      "/tr",
+      "/tr/projeler/gorev-takibi",
+      "/tr/blog/monolitten-servislere-gecis",
+      "/tr/hakkimizda",
+    ]) {
       await page.goto(path);
 
       // The server renders the same markup for everyone (it cannot know the preference);
