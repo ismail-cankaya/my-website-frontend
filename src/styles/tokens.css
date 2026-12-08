@@ -80,6 +80,9 @@
   --radius-panel: 32px;
   --radius-pill: 999px;
 
+  /* Shadow: only for cards lifted on hover */
+  --shadow-lifted: 0 24px 48px -24px rgb(5 10 18 / 0.55);
+
   /* Motion (decisions/006-motion.md) */
   --duration-fast: 150ms;
   --duration-base: 250ms;

@@ -1,0 +1,207 @@
+.mock {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-card);
+}
+
+/* Window bar with three dots */
+.bar {
+  display: flex;
+  gap: 6px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-card-strong);
+}
+
+.body {
+  flex: 1;
+  padding: 20px;
+}
+
+/* Sizes */
+.default .body {
+  min-height: 240px;
+}
+
+/* flex: none, because "flex: 1" would ignore the fixed height and grow with the content */
+.small .body {
+  flex: none;
+  height: 140px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+}
+
+/* Placeholder text lines */
+.sidebar b,
+.list b {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background-color: var(--color-card-strong);
+}
+
+.title {
+  width: 40%;
+  height: 22px;
+  border-radius: 6px;
+  background-color: var(--color-text);
+  opacity: 0.85;
+}
+
+/* Dashboard: sidebar + title + three cards + chart */
+.body.dashboard {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+  min-height: 520px;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sidebar b:first-child {
+  width: 60%;
+  height: 16px;
+  background-color: var(--color-text);
+  opacity: 0.85;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.cards div {
+  height: 96px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-card-strong);
+}
+
+.chart {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  align-items: flex-end;
+  min-height: 120px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-card-strong);
+}
+
+.chart span {
+  flex: 1;
+  height: var(--bar-height);
+  border-radius: 4px;
+  background-color: var(--color-text-muted);
+  opacity: 0.35;
+}
+
+.chartBody {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* List: lines of two lengths */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.list b:nth-child(odd) {
+  width: 85%;
+}
+
+.list b:nth-child(even) {
+  width: 60%;
+}
+
+/* Grid: four tiles */
+.grid {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.grid div {
+  min-height: 48px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-card-strong);
+}
+
+/* Small dashboards (cards) keep the 140px height: narrower sidebar, smaller boxes */
+.small .body.dashboard {
+  grid-template-columns: 30% 1fr;
+  gap: 12px;
+  min-height: 0;
+}
+
+.small .main {
+  gap: 12px;
+}
+
+.small .cards {
+  gap: 8px;
+}
+
+.small .cards div {
+  height: 40px;
+}
+
+.small .chart {
+  min-height: 0;
+  padding: 8px;
+  gap: 4px;
+}
+
+/* Code: terminal output */
+.code {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  /* Keep "--" as two characters instead of the font's long-dash ligature */
+  font-variant-ligatures: none;
+}
+
+.code code:first-child {
+  color: var(--color-text);
+}
+
+@media (max-width: 768px) {
+  .body.dashboard {
+    grid-template-columns: 1fr;
+    min-height: 320px;
+  }
+
+  .sidebar {
+    display: none;
+  }
+}
