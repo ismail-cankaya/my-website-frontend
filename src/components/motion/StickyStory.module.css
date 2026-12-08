@@ -1,0 +1,73 @@
+.story {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-9);
+}
+
+/* The visual column stays in place while the steps scroll past it */
+.visual {
+  position: sticky;
+  top: 15vh;
+  display: flex;
+  align-items: center;
+  height: 70vh;
+}
+
+.screens {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.96) translateY(16px);
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-reveal) var(--ease-out);
+}
+
+.screen[data-active] {
+  opacity: 1;
+  transform: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+  min-height: 80vh;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+/* Only once JavaScript runs: steps that are not active are dimmed */
+.story[data-enhanced] .step:not([data-active]) {
+  opacity: 0.25;
+}
+
+/* Phones: sticking would cover the text, so the visual sits above the steps */
+@media (max-width: 768px) {
+  .story {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .visual {
+    position: relative;
+    top: auto;
+    height: auto;
+    margin-bottom: var(--space-4);
+  }
+
+  .step {
+    min-height: auto;
+    padding-block: var(--space-6);
+  }
+
+  .story[data-enhanced] .step:not([data-active]) {
+    opacity: 1;
+  }
+}

@@ -36,10 +36,18 @@ Gözle görünmeyen ama ekran okuyucunun okuduğu metin. "İçeriğe geç" bağl
 ```
 İşletim sisteminde "hareketi azalt" seçen kullanıcılar (hareket hassasiyeti, baş dönmesi) için bütün CSS animasyonları kapanır. Öğeler doğrudan son hallerinde görünür. Karar 006'nın zorunlu kuralıdır. `!important` burada bilinçlidir: bu kural her bileşen stilini ezmelidir.
 
+```css
+@media (prefers-reduced-motion: reduce) {
+  [data-motion] { opacity: 1 !important; transform: none !important; }
+}
+```
+**Phase 3a:** JavaScript ile hareket eden elementler (Motion) `data-motion` niteliği taşır. Motion bu elementlere satır içi stil yazar (`style="opacity:0"`); stylesheet'teki `!important` satır içi stilden güçlüdür ve elementi son haline koyar. Sunucu ziyaretçinin hareket tercihini bilemediği için bileşenler herkese aynı HTML'i çizer; ayarı tarayıcıda bu kural uygular. Ayrıntı: `src/components/motion/Reveal.tsx.md`.
+
 ## Kullanılan kavramlar
 - **CSS reset**, **Cascade order**
 - **Accessibility (a11y):** odak halkası, ekran okuyucu metni, hareket tercihi
 - **Media queries:** kullanıcı/cihaz özelliğine göre stil
+- **Specificity ve `!important`:** satır içi stili ezmenin tek yolu
 
 ## Bağlantılı dosyalar
 - `src/app/[locale]/layout.tsx`: bu dosyayı yükler
