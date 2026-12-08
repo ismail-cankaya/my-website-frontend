@@ -92,4 +92,15 @@ pre {
     transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
+
+  /*
+   * Elements moved by JavaScript (Motion) carry data-motion.
+   * The server cannot know the visitor's preference, so these elements are rendered
+   * the same way for everyone; this rule cancels their motion afterwards.
+   * !important wins over the inline styles Motion writes.
+   */
+  [data-motion] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

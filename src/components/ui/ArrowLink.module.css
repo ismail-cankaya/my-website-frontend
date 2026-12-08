@@ -1,0 +1,31 @@
+.link {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.link:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* The back link is quieter: muted text, arrow moves left */
+.back {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-weight: 400;
+}
+
+.back:hover {
+  color: var(--color-text);
+}
+
+.back:hover .arrow {
+  transform: translateX(-4px);
+}

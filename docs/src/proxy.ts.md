@@ -1,36 +1,33 @@
 # `src/proxy.ts`
 
-> **Özet:** Her sayfa isteğinden önce çalışan kod. Ziyaretçi `/` adresine geldiğinde onu tarayıcı diline göre `/tr` veya `/en` adresine yönlendirir.
+> **Özet:** Her sayfa isteğinden önce çalışan kapı görevlisi. Dili olmayan adresi dil ön ekine yönlendirir (`/` → `/tr`) ve dile göre yazılmış adresi doğru klasöre bağlar (`/tr/projeler` → `projects` klasörü).
 
 ## Ne işe yarar?
-Sitedeki her sayfa bir dil ön ekiyle başlar (`/tr/projects`, `/en/projects`). Ziyaretçi dil belirtmeden geldiğinde hangi dile gideceğine bu dosya karar verir. Next.js 16'da bu dosyanın adı **Proxy**'dir; eski sürümlerde `middleware.ts` deniyordu.
-
-## Nasıl çalışır? (adım adım)
-1. Tarayıcı bir adres ister, ör. `/`.
-2. Next.js isteği sayfaya ulaşmadan önce `proxy.ts`'e verir.
-3. next-intl şu sırayla dil seçer: önce adresteki dil, sonra daha önce seçilmiş dil çerezi (`NEXT_LOCALE`), sonra tarayıcının `Accept-Language` başlığı, en son varsayılan dil `tr`.
-4. Gerekirse `/tr` adresine yönlendirir (HTTP 307).
-5. Adres dil içermiyorsa ama başka bir yol varsa (ör. `/hakkimizda`), başına dil eklenir: `/tr/hakkimizda`.
+Next.js 16'da `middleware.ts`'in yeni adı **Proxy**'dir. İstek sayfaya ulaşmadan önce burada işlenir. Bu dosya yalnızca next-intl'in hazır proxy'sini `routing` ayarıyla kurar:
+- `/` → tarayıcı diline veya kayıtlı çereze göre `/tr` ya da `/en` (307 yönlendirme).
+- `/tr/projeler` → içeride `/tr/projects` sayfası (rewrite, adres değişmez).
+- `/tr/projects` → `/tr/projeler` (yanlış dildeki adres düzeltilir).
 
 ## Kod üzerinden açıklama
 ```ts
 export default createProxy(routing);
 ```
-Bütün mantığı next-intl sağlar. Biz yalnızca dil ayarlarını (`routing`) veririz. Kendi yönlendirme kodumuzu yazmıyoruz, çünkü dil seçimi (çerez, başlık, öncelik sırası) hata yapmaya açık bir iştir.
+Kuralların tamamı `routing.ts`'ten gelir; bu dosyada kural yazılmaz.
 
 ```ts
 matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
 ```
-Bu bir **düzenli ifade (regex)**. Anlamı: "api, _next, _vercel ile başlamayan ve içinde nokta olmayan bütün yollar". Böylece `/favicon.ico`, `/robots.txt` veya Next.js'in kendi dosyaları (`/_next/...`) yönlendirmeye takılmaz. `(?!...)` "şununla başlamıyorsa" demektir (negative lookahead).
+Proxy'nin hangi adreslerde çalışacağını söyleyen düzenli ifade (regex). `(?!...)` bir **negative lookahead**'dir: "şunlarla başlamıyorsa" demektir. Hariç tutulanlar: `api`, Next.js'in iç dosyaları (`_next`), ve içinde nokta olan dosya adları (`icon.svg`, `robots.txt`).
+
+**Phase 3a'da düzeltilen hata:** Eskiden burada `"\."` yazıyordu. JavaScript metninde `\.` özel bir kaçış değildir ve sadece `.` olarak kalır. Regex'te tek başına `.` "herhangi bir karakter" demektir. Sonuçta `.*.*` neredeyse her adresle eşleşti ve proxy yalnızca `/` adresinde çalıştı. Dile göre adresler gelene kadar bu fark edilmedi. Doğrusu `"\\."`: metinde `\.` olarak kalır, regex'te "gerçek nokta" demektir.
 
 ## Kullanılan kavramlar
-- **Proxy / Middleware:** İstek ile sayfa arasına giren, isteği değiştirebilen veya yönlendirebilen katman.
-- **Content negotiation:** Sunucunun, tarayıcının `Accept-Language` gibi başlıklarına göre içerik seçmesi.
-- **Chain of Responsibility:** İsteğin sırayla işleyicilerden geçmesi; proxy zincirin ilk halkasıdır.
+- **Proxy (eski adıyla Middleware):** İstek ile sayfa arasında çalışan katman.
+- **Regex, negative lookahead, string escaping:** Metin içindeki ters eğik çizginin bir kez JavaScript, bir kez regex tarafından yorumlanması.
 
 ## Bağlantılı dosyalar
-- `src/lib/i18n/routing.ts`: dil listesi ve varsayılan dil
-- `e2e/i18n.spec.ts`: yönlendirmenin testleri
+- `src/lib/i18n/routing.ts`: kurallar
+- `e2e/i18n.spec.ts`, `e2e/projects.spec.ts`: yönlendirmelerin testleri
 
 ## Dikkat
-- Adında nokta olan sayfa yolları (ör. `/v1.2`) proxy'den geçmez. Böyle bir sayfa gerekirse `matcher` güncellenmelidir.
+- Proxy her istekte çalışır; burada veritabanı ya da API çağrısı gibi yavaş işler yapılmaz.

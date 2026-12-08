@@ -1,0 +1,5 @@
+.panel {
+  margin-inline: clamp(12px, 1.7vw, 24px);
+  padding: var(--space-section) var(--page-margin);
+  border-radius: var(--radius-panel);
+}

@@ -1,7 +1,33 @@
+import type { Metadata } from "next";
+import { getLocale } from "next-intl/server";
+
+import { ClosingCta } from "@/features/home/components/ClosingCta";
 import { Hero } from "@/features/home/components/Hero";
+import { Showcase } from "@/features/home/components/Showcase";
+import { Statement } from "@/features/home/components/Statement";
+import { Stats } from "@/features/home/components/Stats";
+import { Story } from "@/features/home/components/Story";
+import { FeaturedProjects } from "@/features/projects/components/FeaturedProjects";
+import { buildAlternates } from "@/lib/i18n/alternates";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+
+  return { alternates: buildAlternates(locale, () => "/") };
+}
 
 // Home page. Pages stay thin: they only put sections in order.
-// Phase 3 adds the remaining sections below the hero.
+// The latest posts section joins in Phase 3b.
 export default function HomePage() {
-  return <Hero />;
+  return (
+    <>
+      <Hero />
+      <Statement />
+      <Stats />
+      <Showcase />
+      <Story />
+      <FeaturedProjects />
+      <ClosingCta />
+    </>
+  );
 }

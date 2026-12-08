@@ -1,0 +1,33 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+  padding-top: var(--space-7);
+  border-top: 1px solid var(--color-border);
+}
+
+/* The number is first in the HTML order (dt, dd) but should be on top visually */
+.item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.value {
+  font-size: var(--text-h1);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 768px) {
+  .list {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}

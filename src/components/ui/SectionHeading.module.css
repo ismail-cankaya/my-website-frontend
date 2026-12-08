@@ -1,0 +1,28 @@
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--space-8);
+}
+
+.text {
+  max-width: 760px;
+}
+
+.title {
+  margin-top: var(--space-4);
+}
+
+.text > .title:first-child {
+  margin-top: 0;
+}
+
+.lead {
+  margin-top: var(--space-5);
+}
+
+.action {
+  padding-bottom: var(--space-2);
+}

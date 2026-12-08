@@ -1,27 +1,42 @@
 # `src/app/[locale]/(navy)/page.tsx`
 
-> **Özet:** Ana sayfa (`/tr`, `/en`). Şimdilik yalnızca hero bölümünü gösterir; diğer bölümler Phase 3'te eklenecek.
+> **Özet:** Ana sayfa (`/tr`, `/en`). Bölümleri sırayla dizer ve iki dilin adresini arama motorlarına bildirir.
 
 ## Ne işe yarar?
-Mimari kural: **sayfalar incedir.** Sayfa dosyası veri çeker ve bölümleri sıraya koyar; bölümlerin kendisi `features/` altındadır. Phase 3'te bu dosya şuna benzeyecek:
-```tsx
-<Hero />
-<Statement />
-<FeaturedProjects projects={projects} />
-<LatestPosts posts={posts} />
-```
-Sayfaya bakan kişi sayfanın yapısını tek bakışta görür.
+Sayfa dosyaları **ince** tutulur (mimari kural): veri çekmez, stil içermez, yalnızca bölümleri sıraya koyar. Sıra prototip V2 ile aynıdır:
+
+1. `Hero`: ilk ekran
+2. `Statement`: kelime kelime aydınlanan ifade
+3. `Stats`: sayan rakamlar
+4. `Showcase`: öne çıkan ürün paneli
+5. `Story`: sabitlenen anlatım (kum panel)
+6. `FeaturedProjects`: üç proje kartı
+7. `ClosingCta`: iletişim daveti
+
+"Son yazılar" bölümü Phase 3b'de 6 ile 7 arasına eklenecek.
 
 ## Kod üzerinden açıklama
-```tsx
-export default function HomePage() {
-  return <Hero />;
+```ts
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  return { alternates: buildAlternates(locale, () => "/") };
 }
 ```
-Next.js `page.tsx` dosyasının **default export**'unu sayfa olarak kullanır. Dosya adı (`page`) ve konumu (`(navy)` → lacivert, `[locale]` → dil) sayfanın adresini ve temasını belirler.
+**Metadata API:** Next.js bu fonksiyonun sonucunu sayfanın `<head>`'ine yazar. Burada `canonical` ve `hreflang` bağlantıları üretilir. Başlık eklenmez; kök layout'taki varsayılan başlık (`Şirket Adı`) kullanılır.
+
+```tsx
+return (
+  <>
+    <Hero />
+    ...
+  </>
+);
+```
+**Fragment (`<>...</>`):** Birden çok bölümü fazladan bir `div` üretmeden döndürür.
 
 ## Kullanılan kavramlar
-- **File-system routing**, **Thin pages / Feature-Based Architecture**
+- **Thin pages**, **Composition**, **Metadata API**, **Fragment**
 
 ## Bağlantılı dosyalar
-- `src/features/home/components/Hero.tsx`
+- `src/features/home/components/*`, `src/features/projects/components/FeaturedProjects.tsx`
+- `src/lib/i18n/alternates.ts`, `e2e/home.spec.ts`

@@ -31,7 +31,76 @@
     },
     "lead": "Ekiplerin her gün kullandığı ürünleri tasarlıyor, geliştiriyor ve yıllarca ayakta tutuyoruz.",
     "primaryAction": "Projeleri incele",
-    "secondaryAction": "Bize ulaşın"
+    "secondaryAction": "Bize ulaşın",
+    "statement": "Karmaşık problemleri sade ürünlere dönüştürüyoruz. Her projede aynı ilkeyle çalışıyoruz: önce doğru soruyu sor, sonra ölçülebilir, sürdürülebilir ve kullanması keyifli yazılım üret.",
+    "stats": {
+      "label": "Rakamlarla biz",
+      "projects": "Yayındaki proje",
+      "articles": "Teknik yazı",
+      "uptime": "Çalışma süresi"
+    },
+    "showcase": {
+      "eyebrow": "Öne çıkan ürün",
+      "action": "Projeyi incele"
+    },
+    "story": {
+      "title": "Bir fikirden canlı ürüne",
+      "plan": {
+        "eyebrow": "01 · Planla",
+        "title": "İşleri tek listede topla.",
+        "body": "Ekiplerin bütün görevleri, öncelikleri ve sorumluları tek bir yerde. Kimin neyle uğraştığı her an görünür."
+      },
+      "track": {
+        "eyebrow": "02 · İzle",
+        "title": "İlerlemeyi anlık gör.",
+        "body": "Panolar, ekiplerin nerede takıldığını rapor beklemeden gösterir. Kararlar veriye dayanır."
+      },
+      "ship": {
+        "eyebrow": "03 · Yayınla",
+        "title": "Tek komutla canlıya al.",
+        "body": "Test, derleme ve yayın tek akışta. Her sürüm izlenebilir, her değişiklik geri alınabilir."
+      }
+    },
+    "featured": {
+      "title": "Projeler",
+      "action": "Tüm projeler"
+    },
+    "closing": {
+      "title": "Birlikte bir şey inşa edelim.",
+      "lead": "Projeleriniz, iş birliği fikirleriniz ya da sorularınız için bize yazın.",
+      "action": "İletişime geç"
+    }
+  },
+  "projects": {
+    "metaTitle": "Projeler",
+    "metaDescription": "Tasarlayıp geliştirdiğimiz ve yıllarca ayakta tuttuğumuz ürünler.",
+    "eyebrow": "Projeler",
+    "titleLines": {
+      "first": "Ekiplerin her gün",
+      "second": "kullandığı ürünler."
+    },
+    "lead": "Her biri gerçek bir sorundan doğdu; tasarımından bakımına kadar bizim elimizden çıktı.",
+    "listLabel": "Proje listesi",
+    "cardAction": "İncele",
+    "back": "Tüm projeler",
+    "facts": {
+      "year": "Yıl",
+      "platform": "Platform",
+      "role": "Rolümüz",
+      "technologies": "Teknolojiler"
+    },
+    "story": {
+      "title": "Projenin hikâyesi",
+      "problem": "01 · Sorun",
+      "solution": "02 · Çözüm",
+      "result": "03 · Sonuç"
+    },
+    "results": {
+      "title": "Sonuçlar"
+    },
+    "next": {
+      "label": "Sonraki proje"
+    }
   },
   "notFound": {
     "eyebrow": "404",

@@ -31,6 +31,12 @@ Faydası: lacivert temada "metin" açık renk, kum temada koyu renktir. Bileşen
 ```
 Hareketin hız eğrisi: hızlı başlar, yumuşak durur. Karar 006'daki "pahalı his" büyük ölçüde bu eğriden gelir.
 
+**Gölge (Phase 3a)**
+```css
+--shadow-lifted: 0 24px 48px -24px rgb(5 10 18 / 0.55);
+```
+Tek gölge, yalnızca üzerine gelince kalkan kartlar için. Negatif yayılma (`-24px`) gölgeyi kartın altında toplar, kenarlardan taşmaz; "parlama" (glow) etkisi oluşmaz. Lacivert zeminde görünsün diye neredeyse siyah bir lacivert ve %55 saydamlık kullanılır.
+
 ## Kullanılan kavramlar
 - **Design tokens**, **Primitive vs. semantic tokens**
 - **CSS custom properties (değişkenler)** ve **kalıtım (inheritance)**

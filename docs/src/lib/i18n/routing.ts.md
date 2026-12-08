@@ -1,37 +1,64 @@
 # `src/lib/i18n/routing.ts`
 
-> **Özet:** Sitenin hangi dilleri desteklediğini ve varsayılan dilin hangisi olduğunu tanımlayan tek dosya. Dil ile ilgili her şey bilgiyi buradan alır.
+> **Özet:** Sitenin dillerini, varsayılan dili ve her sayfanın iki dildeki adresini tanımlayan tek dosya. `/tr/projeler` ile `/en/projects`'in aynı sayfa olduğunu burası söyler.
 
 ## Ne işe yarar?
-Proxy, navigasyon fonksiyonları, kök layout ve dil değiştirici aynı dil listesine ihtiyaç duyar. Liste tek yerde tutulursa yeni bir dil eklemek tek satırlık iş olur. Bu ilkenin adı **Single Source of Truth** (tek doğruluk kaynağı).
+Proxy, navigasyon fonksiyonları (`Link`, `redirect`), kök layout ve dil değiştirici aynı bilgiye ihtiyaç duyar. Bilgi tek yerde durursa yeni bir dil ya da sayfa eklemek tek satırlık iş olur. Bu ilkenin adı **Single Source of Truth** (tek doğruluk kaynağı).
+
+Phase 3a'da adresler de dile göre değişir oldu (Karar B, `my-website-docs/phases/phase-3a-home-projects.md`):
+
+| Klasör (iç ad) | Türkçe adres | İngilizce adres |
+|---|---|---|
+| `/projects` | `/tr/projeler` | `/en/projects` |
+| `/projects/[slug]` | `/tr/projeler/gorev-takibi` | `/en/projects/task-tracker` |
+| `/news` | `/tr/haberler` | `/en/news` |
+| `/about` | `/tr/hakkimizda` | `/en/about` |
+| `/contact` | `/tr/iletisim` | `/en/contact` |
+
+## Nasıl çalışır? (adım adım)
+1. `src/app` içindeki klasörler tek dilde kalır: `projects`, `[slug]`. Bunlara **iç ad** (internal pathname) denir.
+2. Ziyaretçi `/tr/projeler` yazar. Proxy, `pathnames` tablosuna bakar ve isteği içeride `/tr/projects` klasörüne yönlendirir. Buna **rewrite** denir: adres çubuğu değişmez.
+3. Kod içinde her zaman iç ad kullanılır: `<Link href="/projects">`. `Link`, aktif dile göre doğru adresi kendisi yazar.
+4. `/tr/projects` gibi "yanlış dildeki" bir adres açılırsa proxy ziyaretçiyi `/tr/projeler`'e **redirect** (yönlendirme) eder.
 
 ## Kod üzerinden açıklama
 ```ts
 export const LOCALES = ["tr", "en"] as const;
 export type AppLocale = (typeof LOCALES)[number];
 ```
-`as const` olmadan TypeScript bu diziyi `string[]` sanır. `as const` ile tipi `readonly ["tr", "en"]` olur. `(typeof LOCALES)[number]` ise "bu dizinin herhangi bir elemanının tipi" demektir, yani `"tr" | "en"`. Böylece dil listesi hem çalışan kodda hem tiplerde tek yerden gelir.
+`as const` olmadan TypeScript bu diziyi `string[]` sanır. `as const` ile tipi `readonly ["tr", "en"]` olur. `(typeof LOCALES)[number]` "dizinin herhangi bir elemanının tipi" demektir: `"tr" | "en"`.
 
 ```ts
-localePrefix: "always",
+pathnames: {
+  "/": "/",
+  "/projects": { tr: "/projeler", en: "/projects" },
+  "/projects/[slug]": { tr: "/projeler/[slug]", en: "/projects/[slug]" },
 ```
-Varsayılan dil dahil her adres dil ön ekiyle başlar: `/tr/...`. Bu, arama motorları için iki dilin adreslerini net ayırır.
+Sol taraf iç ad, sağ taraf ziyaretçinin gördüğü adres. Tek bir metin (`"/blog"`) iki dilde de aynı demektir. `[slug]` bir yer tutucudur; `Link`'e `params: { slug: "gorev-takibi" }` verilince doldurulur. Slug'ın kendisinin dile göre değişmesini bu dosya değil, `features/projects/api.ts` yönetir.
+
+```ts
+export type AppPathname = keyof typeof routing.pathnames;
+```
+Geçerli iç adların listesi bir tip olarak dışarı verilir: `"/" | "/projects" | ...`. `<Link href="/projelerr">` gibi bir yazım hatası TypeScript hatası olur.
 
 ```ts
 export function isAppLocale(value: string | undefined): value is AppLocale {
-  return LOCALES.some((locale) => locale === value);
-}
 ```
-Bu bir **type guard** (tip koruyucu). Dönüş tipindeki `value is AppLocale`, TypeScript'e şunu söyler: "bu fonksiyon `true` dönerse, `value` artık `AppLocale`'dir." Adresten gelen ve her şey olabilecek bir metni güvenli bir dil koduna çevirmek için kullanılır.
+Bu bir **type guard** (tip koruyucu). `true` dönerse TypeScript `value`'nun artık `AppLocale` olduğunu bilir. Adresten gelen ve her şey olabilecek bir metni güvenli bir dil koduna çevirmek için kullanılır.
 
 ## Kullanılan kavramlar
 - **Single Source of Truth**
-- **Type guard / Type narrowing:** Bir kontrolün ardından TypeScript'in değişkenin tipini daraltması.
-- **Literal types:** `"tr"` gibi tek bir değerden oluşan tipler.
+- **Localized pathnames:** Aynı sayfanın her dilde kendi kelimeleriyle adreslenmesi. Arama motorlarında o dilde aranan kelimeyle eşleşir.
+- **Rewrite / Redirect:** Rewrite adresi değiştirmeden içeride başka sayfayı gösterir; redirect tarayıcıya "şu adrese git" der.
+- **Type guard / Literal types**
 
 ## Bağlantılı dosyalar
-- `src/proxy.ts`, `src/lib/i18n/navigation.ts`, `src/lib/i18n/request.ts`
+- `src/proxy.ts`: bu tabloyla rewrite ve redirect yapar
+- `src/lib/i18n/navigation.ts`: `Link`, `redirect`, `getPathname`
+- `src/components/layout/LanguageSwitcher.tsx`, `src/lib/i18n/alternates.ts`
 - `src/lib/i18n/routing.test.ts`: testleri
 
 ## Dikkat
-- Yeni dil eklenirse `messages/<dil>.json` dosyası ve `siteConfig.location` alanı da eklenmelidir.
+- Yeni bir sayfa eklenince önce buraya iç adı ve iki dildeki adresi yazılır; yoksa `Link` o adresi kabul etmez.
+- Yeni dil eklenirse `messages/<dil>.json`, `siteConfig.location` ve buradaki her adresin yeni dil karşılığı eklenmelidir.
+- Türkçe adreslerde ASCII harf kullanılır (`hakkimizda`, `iletisim`): `ı`, `ş` gibi harfler adreste `%C4%B1` şeklinde kodlanıp okunmaz hale gelir.

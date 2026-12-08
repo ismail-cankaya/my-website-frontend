@@ -31,7 +31,76 @@
     },
     "lead": "We design, build and maintain the products teams rely on every day, for years.",
     "primaryAction": "Explore projects",
-    "secondaryAction": "Contact us"
+    "secondaryAction": "Contact us",
+    "statement": "We turn complex problems into simple products. Every project follows the same principle: first ask the right question, then build software that is measurable, sustainable and a pleasure to use.",
+    "stats": {
+      "label": "Our numbers",
+      "projects": "Projects in production",
+      "articles": "Technical articles",
+      "uptime": "Uptime"
+    },
+    "showcase": {
+      "eyebrow": "Featured product",
+      "action": "View the project"
+    },
+    "story": {
+      "title": "From an idea to a live product",
+      "plan": {
+        "eyebrow": "01 · Plan",
+        "title": "Gather all work in one list.",
+        "body": "Every task, priority and owner of a team in one place. Who is working on what is always visible."
+      },
+      "track": {
+        "eyebrow": "02 · Track",
+        "title": "See progress as it happens.",
+        "body": "Dashboards show where teams are stuck without waiting for a report. Decisions rest on data."
+      },
+      "ship": {
+        "eyebrow": "03 · Ship",
+        "title": "Go live with one command.",
+        "body": "Testing, building and releasing in one flow. Every version is traceable, every change can be undone."
+      }
+    },
+    "featured": {
+      "title": "Projects",
+      "action": "All projects"
+    },
+    "closing": {
+      "title": "Let's build something together.",
+      "lead": "Write to us about your projects, partnership ideas or questions.",
+      "action": "Get in touch"
+    }
+  },
+  "projects": {
+    "metaTitle": "Projects",
+    "metaDescription": "Products we design, build and keep running for years.",
+    "eyebrow": "Projects",
+    "titleLines": {
+      "first": "Products teams",
+      "second": "use every day."
+    },
+    "lead": "Each one started from a real problem; we took it from design to maintenance.",
+    "listLabel": "Project list",
+    "cardAction": "View",
+    "back": "All projects",
+    "facts": {
+      "year": "Year",
+      "platform": "Platform",
+      "role": "Our role",
+      "technologies": "Technologies"
+    },
+    "story": {
+      "title": "The story of the project",
+      "problem": "01 · Problem",
+      "solution": "02 · Solution",
+      "result": "03 · Result"
+    },
+    "results": {
+      "title": "Results"
+    },
+    "next": {
+      "label": "Next project"
+    }
   },
   "notFound": {
     "eyebrow": "404",
