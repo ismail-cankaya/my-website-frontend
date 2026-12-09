@@ -56,6 +56,27 @@ test.describe("home page", () => {
     expect(after[1]).toBeGreaterThan(before[1]);
   });
 
+  test("a tile reached with the keyboard is shown without breaking the pinned screen", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "on phones the tiles sit still in a grid");
+    await page.goto("/tr");
+
+    const strip = page.getByRole("list", { name: "Geliştirdiğimiz projeler" });
+    const tiles = strip.getByRole("link");
+    const pin = page.locator("section").filter({ has: strip }).locator("[data-pin]");
+
+    for (const index of [0, 1, 2, 3]) {
+      await tiles.nth(index).focus();
+
+      // The pinned screen must never scroll inside itself: the text would slide away.
+      expect(await pin.evaluate((element) => element.scrollTop)).toBe(0);
+      // The page scrolls to the point where the focused tile is on screen.
+      await expect(tiles.nth(index)).toBeInViewport();
+    }
+  });
+
   test("lists three featured projects that lead to their pages", async ({ page }) => {
     await page.goto("/tr");
 

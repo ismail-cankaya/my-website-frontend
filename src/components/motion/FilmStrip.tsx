@@ -1,9 +1,9 @@
 "use client";
 
 import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type FocusEvent, type ReactNode } from "react";
 
-import { getActiveIndex } from "./filmStripMath";
+import { getActiveIndex, getTileScrollTop } from "./filmStripMath";
 import { ScrollProgressProvider } from "./ScrollProgressContext";
 import styles from "./FilmStrip.module.css";
 
@@ -35,13 +35,21 @@ function TileList({
   items,
   label,
   isCopy,
+  onFocus,
 }: {
   items: FilmStripItem[];
   label?: string;
   isCopy?: boolean;
+  onFocus?: (event: FocusEvent<HTMLUListElement>) => void;
 }) {
   return (
-    <ul className={styles.list} aria-label={label} inert={isCopy} data-copy={isCopy || undefined}>
+    <ul
+      className={styles.list}
+      aria-label={label}
+      inert={isCopy}
+      data-copy={isCopy || undefined}
+      onFocus={onFocus}
+    >
       {items.map((item) => (
         <li key={item.id}>{item.tile}</li>
       ))}
@@ -55,6 +63,7 @@ function TileList({
 // On phones and with reduced motion nothing is pinned or moved (FilmStrip.module.css).
 export function FilmStrip({ children, sideLabel, listLabel, items }: FilmStripProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   // 0 when the section's top reaches the top of the screen, 1 when its bottom reaches the bottom.
@@ -69,11 +78,35 @@ export function FilmStrip({ children, sideLabel, listLabel, items }: FilmStripPr
     setActiveIndex(getActiveIndex(progress, items.length));
   });
 
+  // Keyboard users: a tile that gets focus may still be far below the pinned screen.
+  // Scroll the page to the point where the column has brought that tile to the middle.
+  function showFocusedTile(event: FocusEvent<HTMLUListElement>) {
+    const section = sectionRef.current;
+    const pin = pinRef.current;
+    const tile = event.target.closest("li");
+    const column = event.currentTarget.parentElement;
+    // Not pinned (phone, reduced motion): the tile is already in the normal page flow.
+    if (!section || !pin || !tile || !column || getComputedStyle(pin).position !== "sticky") {
+      return;
+    }
+
+    const top = getTileScrollTop({
+      sectionTop: section.getBoundingClientRect().top + window.scrollY,
+      sectionHeight: section.offsetHeight,
+      viewportHeight: window.innerHeight,
+      columnHeight: column.offsetHeight,
+      // offsetTop ignores the column's transform: the tile's place before any movement.
+      tileTop: tile.offsetTop,
+      tileHeight: tile.offsetHeight,
+    });
+    window.scrollTo({ top, behavior: "instant" });
+  }
+
   const reversedItems = [...items].reverse();
 
   return (
     <div ref={sectionRef} className={styles.section}>
-      <div className={styles.pin}>
+      <div ref={pinRef} className={styles.pin} data-pin>
         <div className={styles.side} aria-hidden="true">
           <p>
             {sideLabel} · {formatCount(activeIndex + 1)} / {formatCount(items.length)}
@@ -86,7 +119,7 @@ export function FilmStrip({ children, sideLabel, listLabel, items }: FilmStripPr
 
         <div className={styles.strip}>
           <motion.div data-motion className={styles.column} style={{ y: upY }}>
-            <TileList items={items} label={listLabel} />
+            <TileList items={items} label={listLabel} onFocus={showFocusedTile} />
             <TileList items={items} isCopy />
           </motion.div>
           <motion.div

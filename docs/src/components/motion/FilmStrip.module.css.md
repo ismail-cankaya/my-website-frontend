@@ -5,9 +5,11 @@
 ## Kod üzerinden açıklama
 ```css
 .section { height: 380vh; }
-.pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.pin { position: sticky; top: 0; height: 100vh; overflow: clip; }
 ```
-Bölümün yüksekliği, içeriğin ekranda sabit kalacağı kaydırma mesafesini belirler: 380vh − 100vh = 280vh. `overflow: hidden` ekrandan taşan proje sütunlarını keser.
+Bölümün yüksekliği, içeriğin ekranda sabit kalacağı kaydırma mesafesini belirler: 380vh − 100vh = 280vh. `overflow: clip` ekrandan taşan proje sütunlarını keser.
+
+**Neden `hidden` değil, `clip`?** İkisi de taşanı gizler, ama `hidden` kutu yine bir **scroll container**'dır: JavaScript ya da tarayıcı onu içeriden kaydırabilir. Klavyeyle ekran dışındaki bir proje kutusuna gelinince tarayıcı tam bunu yapıyor, metin ekrandan kayıyordu (2026-12-09 denetimi, ayrıntı `FilmStrip.tsx.md`). `clip` kutusu hiçbir şekilde kaydırılamaz. Ayrıca `clip`, yapışkan (`sticky`) konumlamayı bozmaz.
 
 ```css
 grid-template-rows: 100%;
