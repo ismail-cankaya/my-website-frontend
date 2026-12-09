@@ -24,7 +24,9 @@ Projeyi ilk kez okuyorsan bu sırayla git; her adım bir öncekinin üstüne kur
 8. **Veri nereden geliyor? (Phase 3a)** `src/features/projects/types.ts` → `mock-data.ts` → `api.ts`
 9. **Dinamik sayfa ve dile göre adres:** `src/app/[locale]/(navy)/projects/[slug]/page.tsx` → `src/components/layout/LanguageSwitcher.tsx` → `src/lib/i18n/alternates.ts`
 10. **Kaydırmaya bağlı hareket:** `src/components/motion/HeroParallax.tsx` → `ScaleOnScroll.tsx` → `StickyStory.tsx` → `CountUp.tsx`
-11. **Kalite araçları:** `eslint.config.mjs` → `vitest.config.mts` → `playwright.config.ts` → `scripts/check-docs.mjs`
+11. **Yazı gövdesi ve güvenlik (Phase 3b):** `src/features/posts/types.ts` → `components/ArticleBody.tsx` → `components/RichText.tsx` → `components/ArticlePage.tsx`
+12. **Form ve Server Action (Phase 3b):** `src/features/contact/schema.ts` → `actions.ts` → `components/ContactForm.tsx` → `src/components/ui/TextField.tsx`
+13. **Kalite araçları:** `eslint.config.mjs` → `vitest.config.mts` → `playwright.config.ts` → `scripts/check-docs.mjs`
 
 ## Kurallar
 - Kod dosyası eklenince veya değişince rehberi **aynı commit'te** yazılır/güncellenir.

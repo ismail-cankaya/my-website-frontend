@@ -1,0 +1,13 @@
+.wrapper {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.panel {
+  padding: clamp(24px, 4vw, 56px);
+}
+
+.mock {
+  max-width: 960px;
+  margin-inline: auto;
+}

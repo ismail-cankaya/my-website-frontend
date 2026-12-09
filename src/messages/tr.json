@@ -33,6 +33,12 @@
     "primaryAction": "Projeleri incele",
     "secondaryAction": "Bize ulaşın",
     "statement": "Karmaşık problemleri sade ürünlere dönüştürüyoruz. Her projede aynı ilkeyle çalışıyoruz: önce doğru soruyu sor, sonra ölçülebilir, sürdürülebilir ve kullanması keyifli yazılım üret.",
+    "statementSection": {
+      "eyebrow": "Nasıl çalışıyoruz",
+      "side": "Projeler · {from} — {to}",
+      "projectsLabel": "Geliştirdiğimiz projeler",
+      "action": "Tüm projeler"
+    },
     "stats": {
       "label": "Rakamlarla biz",
       "projects": "Yayındaki proje",
@@ -100,6 +106,135 @@
     },
     "next": {
       "label": "Sonraki proje"
+    }
+  },
+  "posts": {
+    "types": {
+      "blog": "Blog",
+      "news": "Haber"
+    },
+    "blog": {
+      "metaTitle": "Blog",
+      "metaDescription": "Mühendislik notlarımız: mimari, performans, tasarım ve test üzerine deneyimler.",
+      "eyebrow": "Blog",
+      "titleLines": {
+        "first": "Yazılım yaparken",
+        "second": "öğrendiklerimiz."
+      },
+      "lead": "Mimari, performans, tasarım ve test üzerine notlar: denediğimiz ve ölçtüğümüz her şey.",
+      "listLabel": "Blog yazıları",
+      "back": "Tüm yazılar"
+    },
+    "news": {
+      "metaTitle": "Haberler",
+      "metaDescription": "Ürün sürümleri, lansmanlar ve şirketten duyurular.",
+      "eyebrow": "Haberler",
+      "titleLines": {
+        "first": "Şirketten",
+        "second": "son gelişmeler."
+      },
+      "lead": "Yeni sürümler, lansmanlar ve duyurular.",
+      "listLabel": "Haberler",
+      "back": "Tüm haberler"
+    },
+    "readingTime": "{minutes} dk okuma",
+    "readAction": "Oku",
+    "tagsLabel": "Etiketler",
+    "latest": {
+      "title": "Son yazılar",
+      "action": "Tüm yazılar"
+    },
+    "related": {
+      "title": "Diğer yazılar",
+      "action": "Tüm yazılar"
+    }
+  },
+  "about": {
+    "metaTitle": "Hakkımızda",
+    "metaDescription": "Uzun ömürlü yazılım üreten küçük ve deneyimli bir ekibiz.",
+    "eyebrow": "Hakkımızda",
+    "titleLines": {
+      "first": "Az sayıda,",
+      "second": "iyi yazılım."
+    },
+    "lead": "Küçük ve deneyimli bir ekibiz. Her projeye baştan sona aynı insanlarla ve uzun vadeli düşünerek bakıyoruz.",
+    "statement": "Bir ürünün değeri ilk günündeki parlaklığıyla değil, beşinci yılındaki sağlamlığıyla ölçülür. Bu yüzden her kararı, o ürünün bakımını yıllarca yapacak bir ekibin gözüyle veriyoruz.",
+    "principles": {
+      "title": "İlkelerimiz",
+      "question": {
+        "title": "Önce doğru soru",
+        "body": "Kod yazmadan önce sorunu kullanıcısıyla birlikte tanımlarız. Yanlış soruya verilen en iyi cevap bile işe yaramaz."
+      },
+      "measure": {
+        "title": "Ölçülebilir sonuç",
+        "body": "Her projenin başında başarının ölçüsünü belirleriz. Hız, kullanım ve hata oranı tahminle değil, veriyle konuşulur."
+      },
+      "lasting": {
+        "title": "Uzun ömürlü yazılım",
+        "body": "Okunabilir kod, otomatik testler ve yazılı kararlar. Yarın bu ürüne bakacak kişi de bugün yazan kadar rahat etmeli."
+      }
+    },
+    "process": {
+      "title": "Nasıl çalışıyoruz",
+      "discover": {
+        "eyebrow": "01 · Keşfet",
+        "title": "Sorunu birlikte tanımlarız.",
+        "body": "Kullanıcılarla konuşur, mevcut süreci izler ve neyin ölçüleceğine birlikte karar veririz."
+      },
+      "build": {
+        "eyebrow": "02 · Geliştir",
+        "title": "Küçük adımlarla ilerleriz.",
+        "body": "Her iki haftada çalışan bir sürüm. Geri bildirim erken gelir, yön erken düzeltilir."
+      },
+      "maintain": {
+        "eyebrow": "03 · Sürdür",
+        "title": "Yayından sonra da buradayız.",
+        "body": "İzleme, güncelleme ve yeni özellikler. Ürün büyüdükçe aynı ekip yanında kalır."
+      }
+    },
+    "stats": {
+      "label": "Rakamlarla biz",
+      "projects": "Yayındaki proje",
+      "years": "Ortalama iş birliği (yıl)",
+      "releases": "Yılda yayınlanan sürüm"
+    }
+  },
+  "contact": {
+    "metaTitle": "İletişim",
+    "metaDescription": "Projeleriniz, iş birliği fikirleriniz ve sorularınız için bize yazın.",
+    "eyebrow": "İletişim",
+    "titleLines": {
+      "first": "Birlikte bir şey",
+      "second": "inşa edelim."
+    },
+    "lead": "Projenizi, fikrinizi ya da sorunuzu birkaç cümleyle anlatın. İki iş günü içinde dönüş yapıyoruz.",
+    "details": {
+      "label": "İletişim bilgileri",
+      "email": "E-posta",
+      "location": "Konum",
+      "response": "Yanıt süresi",
+      "responseValue": "İki iş günü"
+    },
+    "form": {
+      "label": "İletişim formu",
+      "name": "Adınız",
+      "email": "E-posta adresiniz",
+      "subject": "Konu",
+      "message": "Mesajınız",
+      "messageHint": "En az 20 karakter.",
+      "honeypot": "Bu alanı boş bırakın",
+      "submit": "Gönder",
+      "pending": "Gönderiliyor…",
+      "success": "Teşekkürler, mesajınız bize ulaştı. En kısa sürede dönüş yapacağız.",
+      "error": "Lütfen işaretli alanları düzeltin."
+    },
+    "errors": {
+      "nameRequired": "Lütfen adınızı yazın.",
+      "emailInvalid": "Geçerli bir e-posta adresi yazın.",
+      "subjectRequired": "Lütfen bir konu yazın.",
+      "messageTooShort": "Mesajınız en az 20 karakter olmalı.",
+      "tooLong": "Bu alan çok uzun.",
+      "invalid": "Lütfen bu alanı kontrol edin."
     }
   },
   "notFound": {

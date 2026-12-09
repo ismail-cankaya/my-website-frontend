@@ -5,10 +5,13 @@
 ## Ne test ediliyor?
 | Test | Neyi korur |
 |---|---|
-| Bölümler sırayla | Dört `h2` başlığı prototipteki sırada. Bölüm silinir ya da yer değiştirirse kırılır. |
+| Bölümler sırayla | Beş `h2` başlığı prototipteki sırada ("Son yazılar" Phase 3b'de eklendi). Bölüm silinir ya da yer değiştirirse kırılır. |
+| Film şeridi: her proje bir kez | "Geliştirdiğimiz projeler" listesinde 4 bağlantı var; ilki `/tr/projeler/gorev-takibi`'ye gider. Tekrar eden kopyalar `inert` olduğu için sayılmaz. |
+| Film şeridi: ters yönde akış (masaüstü) | Bölümde aşağı kaydırınca sol sütun yukarı (y azalır), sağ sütun aşağı (y artar) kayar. |
 | Öne çıkan projeler | "Projeler" listesinde 3 bağlantı var ve ilki `/tr/projeler/gorev-takibi`'ye gider. |
+| Son yazılar (Phase 3b) | "Son yazılar" listesinde 3 bağlantı var, aralarında bir haber de var; ilki makaleye gider. |
 | Sayaçlar | Rakamlar ekrana girince sayar ve `%99,9`'da durur. |
-| Yatay taşma (telefon) | Ana sayfa, liste ve detayda sayfa genişliği ekranı aşmaz. |
+| Yatay taşma (telefon) | Ana sayfa, proje listesi ve detayı, blog listesi, makale, hakkımızda ve iletişimde sayfa genişliği ekranı aşmaz. |
 
 ## Kod üzerinden açıklama
 ```ts
@@ -27,8 +30,22 @@ expect(scrollWidth, path).toBeLessThanOrEqual(viewportWidth);
 ```
 Sayfanın kaydırılabilir genişliği ekrandan büyükse bir öğe taşıyordur. İkinci parametre (`path`) hata mesajına hangi sayfanın bozuk olduğunu yazar.
 
+```ts
+page.getByRole("list", { name: "Projeler", exact: true });
+```
+Playwright adları varsayılan olarak **büyük/küçük harf duyarsız ve parça** olarak eşler. `exact: true` olmadan "Projeler" araması "Geliştirdiğimiz projeler" listesini de bulur ve test 3 yerine 7 bağlantı sayardı.
+
+```ts
+const columnOffsets = () => section.locator("[data-motion]:has(ul)").evaluateAll((columns) =>
+  columns.map((column) => new DOMMatrix(getComputedStyle(column).transform).m42));
+```
+Sütunların dikey kayması hesaplanmış `transform` değerinden okunur. **`DOMMatrix`** bu değeri sayılara ayırır; `m42` dikey kaymadır (piksel). Ardından `expect.poll` değer değişene kadar tekrar dener, çünkü Motion yeni değeri bir sonraki karede yazar.
+
+**Phase 3b:** Sayfanın aşağısındaki bağlantılara `clickWhenSettled` ile tıklanır (`helpers.ts`). Doğrudan `click()` yumuşak kaydırmayla yarışıyor ve test ara sıra kalıyordu.
+
 ## Kullanılan kavramlar
 - **End-to-end (E2E) test**, **Web-first assertions** (Playwright koşul sağlanana kadar bekler)
+- **Polling assertion (`expect.poll`)**, **DOMMatrix**
 - **Accessible queries:** Elemanlar rol ve adla bulunur (`getByRole("region", { name: "Rakamlarla biz" })`).
 
 ## Bağlantılı dosyalar

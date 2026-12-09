@@ -33,6 +33,12 @@
     "primaryAction": "Explore projects",
     "secondaryAction": "Contact us",
     "statement": "We turn complex problems into simple products. Every project follows the same principle: first ask the right question, then build software that is measurable, sustainable and a pleasure to use.",
+    "statementSection": {
+      "eyebrow": "How we work",
+      "side": "Projects · {from} — {to}",
+      "projectsLabel": "Projects we built",
+      "action": "All projects"
+    },
     "stats": {
       "label": "Our numbers",
       "projects": "Projects in production",
@@ -100,6 +106,135 @@
     },
     "next": {
       "label": "Next project"
+    }
+  },
+  "posts": {
+    "types": {
+      "blog": "Blog",
+      "news": "News"
+    },
+    "blog": {
+      "metaTitle": "Blog",
+      "metaDescription": "Our engineering notes: lessons on architecture, performance, design and testing.",
+      "eyebrow": "Blog",
+      "titleLines": {
+        "first": "What we learn",
+        "second": "building software."
+      },
+      "lead": "Notes on architecture, performance, design and testing: everything we tried and measured.",
+      "listLabel": "Blog posts",
+      "back": "All posts"
+    },
+    "news": {
+      "metaTitle": "News",
+      "metaDescription": "Product releases, launches and announcements from the company.",
+      "eyebrow": "News",
+      "titleLines": {
+        "first": "Latest from",
+        "second": "the company."
+      },
+      "lead": "New releases, launches and announcements.",
+      "listLabel": "News",
+      "back": "All news"
+    },
+    "readingTime": "{minutes} min read",
+    "readAction": "Read",
+    "tagsLabel": "Tags",
+    "latest": {
+      "title": "Latest posts",
+      "action": "All posts"
+    },
+    "related": {
+      "title": "More posts",
+      "action": "All posts"
+    }
+  },
+  "about": {
+    "metaTitle": "About",
+    "metaDescription": "We are a small, experienced team building software that lasts.",
+    "eyebrow": "About",
+    "titleLines": {
+      "first": "Less software,",
+      "second": "built well."
+    },
+    "lead": "We are a small, experienced team. We see every project through from start to finish with the same people, thinking long term.",
+    "statement": "A product's worth is measured not by how it shines on day one, but by how solid it is in year five. So we make every decision through the eyes of the team that will maintain it for years.",
+    "principles": {
+      "title": "Our principles",
+      "question": {
+        "title": "The right question first",
+        "body": "Before writing code we define the problem together with its users. Even the best answer to the wrong question is useless."
+      },
+      "measure": {
+        "title": "Measurable results",
+        "body": "At the start of every project we agree on how success is measured. Speed, usage and error rates are discussed with data, not guesses."
+      },
+      "lasting": {
+        "title": "Software that lasts",
+        "body": "Readable code, automated tests and written decisions. Whoever looks at this product tomorrow should feel as at home as the person writing it today."
+      }
+    },
+    "process": {
+      "title": "How we work",
+      "discover": {
+        "eyebrow": "01 · Discover",
+        "title": "We define the problem together.",
+        "body": "We talk to users, observe the current process and decide together what will be measured."
+      },
+      "build": {
+        "eyebrow": "02 · Build",
+        "title": "We move in small steps.",
+        "body": "A working release every two weeks. Feedback comes early, the course is corrected early."
+      },
+      "maintain": {
+        "eyebrow": "03 · Maintain",
+        "title": "We stay after launch.",
+        "body": "Monitoring, updates and new features. As the product grows, the same team stays with it."
+      }
+    },
+    "stats": {
+      "label": "Our numbers",
+      "projects": "Products live",
+      "years": "Average partnership (years)",
+      "releases": "Releases per year"
+    }
+  },
+  "contact": {
+    "metaTitle": "Contact",
+    "metaDescription": "Write to us about your projects, partnership ideas and questions.",
+    "eyebrow": "Contact",
+    "titleLines": {
+      "first": "Let's build",
+      "second": "something together."
+    },
+    "lead": "Tell us about your project, idea or question in a few sentences. We reply within two business days.",
+    "details": {
+      "label": "Contact details",
+      "email": "Email",
+      "location": "Location",
+      "response": "Response time",
+      "responseValue": "Two business days"
+    },
+    "form": {
+      "label": "Contact form",
+      "name": "Your name",
+      "email": "Your email address",
+      "subject": "Subject",
+      "message": "Your message",
+      "messageHint": "At least 20 characters.",
+      "honeypot": "Leave this field empty",
+      "submit": "Send",
+      "pending": "Sending…",
+      "success": "Thank you, your message has reached us. We will get back to you soon.",
+      "error": "Please correct the marked fields."
+    },
+    "errors": {
+      "nameRequired": "Please enter your name.",
+      "emailInvalid": "Please enter a valid email address.",
+      "subjectRequired": "Please enter a subject.",
+      "messageTooShort": "Your message should be at least 20 characters.",
+      "tooLong": "This field is too long.",
+      "invalid": "Please check this field."
     }
   },
   "notFound": {

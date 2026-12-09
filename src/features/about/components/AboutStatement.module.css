@@ -1,0 +1,15 @@
+/* Taller than the screen, so there is enough scrolling for every word to light up */
+.statement {
+  display: flex;
+  align-items: center;
+  min-height: 110vh;
+  padding-block: var(--space-section);
+}
+
+.text {
+  max-width: 22em;
+  font-size: var(--text-h2);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}

@@ -1,4 +1,4 @@
-# `src/app/[locale]/(navy)/not-found.module.css`
+# `src/components/layout/NotFoundView.module.css`
 
 > **Özet:** 404 içeriğinin yerleşimi: öğeler alt alta, sola hizalı, eşit aralıklı.
 
@@ -16,4 +16,4 @@
 - `padding-block`: üst ve alt boşluk (mantıksal özellik), bölüm boşluğu token'ından.
 
 ## Bağlantılı dosyalar
-- `not-found.tsx`
+- `NotFoundView.tsx` (Phase 3b'de `(navy)/not-found.module.css` dosyasından buraya taşındı)

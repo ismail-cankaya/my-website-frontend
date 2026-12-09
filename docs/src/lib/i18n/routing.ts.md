@@ -11,7 +11,9 @@ Phase 3a'da adresler de dile göre değişir oldu (Karar B, `my-website-docs/pha
 |---|---|---|
 | `/projects` | `/tr/projeler` | `/en/projects` |
 | `/projects/[slug]` | `/tr/projeler/gorev-takibi` | `/en/projects/task-tracker` |
+| `/blog/[slug]` (Phase 3b) | `/tr/blog/monolitten-servislere-gecis` | `/en/blog/from-monolith-to-modules` |
 | `/news` | `/tr/haberler` | `/en/news` |
+| `/news/[slug]` (Phase 3b) | `/tr/haberler/saha-ekibi-yeni-surum` | `/en/news/field-crew-new-release` |
 | `/about` | `/tr/hakkimizda` | `/en/about` |
 | `/contact` | `/tr/iletisim` | `/en/contact` |
 
@@ -34,7 +36,9 @@ pathnames: {
   "/projects": { tr: "/projeler", en: "/projects" },
   "/projects/[slug]": { tr: "/projeler/[slug]", en: "/projects/[slug]" },
 ```
-Sol taraf iç ad, sağ taraf ziyaretçinin gördüğü adres. Tek bir metin (`"/blog"`) iki dilde de aynı demektir. `[slug]` bir yer tutucudur; `Link`'e `params: { slug: "gorev-takibi" }` verilince doldurulur. Slug'ın kendisinin dile göre değişmesini bu dosya değil, `features/projects/api.ts` yönetir.
+Sol taraf iç ad, sağ taraf ziyaretçinin gördüğü adres. Tek bir metin (`"/blog"`) iki dilde de aynı demektir. `[slug]` bir yer tutucudur; `Link`'e `params: { slug: "gorev-takibi" }` verilince doldurulur. Slug'ın kendisinin dile göre değişmesini bu dosya değil, `features/projects/api.ts` ve `features/posts/api.ts` yönetir.
+
+**Phase 3b:** Yazı detayları kum temalı `(sand)` grubundadır, listeler lacivert `(navy)` grubunda. Route grupları adrese yansımadığı için bu tabloyu etkilemez; `/blog` ve `/blog/[slug]` farklı gruplarda yaşayabilir.
 
 ```ts
 export type AppPathname = keyof typeof routing.pathnames;

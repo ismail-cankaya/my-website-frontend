@@ -3,6 +3,8 @@
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { Fragment, useRef } from "react";
 
+import { useSharedScrollProgress } from "./ScrollProgressContext";
+
 const DIM_OPACITY = 0.18;
 
 type WordHighlightProps = {
@@ -30,13 +32,16 @@ function Word({ word, progress, range }: WordProps) {
 // A large paragraph whose words light up one after another as the page scrolls.
 // Starts when the paragraph's top reaches 85% of the screen,
 // ends when its bottom reaches 60%.
+// Inside a pinned section (FilmStrip) it follows that section's progress instead.
 // With reduced motion, the data-motion rule in globals.css shows every word fully.
 export function WordHighlight({ text, className }: WordHighlightProps) {
   const containerRef = useRef<HTMLParagraphElement>(null);
+  const sharedProgress = useSharedScrollProgress();
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start 0.85", "end 0.6"],
   });
+  const progress = sharedProgress ?? scrollYProgress;
 
   const words = text.split(" ");
 
@@ -49,7 +54,7 @@ export function WordHighlight({ text, className }: WordHighlightProps) {
         return (
           // Words are static and never reorder, so the position is a stable key.
           <Fragment key={index}>
-            <Word word={word} progress={scrollYProgress} range={[start, end]} />
+            <Word word={word} progress={progress} range={[start, end]} />
             {index < words.length - 1 && " "}
           </Fragment>
         );

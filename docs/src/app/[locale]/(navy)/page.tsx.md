@@ -11,9 +11,10 @@ Sayfa dosyaları **ince** tutulur (mimari kural): veri çekmez, stil içermez, y
 4. `Showcase`: öne çıkan ürün paneli
 5. `Story`: sabitlenen anlatım (kum panel)
 6. `FeaturedProjects`: üç proje kartı
-7. `ClosingCta`: iletişim daveti
+7. `LatestPosts`: kum panelde en yeni üç yazı (Phase 3b)
+8. `ClosingCta`: iletişim daveti
 
-"Son yazılar" bölümü Phase 3b'de 6 ile 7 arasına eklenecek.
+"Son yazılar" bölümü Phase 3b'de prototip V2'deki yerine, projeler ile kapanış arasına eklendi.
 
 ## Kod üzerinden açıklama
 ```ts
@@ -38,5 +39,5 @@ return (
 - **Thin pages**, **Composition**, **Metadata API**, **Fragment**
 
 ## Bağlantılı dosyalar
-- `src/features/home/components/*`, `src/features/projects/components/FeaturedProjects.tsx`
+- `src/features/home/components/*`, `src/features/projects/components/FeaturedProjects.tsx`, `src/features/posts/components/LatestPosts.tsx`
 - `src/lib/i18n/alternates.ts`, `e2e/home.spec.ts`
