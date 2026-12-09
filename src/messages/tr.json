@@ -33,6 +33,12 @@
     "primaryAction": "Projeleri incele",
     "secondaryAction": "Bize ulaşın",
     "statement": "Karmaşık problemleri sade ürünlere dönüştürüyoruz. Her projede aynı ilkeyle çalışıyoruz: önce doğru soruyu sor, sonra ölçülebilir, sürdürülebilir ve kullanması keyifli yazılım üret.",
+    "statementSection": {
+      "eyebrow": "Nasıl çalışıyoruz",
+      "side": "Projeler · {from} — {to}",
+      "projectsLabel": "Geliştirdiğimiz projeler",
+      "action": "Tüm projeler"
+    },
     "stats": {
       "label": "Rakamlarla biz",
       "projects": "Yayındaki proje",

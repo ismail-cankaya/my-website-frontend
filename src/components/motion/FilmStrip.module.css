@@ -1,0 +1,108 @@
+/* Tall section: its height is the scroll distance during which the content stays pinned */
+.section {
+  height: 380vh;
+}
+
+/* Pinned screen: sideways label | text | two columns of tiles */
+.pin {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: 100%;
+  grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--space-7);
+  width: 100%;
+  max-width: calc(var(--content-width) + 2 * var(--page-margin));
+  height: 100vh;
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+  overflow: hidden;
+}
+
+.side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--color-border);
+}
+
+/* Written from bottom to top, like the spine of a book */
+.side p {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  align-self: center;
+}
+
+/* Taller than the screen on purpose; .pin cuts off what is outside */
+.strip {
+  display: grid;
+  /* minmax(0, …): a wide tile (long code line) must not push its column wider */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-self: start;
+}
+
+.column,
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/*
+ * Phones (the columns would be too narrow) and reduced motion (nothing should move):
+ * no pinning, no flowing. The text, then each project once in a two-column grid.
+ * !important wins over the transform Motion writes inline.
+ */
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .section {
+    height: auto;
+    padding-block: var(--space-section);
+  }
+
+  .pin {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    height: auto;
+    overflow: visible;
+  }
+
+  .side,
+  .secondColumn,
+  .list[data-copy] {
+    display: none;
+  }
+
+  .strip {
+    display: block;
+  }
+
+  .column {
+    transform: none !important;
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -24,6 +24,12 @@ await expect(statement).toHaveCSS("opacity", "1");
 **Phase 3a:** Sayaç 0'dan saymaz, doğrudan son değeri gösterir; ifade metni sönük değil, tamamen görünürdür.
 
 ```ts
+expect(sectionHeight).toBeLessThan(viewportHeight * 3);
+await expect(section.locator("ul[inert]").first()).toBeHidden();
+```
+**Film şeridi (2026-12-09):** Hareket azaltıldığında bölüm ekrana sabitlenmez. Sabitlenseydi 380vh yüksekliğinde olurdu; sabitlenmediğinde yalnızca içeriği kadar uzundur. Tekrar eden kopyalar da gizlenir ve her proje bir kez görünür.
+
+```ts
 const misplaced = await page.locator("[data-motion]").evaluateAll((elements) =>
   elements.map((element) => getComputedStyle(element))
     .filter((style) => style.opacity !== "1" || style.transform !== "none").length,

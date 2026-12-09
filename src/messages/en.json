@@ -33,6 +33,12 @@
     "primaryAction": "Explore projects",
     "secondaryAction": "Contact us",
     "statement": "We turn complex problems into simple products. Every project follows the same principle: first ask the right question, then build software that is measurable, sustainable and a pleasure to use.",
+    "statementSection": {
+      "eyebrow": "How we work",
+      "side": "Projects · {from} — {to}",
+      "projectsLabel": "Projects we built",
+      "action": "All projects"
+    },
     "stats": {
       "label": "Our numbers",
       "projects": "Projects in production",

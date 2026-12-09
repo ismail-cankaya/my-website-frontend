@@ -16,10 +16,50 @@ test.describe("home page", () => {
     ]);
   });
 
+  test("the film strip shows every project once, each leading to its page", async ({ page }) => {
+    await page.goto("/tr");
+
+    // The repeated copies are inert, so only the four real tiles count as links.
+    const strip = page.getByRole("list", { name: "Geliştirdiğimiz projeler" });
+    await expect(strip.getByRole("link")).toHaveCount(4);
+    await expect(strip.getByRole("link").first()).toHaveAttribute(
+      "href",
+      "/tr/projeler/gorev-takibi",
+    );
+  });
+
+  test("the film strip columns flow in opposite directions", async ({ page, isMobile }) => {
+    test.skip(isMobile, "on phones the tiles sit still in a grid");
+    await page.goto("/tr");
+
+    const strip = page.getByRole("list", { name: "Geliştirdiğimiz projeler" });
+    const section = page.locator("section").filter({ has: strip });
+    const columnOffsets = () =>
+      section
+        .locator("[data-motion]:has(ul)")
+        .evaluateAll((columns) =>
+          columns.map((column) => new DOMMatrix(getComputedStyle(column).transform).m42),
+        );
+
+    const top = await section.evaluate(
+      (element) => element.getBoundingClientRect().top + window.scrollY,
+    );
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + 200);
+    await expect.poll(columnOffsets).not.toEqual([0, 0]);
+    const before = await columnOffsets();
+
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + 1200);
+    await expect.poll(async () => (await columnOffsets())[0]).toBeLessThan(before[0]);
+    const after = await columnOffsets();
+
+    // Left column moves up (offset decreases), right column moves down (offset increases).
+    expect(after[1]).toBeGreaterThan(before[1]);
+  });
+
   test("lists three featured projects that lead to their pages", async ({ page }) => {
     await page.goto("/tr");
 
-    const featured = page.getByRole("list", { name: "Projeler" });
+    const featured = page.getByRole("list", { name: "Projeler", exact: true });
     await expect(featured.getByRole("link")).toHaveCount(3);
 
     await clickWhenSettled(featured.getByRole("link").first());
