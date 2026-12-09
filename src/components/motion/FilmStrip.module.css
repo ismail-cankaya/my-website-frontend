@@ -16,7 +16,11 @@
   height: 100vh;
   margin-inline: auto;
   padding-inline: var(--page-margin);
-  overflow: hidden;
+  /*
+   * clip, not hidden: a "hidden" box can still be scrolled from inside, and focusing a tile
+   * below the screen did exactly that, sliding the text away. A clipped box never scrolls.
+   */
+  overflow: clip;
 }
 
 .side {

@@ -11,6 +11,7 @@ Ana sayfanın ikinci bölümü (`Statement`) bunu kullanır: "nasıl çalışıy
 3. **Metin:** Sabitlenen metin ekranda hareket etmediği için kendi kaydırma ilerlemesini ölçemez. Bu yüzden bölümün ilerlemesi bir **Context** ile içerideki `WordHighlight`'a verilir (`ScrollProgressContext.ts`). Metin bölümün %70'inde tamamen aydınlanmış olur (`TEXT_END`); son %30'da ziyaretçi metni rahatça okur.
 4. **Sütunlar:** Her sütunda proje kutuları iki kez dizilir. Soldaki sütun `0% → -50%`, sağdaki `-50% → 0%` kayar. Yüzde, sütunun **kendi** yüksekliğine göredir. Sütun iki kopya içerdiği için %50 tam bir kopya demektir. Böylece JavaScript ile yükseklik ölçmeye gerek kalmaz.
 5. **Sayaç:** İlerleme her değiştiğinde `getActiveIndex` (`filmStripMath.ts`) kaçıncı projede olunduğunu hesaplar.
+6. **Klavye:** Bir proje kutusu odak alınca (`onFocus`), sayfa o kutunun ekranın ortasında olduğu noktaya kaydırılır (`showFocusedTile`).
 
 ## Kod üzerinden açıklama
 ```tsx
@@ -38,11 +39,32 @@ useMotionValueEvent(scrollYProgress, "change", (progress) => {
 ```
 Kaydırma her karede değişir, ama `setActiveIndex` aynı sayıyı tekrar verdiğinde React yeniden çizmez. Bölüm başına yalnızca 4 kez çizim olur.
 
+```tsx
+function showFocusedTile(event: FocusEvent<HTMLUListElement>) {
+  ...
+  if (!section || !pin || !tile || !column || getComputedStyle(pin).position !== "sticky") return;
+  const top = getTileScrollTop({ sectionTop, sectionHeight, viewportHeight, columnHeight,
+    tileTop: tile.offsetTop, tileHeight: tile.offsetHeight });
+  window.scrollTo({ top, behavior: "instant" });
+}
+```
+**Neden var? (2026-12-09 denetiminde bulunan hata):** Klavyeyle Tab'a basan biri 3. veya 4. kutuya geldiğinde kutu ekranın çok altındaydı. Tarayıcı odaklanan elemanı her zaman göstermeye çalışır; `overflow: hidden` olan `.pin` kutusunun **içini** 673–892 px kaydırdı. Metin ve yan yazı ekrandan çıktı ve öyle kaldı. Çözüm iki parçalı:
+- CSS'te `overflow: clip` (`FilmStrip.module.css`): kutu artık içeriden kaydırılamaz.
+- Bu fonksiyon: sayfayı, sütunun o kutuyu ekranın ortasına getirdiği noktaya kaydırır. Hesap `filmStripMath.ts`'teki saf fonksiyonda.
+
+Ayrıntılar:
+- `focus` olayı **kabarcıklanır** (event bubbling: React'te `onFocus`, içerideki bir bağlantı odak alınca listeye kadar çıkar). Bu yüzden 4 bağlantıya ayrı ayrı değil, listeye tek dinleyici konur (**event delegation**).
+- `offsetTop`, `transform`'u yok sayar: kutunun sütun hiç kaymamışkenki yerini verir. Hesap için gereken de budur.
+- Telefonda ve hareket azaltmada `.pin` yapışkan değildir; kutu zaten sayfanın normal akışındadır, tarayıcının kendi kaydırması yeterlidir. Bu yüzden önce `position` kontrol edilir (**guard clause**).
+- `behavior: "instant"`: yumuşak kaydırma, odaklanmış kutunun bir süre görünmemesine yol açardı.
+
 ## Kullanılan kavramlar
 - **Sticky positioning (pinning):** Elemanın kaydırılan alan içinde bir noktaya yapışması.
 - **Scroll-linked animation, MotionValue, Interpolation**
 - **React Context:** Bir değeri ara bileşenlerden prop olarak geçirmeden alt bileşenlere ulaştırmak.
 - **`inert` özniteliği:** Bir alanı etkileşimden ve erişilebilirlik ağacından çıkarır.
+- **Event bubbling / event delegation:** Olay içteki elemandan üst elemanlara çıkar; tek dinleyici birçok elemana bakar.
+- **Focus visibility (WCAG 2.4.11 "Focus Not Obscured"):** Klavyeyle odaklanan eleman ekranda görünmelidir.
 - **Separation of concerns:** Hareket burada, içerik `Statement`'ta.
 
 ## Bağlantılı dosyalar
@@ -52,5 +74,6 @@ Kaydırma her karede değişir, ama `setActiveIndex` aynı sayıyı tekrar verdi
 
 ## Dikkat / sık yapılan hatalar
 - `.pin`'in herhangi bir üst elemanında `overflow: hidden` olursa `sticky` çalışmaz.
+- `.pin`'in kendisinde `overflow: hidden` kullanmayın, `clip` kalmalı: `hidden` kutu odakla içeriden kayar (yukarıdaki hata). `e2e/home.spec.ts` bunu yakalar.
 - Sütunların ekranı her zaman doldurması için bir kopyanın ekrandan uzun olması gerekir. Proje sayısı çok azalırsa (örneğin 2), kopya sayısını artırmak gerekir.
 - Telefonda ve hareket azaltmada sabitleme kapalıdır (CSS). Bu yüzden sayaç ve sağ sütun orada gizlidir.

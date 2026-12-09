@@ -7,8 +7,15 @@ import type { TextMark, TextNode } from "../types";
 // must never be able to run code in a visitor's browser.
 const SAFE_LINK_PREFIXES = ["https://", "http://", "mailto:", "/"];
 
+// "//evil.example" and "/\evil.example" look like same-site paths but browsers
+// open them as another site's address (a backslash is read as a slash).
+const OTHER_SITE_PREFIXES = ["//", "/\\"];
+
 export function isSafeHref(href: string): boolean {
-  return SAFE_LINK_PREFIXES.some((prefix) => href.startsWith(prefix)) && !href.startsWith("//");
+  const hasSafePrefix = SAFE_LINK_PREFIXES.some((prefix) => href.startsWith(prefix));
+  const pointsToOtherSite = OTHER_SITE_PREFIXES.some((prefix) => href.startsWith(prefix));
+
+  return hasSafePrefix && !pointsToOtherSite;
 }
 
 // Wraps text in the element of one mark: bold -> <strong>, link -> <a>...

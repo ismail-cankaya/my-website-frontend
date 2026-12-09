@@ -8,6 +8,7 @@
 | Bölümler sırayla | Beş `h2` başlığı prototipteki sırada ("Son yazılar" Phase 3b'de eklendi). Bölüm silinir ya da yer değiştirirse kırılır. |
 | Film şeridi: her proje bir kez | "Geliştirdiğimiz projeler" listesinde 4 bağlantı var; ilki `/tr/projeler/gorev-takibi`'ye gider. Tekrar eden kopyalar `inert` olduğu için sayılmaz. |
 | Film şeridi: ters yönde akış (masaüstü) | Bölümde aşağı kaydırınca sol sütun yukarı (y azalır), sağ sütun aşağı (y artar) kayar. |
+| Film şeridi: klavye (masaüstü) | Dört proje kutusuna sırayla odaklanılır. Her seferinde sabitlenmiş kutunun içi kaymamış olmalı (`scrollTop` 0) ve odaklanan kutu ekranda görünmeli. 2026-12-09 denetiminde bulunan hatanın regresyon testi. |
 | Öne çıkan projeler | "Projeler" listesinde 3 bağlantı var ve ilki `/tr/projeler/gorev-takibi`'ye gider. |
 | Son yazılar (Phase 3b) | "Son yazılar" listesinde 3 bağlantı var, aralarında bir haber de var; ilki makaleye gider. |
 | Sayaçlar | Rakamlar ekrana girince sayar ve `%99,9`'da durur. |
@@ -41,11 +42,17 @@ const columnOffsets = () => section.locator("[data-motion]:has(ul)").evaluateAll
 ```
 Sütunların dikey kayması hesaplanmış `transform` değerinden okunur. **`DOMMatrix`** bu değeri sayılara ayırır; `m42` dikey kaymadır (piksel). Ardından `expect.poll` değer değişene kadar tekrar dener, çünkü Motion yeni değeri bir sonraki karede yazar.
 
+```ts
+const pin = page.locator("section").filter({ has: strip }).locator("[data-pin]");
+expect(await pin.evaluate((element) => element.scrollTop)).toBe(0);
+```
+Sabitlenmiş kutu `data-pin` ile bulunur (CSS Modules sınıf adları derlemede değiştiği için sınıfla aranmaz). `scrollTop` 0'dan büyükse kutu içeriden kaymış demektir.
+
 **Phase 3b:** Sayfanın aşağısındaki bağlantılara `clickWhenSettled` ile tıklanır (`helpers.ts`). Doğrudan `click()` yumuşak kaydırmayla yarışıyor ve test ara sıra kalıyordu.
 
 ## Kullanılan kavramlar
 - **End-to-end (E2E) test**, **Web-first assertions** (Playwright koşul sağlanana kadar bekler)
-- **Polling assertion (`expect.poll`)**, **DOMMatrix**
+- **Polling assertion (`expect.poll`)**, **DOMMatrix**, **Regression test** (düzeltilen bir hatanın geri gelmesini yakalar)
 - **Accessible queries:** Elemanlar rol ve adla bulunur (`getByRole("region", { name: "Rakamlarla biz" })`).
 
 ## Bağlantılı dosyalar

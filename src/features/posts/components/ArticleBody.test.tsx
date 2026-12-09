@@ -67,5 +67,7 @@ describe("isSafeHref", () => {
   it("blocks scripts and protocol-relative addresses", () => {
     expect(isSafeHref("javascript:alert(1)")).toBe(false);
     expect(isSafeHref("//evil.example")).toBe(false);
+    // Browsers read a backslash after the first slash as "//", another site's address.
+    expect(isSafeHref("/\\evil.example")).toBe(false);
   });
 });
