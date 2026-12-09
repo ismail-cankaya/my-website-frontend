@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   // Static shell + cached parts, dynamic only where we opt in.
   cacheComponents: true,
   partialPrefetching: true,
+  // Dev only: lets a browser that opens the site by its network address
+  // (the "Network:" line of `next dev`) load the dev scripts. Without it,
+  // React never starts on that address and no animation runs.
+  allowedDevOrigins: ["192.168.56.1"],
 };
 
 export default withNextIntl(nextConfig);

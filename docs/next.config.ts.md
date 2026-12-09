@@ -24,6 +24,11 @@ partialPrefetching: true,
 - **`partialPrefetching`**: Kullanıcı bir bağlantının üzerine geldiğinde, gideceği sayfanın hazır kısmı önceden indirilir. Next.js bu iki ayarın birlikte yazılmasını istiyor.
 
 ```ts
+allowedDevOrigins: ["192.168.56.1"],
+```
+- **`allowedDevOrigins`**: Yalnızca geliştirme (`next dev`) sırasında işe yarar. `next dev` iki adres yazar: `localhost:3000` ve ağ adresi (`Network:` satırı, bizde `192.168.56.1`). Next.js 16 güvenlik için, `localhost` dışındaki adreslerden gelen geliştirme isteklerini (anlık yenileme bağlantısı `/_next/hmr` gibi) engeller. Site ağ adresinden açılınca bu engel yüzünden React sayfayı hiç **hydrate** etmez (canlandırmaz): HTML görünür ama JavaScript ile çalışan hiçbir şey çalışmaz. Kelime kelime aydınlanan metin, yapışkan hikâye bölümü ve yumuşak kaydırma durur. Bu satır o adrese izin verir. Canlı sitede (`next build` + `next start`) hiçbir etkisi yoktur.
+
+```ts
 export default withNextIntl(nextConfig);
 ```
 Bu, **Decorator / Higher-Order Function** fikridir: bir fonksiyon, ayar nesnesini alır ve üzerine kendi ayarlarını ekleyip geri verir.
@@ -32,6 +37,8 @@ Bu, **Decorator / Higher-Order Function** fikridir: bir fonksiyon, ayar nesnesin
 - **Cache Components / Partial Prerendering (PPR):** Bir sayfanın statik ve dinamik parçalarını ayırıp statik kısmı önceden üretme.
 - **Plugin (eklenti):** Bir aracın davranışını, aracın koduna dokunmadan genişletmek.
 - **Higher-Order Function:** Fonksiyon alan veya fonksiyon/nesne döndüren fonksiyon.
+- **Hydration (canlandırma):** Sunucudan gelen hazır HTML'e tarayıcıda React'in bağlanması. Tıklamalar, animasyonlar ve durum (state) ancak bundan sonra çalışır.
+- **Origin (köken):** Bir sayfanın protokol + adres + port üçlüsü. `http://localhost:3000` ile `http://192.168.56.1:3000` farklı kökenlerdir.
 
 ## Bağlantılı dosyalar
 - `src/lib/i18n/request.ts`: eklentinin işaret ettiği dil ayar dosyası
@@ -39,4 +46,5 @@ Bu, **Decorator / Higher-Order Function** fikridir: bir fonksiyon, ayar nesnesin
 
 ## Dikkat / sık yapılan hatalar
 - Cache Components açıkken `export const dynamicParams` ve `export const runtime` gibi eski sayfa ayarları kullanılamaz; derleme hata verir.
+- Ağ adresiniz değişirse (başka bir ağ kartı, başka bir bilgisayar), `next dev` çıktısındaki `Network:` adresini `allowedDevOrigins` listesine ekleyin ve sunucuyu yeniden başlatın. Belirti: sayfa açılır ama hiçbir animasyon çalışmaz, konsolda `/_next/hmr` WebSocket hatası görünür.
 - `new Date()` veya `Math.random()` gibi her çalışmada farklı sonuç veren kodlar ya `"use cache"` ile önbelleğe alınmalı ya da açıkça dinamik yapılmalıdır. Bkz. `SiteFooter.tsx`.
