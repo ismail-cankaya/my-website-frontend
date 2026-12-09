@@ -8,12 +8,20 @@ Tiptap JSON'unda metin parçaları "işaret" (mark) listesi taşır: `{ text: "m
 ## Kod üzerinden açıklama
 ```ts
 const SAFE_LINK_PREFIXES = ["https://", "http://", "mailto:", "/"];
+const OTHER_SITE_PREFIXES = ["//", "/\\"];
 
 export function isSafeHref(href: string): boolean {
-  return SAFE_LINK_PREFIXES.some((prefix) => href.startsWith(prefix)) && !href.startsWith("//");
+  const hasSafePrefix = SAFE_LINK_PREFIXES.some((prefix) => href.startsWith(prefix));
+  const pointsToOtherSite = OTHER_SITE_PREFIXES.some((prefix) => href.startsWith(prefix));
+
+  return hasSafePrefix && !pointsToOtherSite;
 }
 ```
-Bağlantılar bir **izin listesi** (allowlist) ile kontrol edilir. `javascript:alert(1)` gibi bir adres tıklandığında kod çalıştırır; bu bir **XSS** (siteler arası betik) açığıdır. Yazılar admin panelinde yazılacak (Phase 6); bir hesap ele geçirilse bile bağlantı kod çalıştıramamalı. `//evil.example` biçimi de reddedilir: `/` ile başlar ama başka bir siteye gider (protocol-relative URL). "Yasaklıları say" yerine "izinlileri say" yaklaşımı daha güvenlidir; unutulan bir tehlikeli biçim kendiliğinden reddedilir.
+Bağlantılar bir **izin listesi** (allowlist) ile kontrol edilir. `javascript:alert(1)` gibi bir adres tıklandığında kod çalıştırır; bu bir **XSS** (siteler arası betik) açığıdır. Yazılar admin panelinde yazılacak (Phase 6); bir hesap ele geçirilse bile bağlantı kod çalıştıramamalı. "Yasaklıları say" yerine "izinlileri say" yaklaşımı daha güvenlidir; unutulan bir tehlikeli biçim kendiliğinden reddedilir.
+
+İzin listesindeki `/` (site içi adres) için iki istisna vardır (`OTHER_SITE_PREFIXES`):
+- `//evil.example`: `/` ile başlar ama başka bir siteye gider (**protocol-relative URL**).
+- `/\evil.example`: Tarayıcılar `http`/`https` adreslerinde ters eğik çizgiyi (`\`) düz eğik çizgi gibi okur; bu adres de `//evil.example` olur. Saldırganların bilinen bir hilesi (**open redirect** atlatması). 2026-12-09 denetiminde bulundu ve testle kapatıldı.
 
 ```tsx
 function applyMark(children: ReactNode, mark: TextMark): ReactNode {

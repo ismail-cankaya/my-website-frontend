@@ -6,7 +6,7 @@
 1. Başlık `h2`, kalın metin `strong`, bağlantı doğru adresle, alıntı `blockquote`, iki liste maddesi, kod `pre` içinde, not kutusu `role="note"`, görsel açıklamalı `figure`.
 2. `"<b>not bold</b>"` metni **metin olarak** görünür, kalın bir element oluşmaz (XSS koruması).
 3. `javascript:alert(1)` bağlantısı `a` elementi olmaz; metin düz yazı olarak kalır.
-4. `isSafeHref`: web, e-posta ve site içi adreslere izin verir; `javascript:` ve `//` ile başlayanları reddeder.
+4. `isSafeHref`: web, e-posta ve site içi adreslere izin verir; `javascript:`, `//` ve `/\` ile başlayanları reddeder (son ikisi `/` ile başlasa da başka siteye gider).
 
 ```ts
 import { bold, bulletList, ... } from "../mock-data/builders";
