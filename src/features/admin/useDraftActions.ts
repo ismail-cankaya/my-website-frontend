@@ -23,6 +23,8 @@ export type DraftApi<Content, Item extends DraftItem<Content>> = {
   unpublish: (id: string) => Promise<Item>;
   discard: (id: string) => Promise<Item>;
   remove: (id: string) => Promise<void>;
+  // Drops the site's cached content of this kind, so a change it shows appears at once.
+  refreshSite: () => Promise<void>;
 };
 
 export type DraftPaths = {
@@ -83,6 +85,17 @@ export function useDraftActions<Content extends object, Item extends DraftItem<C
     }
   }
 
+  // After publish, unpublish and delete: the change is already saved. If the site's
+  // cache cannot be dropped now, the site refreshes itself within the hour
+  // (cacheLife "hours" in features/*/api.ts), so it is not an error for the form.
+  async function refreshSite() {
+    try {
+      await api.refreshSite();
+    } catch {
+      // Nothing to show: see above.
+    }
+  }
+
   // Saves the form if it has changes; returns the draft the next request builds on.
   async function saveIfDirty(): Promise<Item> {
     if (!isDirty) return saved;
@@ -103,13 +116,17 @@ export function useDraftActions<Content extends object, Item extends DraftItem<C
   function publish() {
     return run("publish", async () => {
       const base = await saveIfDirty();
-      succeed(await api.publish({ id, version: base.version }), "publish");
+      const next = await api.publish({ id, version: base.version });
+      await refreshSite();
+      succeed(next, "publish");
     });
   }
 
   function unpublish() {
     return run("unpublish", async () => {
-      succeed(await api.unpublish(id), "unpublish");
+      const next = await api.unpublish(id);
+      await refreshSite();
+      succeed(next, "unpublish");
     });
   }
 
@@ -125,6 +142,7 @@ export function useDraftActions<Content extends object, Item extends DraftItem<C
   function remove() {
     return run("remove", async () => {
       await api.remove(id);
+      await refreshSite();
       router.push(paths.list);
     });
   }

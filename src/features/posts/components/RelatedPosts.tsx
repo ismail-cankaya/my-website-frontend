@@ -5,12 +5,12 @@ import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-import type { LocalizedPost } from "../types";
+import type { PostSummary } from "../types";
 import { PostCard } from "./PostCard";
 import styles from "./RelatedPosts.module.css";
 
 type RelatedPostsProps = {
-  posts: LocalizedPost[];
+  posts: PostSummary[];
 };
 
 // "More posts" at the end of an article, so the reader has somewhere to go next.

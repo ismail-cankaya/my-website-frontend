@@ -8,7 +8,7 @@ Prototip V2'deki "Son yazılar" görünümüdür. Ana sayfada (`LatestPosts`) ve
 ## Kod üzerinden açıklama
 ```tsx
 type PostRowProps = {
-  post: LocalizedPost;
+  post: PostSummary;
   headingLevel?: "h2" | "h3";
 };
 ```

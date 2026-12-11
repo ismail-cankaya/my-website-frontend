@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ApiError } from "@/lib/api-client";
 
-import { deletePost, publishPost, savePost } from "../browserApi";
+import { deletePost, publishPost, refreshSiteContent, savePost } from "../browserApi";
 import { emptyPostContent } from "../postDraft";
 import type { AdminPost, PostDraftContent } from "../types";
 import { PostEditor } from "./PostEditor";
@@ -27,6 +27,7 @@ vi.mock("../browserApi", () => ({
   unpublishPost: vi.fn(),
   discardPostChanges: vi.fn(),
   deletePost: vi.fn(),
+  refreshSiteContent: vi.fn(),
 }));
 
 const saveMock = vi.mocked(savePost);
@@ -149,6 +150,7 @@ describe("PostEditor", () => {
     await userEvent.click(within(dialog).getByRole("button", { name: "deletePost.confirm" }));
 
     expect(deleteMock).toHaveBeenCalledWith("b1");
+    expect(vi.mocked(refreshSiteContent)).toHaveBeenCalledWith("posts");
     expect(router.push).toHaveBeenCalledWith("/admin/blog");
   });
 

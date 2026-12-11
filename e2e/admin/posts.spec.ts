@@ -104,11 +104,26 @@ test("a blog post goes from empty draft to the site and away again", async ({ pa
   ]);
   expect((await request.get(publicPost("e2e-post", "en"))).status()).toBe(200);
 
+  // The site shows it at once: publishing dropped the site's cached posts.
+  const site = await page.context().newPage();
+  await site.goto("/tr/blog");
+  await expect(site.getByRole("link", { name: /E2E Yazısı/ }).first()).toBeVisible();
+  await site.goto("/tr/blog/e2e-yazisi");
+  await expect(site.getByRole("heading", { level: 1 })).toHaveText("E2E Yazısı");
+  await expect(site.getByRole("heading", { level: 2, name: "Giriş" })).toBeVisible();
+  await site.goto("/en/blog/e2e-yazisi");
+  await expect(site).toHaveURL("/en/blog/e2e-post");
+
   // Take it off the site, then delete it.
   await page.getByRole("button", { name: "Yayından kaldır" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Yayından kaldır" }).click();
   await expect(page.getByRole("status")).toHaveText("Yayından kaldırıldı.");
   expect((await request.get(publicPost("e2e-yazisi", "tr"))).status()).toBe(404);
+  await site.goto("/tr/blog/e2e-yazisi");
+  await expect(site.getByRole("heading", { level: 1 })).toHaveText("Aradığınız sayfa bulunamadı.");
+  await site.goto("/tr/blog");
+  await expect(site.getByRole("link", { name: /E2E Yazısı/ })).toHaveCount(0);
+  await site.close();
 
   await page.getByRole("button", { name: "Sil" }).click();
   const dialog = page.getByRole("dialog", { name: "Yazı silinsin mi?" });

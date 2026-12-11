@@ -4,7 +4,7 @@ import { getLocale } from "next-intl/server";
 import { ReadingProgress } from "@/components/motion/ReadingProgress";
 import { redirect } from "@/lib/i18n/navigation";
 
-import { findPostAddress, getPost, getRelatedPosts } from "../api";
+import { getPost, getRelatedPosts } from "../api";
 import { getPostHref } from "../paths";
 import type { PostType } from "../types";
 import { ArticleBody } from "./ArticleBody";
@@ -22,16 +22,14 @@ type ArticlePageProps = {
 // so the two pages can never drift apart.
 export async function ArticlePage({ type, slug }: ArticlePageProps) {
   const locale = await getLocale();
-  const post = await getPost(locale, type, slug);
+  const post = await getPost(locale, slug);
 
-  if (!post) {
-    // The slug may belong to the other language (language switch) or to the other type.
-    // Send the visitor to the post's real address; otherwise there is no such post.
-    const address = await findPostAddress(locale, slug);
-    if (address) {
-      redirect({ href: getPostHref(address.type, address.slug), locale });
-    }
-    notFound();
+  if (!post) notFound();
+
+  // The slug may belong to the other language (language switch) or the post to
+  // the other type: send the visitor to the post's real address.
+  if (post.type !== type || post.slug !== slug) {
+    redirect({ href: getPostHref(post.type, post.slug), locale });
   }
 
   const relatedPosts = await getRelatedPosts(locale, post.id);

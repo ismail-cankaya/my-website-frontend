@@ -4,11 +4,11 @@ import { formatDate } from "@/lib/format/formatDate";
 import { Link } from "@/lib/i18n/navigation";
 
 import { getPostHref } from "../paths";
-import type { LocalizedPost } from "../types";
+import type { PostSummary } from "../types";
 import styles from "./PostRow.module.css";
 
 type PostRowProps = {
-  post: LocalizedPost;
+  post: PostSummary;
   // h3 under a section title (home), h2 directly under the page title (list pages).
   headingLevel?: "h2" | "h3";
 };

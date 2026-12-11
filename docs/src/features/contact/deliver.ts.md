@@ -1,9 +1,9 @@
 # `src/features/contact/deliver.ts`
 
-> **Özet:** Geçerli bir mesajın gideceği yer. Phase 7'ye kadar mesaj kabul edilir ama hiçbir yere gönderilmez.
+> **Özet:** Geçerli bir mesajın gideceği yer. Phase 7c'ye kadar mesaj kabul edilir ama hiçbir yere gönderilmez.
 
 ## Ne işe yarar?
-Karar 2-A'nın "sahte gönderim" kısmıdır. Formun bütün akışı (doğrulama, hata, başarı, JavaScript'siz gönderim) bugünden kurulup test edilebilir. Phase 7'de yalnızca bu fonksiyonun içi değişir (backend'e `POST /api/v1/contact`); form, action ve testler aynı kalır. Bu bir **seam** (dikiş yeri): davranışın değiştirileceği tek nokta.
+Karar 2-A'nın "sahte gönderim" kısmıdır. Formun bütün akışı (doğrulama, hata, başarı, JavaScript'siz gönderim) bugünden kurulup test edilebilir. Phase 7c'de yalnızca bu fonksiyonun içi değişir (backend'e `POST /api/v1/contact`); form, action ve testler aynı kalır. Bu bir **seam** (dikiş yeri): davranışın değiştirileceği tek nokta.
 
 ## Kod üzerinden açıklama
 ```ts

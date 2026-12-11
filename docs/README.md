@@ -21,7 +21,7 @@ Projeyi ilk kez okuyorsan bu sırayla git; her adım bir öncekinin üstüne kur
 5. **Hareket nasıl yönetiliyor?** `src/components/motion/LineReveal.tsx` → `Reveal.tsx` → `PageTransition.tsx`
 6. **Etkileşimli bileşen:** `src/components/layout/SiteHeader.tsx` → `src/lib/hooks/useScrolled.ts`
 7. **Bir özellik bölümü:** `src/features/home/components/Hero.tsx`
-8. **Veri nereden geliyor? (Phase 3a)** `src/features/projects/types.ts` → `mock-data.ts` → `api.ts`
+8. **Veri nereden geliyor? (Phase 7a)** `src/features/projects/types.ts` → `api.ts` → `src/lib/public-api.ts` → `src/lib/api-client.ts`; önbellek: `src/lib/content-cache.ts`, `src/app/admin/site-content/route.ts`
 9. **Dinamik sayfa ve dile göre adres:** `src/app/[locale]/(navy)/projects/[slug]/page.tsx` → `src/components/layout/LanguageSwitcher.tsx` → `src/lib/i18n/alternates.ts`
 10. **Kaydırmaya bağlı hareket:** `src/components/motion/HeroParallax.tsx` → `ScaleOnScroll.tsx` → `StickyStory.tsx` → `CountUp.tsx`
 11. **Yazı gövdesi ve güvenlik (Phase 3b):** `src/features/posts/types.ts` → `components/ArticleBody.tsx` → `components/RichText.tsx` → `components/ArticlePage.tsx`

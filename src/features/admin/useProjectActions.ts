@@ -4,6 +4,7 @@ import {
   deleteProject,
   discardProjectChanges,
   publishProject,
+  refreshSiteContent,
   saveProject,
   unpublishProject,
 } from "./browserApi";
@@ -22,6 +23,7 @@ const PROJECT_API: DraftApi<ProjectDraftContent, AdminProject> = {
   unpublish: unpublishProject,
   discard: discardProjectChanges,
   remove: deleteProject,
+  refreshSite: () => refreshSiteContent("projects"),
 };
 
 const PROJECT_PATHS: DraftPaths = { list: PROJECTS_PATH, preview: getPreviewPath };

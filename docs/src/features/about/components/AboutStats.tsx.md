@@ -10,7 +10,7 @@ const ABOUT_STATS = [
   { id: "releases", value: 340 },
 ] as const;
 ```
-Yer tutucu değerler; Phase 7'de API'den gelecek. Değerler kodda, etiketler çeviri dosyasında.
+Yer tutucu değerler; API'den gelmeleri Phase 7c'ye bırakıldı. Değerler kodda, etiketler çeviri dosyasında.
 
 ```tsx
 <section className={styles.stats} aria-label={t("label")}>

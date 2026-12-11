@@ -4,11 +4,11 @@ import { formatDate } from "@/lib/format/formatDate";
 import { Link } from "@/lib/i18n/navigation";
 
 import { getPostHref } from "../paths";
-import type { LocalizedPost } from "../types";
+import type { PostSummary } from "../types";
 import styles from "./PostCard.module.css";
 
 type PostCardProps = {
-  post: LocalizedPost;
+  post: PostSummary;
 };
 
 // A text-only card for "More posts" under an article: type · date, title, excerpt.

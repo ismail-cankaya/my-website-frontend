@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ApiError } from "@/lib/api-client";
 
-import { deleteProject, publishProject, saveProject } from "../browserApi";
+import { deleteProject, publishProject, refreshSiteContent, saveProject } from "../browserApi";
 import { emptyProjectContent } from "../projectDraft";
 import type { AdminProject, ProjectDraftContent } from "../types";
 import { ProjectEditor } from "./ProjectEditor";
@@ -25,12 +25,14 @@ vi.mock("../browserApi", () => ({
   saveProject: vi.fn(),
   publishProject: vi.fn(),
   unpublishProject: vi.fn(),
+  refreshSiteContent: vi.fn(),
   discardProjectChanges: vi.fn(),
   deleteProject: vi.fn(),
 }));
 
 const saveMock = vi.mocked(saveProject);
 const publishMock = vi.mocked(publishProject);
+const refreshSiteMock = vi.mocked(refreshSiteContent);
 const deleteMock = vi.mocked(deleteProject);
 
 function project(overrides: Partial<AdminProject> = {}): AdminProject {
@@ -124,6 +126,20 @@ describe("ProjectEditor", () => {
     expect(saveMock.mock.invocationCallOrder[0]).toBeLessThan(
       publishMock.mock.invocationCallOrder[0],
     );
+    expect(refreshSiteMock).toHaveBeenCalledWith("projects");
+  });
+
+  it("reports publishing as done even when the site's cache cannot be refreshed", async () => {
+    publishMock.mockResolvedValue(project({ version: 5, status: "published" }));
+    refreshSiteMock.mockRejectedValueOnce(
+      new ApiError({ status: 0, code: "NETWORK_ERROR", message: "" }),
+    );
+    renderEditor();
+
+    await userEvent.click(screen.getByRole("button", { name: "publish" }));
+
+    expect(await screen.findByText("done.publish")).toHaveAttribute("role", "status");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
   it("shows publish errors on their fields and tabs", async () => {

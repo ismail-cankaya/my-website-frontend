@@ -8,8 +8,10 @@ const PROJECT_API: DraftApi<ProjectDraftContent, AdminProject> = {
   save: saveProject,
   publish: publishProject,
   …
+  refreshSite: () => refreshSiteContent("projects"),
 };
 ```
+`refreshSite`: yayınla, yayından kaldır ve silden sonra sitenin proje önbelleğini boşaltır (Phase 7a).
 `DraftApi` tipi, verilen fonksiyonların doğru imzada olduğunu derleyicide denetler. Kuralların kendisi (sürüm, hata, önizleme sekmesi) `useDraftActions.ts`'te anlatılır.
 
 - `PROJECTS_PATH` = `/admin/projects`

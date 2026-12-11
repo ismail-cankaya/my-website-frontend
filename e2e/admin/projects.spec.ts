@@ -77,6 +77,13 @@ test("a project goes from empty draft to the site and away again", async ({ page
   await expect(page.getByText("Yayında", { exact: true }).filter({ visible: true })).toBeVisible();
   expect((await request.get(publicProject("e2e-projesi"))).status()).toBe(200);
 
+  // The site shows it at once: publishing dropped the site's cached projects.
+  const site = await page.context().newPage();
+  await site.goto("/tr/projeler");
+  await expect(site.getByRole("link", { name: /E2E Projesi/ }).first()).toBeVisible();
+  await site.goto("/tr/projeler/e2e-projesi");
+  await expect(site.getByRole("heading", { level: 1 })).toHaveText("E2E Projesi");
+
   // Move it up one place; the order survives a reload. (Other tests' drafts
   // may be in the list too, so the position is compared, not fixed.)
   await page.getByRole("link", { name: "Projeler" }).first().click();
@@ -95,6 +102,9 @@ test("a project goes from empty draft to the site and away again", async ({ page
   await page.getByRole("dialog").getByRole("button", { name: "Yayından kaldır" }).click();
   await expect(page.getByRole("status")).toHaveText("Yayından kaldırıldı.");
   expect((await request.get(publicProject("e2e-projesi"))).status()).toBe(404);
+  await site.goto("/tr/projeler");
+  await expect(site.getByRole("link", { name: /E2E Projesi/ })).toHaveCount(0);
+  await site.close();
 
   await page.getByRole("button", { name: "Sil" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Sil" }).click();

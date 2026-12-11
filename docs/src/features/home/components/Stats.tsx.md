@@ -26,4 +26,4 @@ Bölümün görünür başlığı yok; ekran okuyucu için adı ("Rakamlarla biz
 - `e2e/home.spec.ts`, `e2e/reduced-motion.spec.ts`
 
 ## Dikkat
-- Rakamlar şimdilik sabit (sahte). Phase 7'de API'den gelecek.
+- Rakamlar şimdilik sabit (sahte). API'den gelmeleri Phase 7c'ye bırakıldı (backend'de karşılığı yok).

@@ -7,20 +7,18 @@
 
 ## Kod üzerinden açıklama
 ```tsx
-const post = await getPost(locale, type, slug);
+const post = await getPost(locale, slug);
 
-if (!post) {
-  const address = await findPostAddress(locale, slug);
-  if (address) {
-    redirect({ href: getPostHref(address.type, address.slug), locale });
-  }
-  notFound();
+if (!post) notFound();
+
+if (post.type !== type || post.slug !== slug) {
+  redirect({ href: getPostHref(post.type, post.slug), locale });
 }
 ```
-Üç durum:
-1. Yazı bu dilde ve bu türde var → sayfa çizilir.
-2. Slug başka dilin (dil değiştirici slug'ı korur: `/en/blog/monolitten-...`) veya başka türün → yazının gerçek adresine **yönlendirme**.
-3. Hiçbir dil bu slug'ı bilmiyor → **404**, kum temalı `(sand)/not-found.tsx`.
+API slug'ı her dilde ve her türde tanır; yazı bu sayfanın dilinde, kendi türü ve bu dildeki slug'ıyla gelir. Üç durum:
+1. Hiçbir yazı bu slug'ı bilmiyor → **404**, kum temalı `(sand)/not-found.tsx`.
+2. Slug başka dilin (dil değiştirici slug'ı korur: `/en/blog/monolitten-...`) veya yazı başka türün → yazının gerçek adresine **yönlendirme**.
+3. Yazı bu dilde ve bu türde → sayfa çizilir.
 
 `redirect` ve `notFound` fonksiyonları **hata fırlatarak** çalışır (throw); sonraki satırlar çalışmaz. Bu yüzden `notFound()`'dan sonra `post`'un var olduğu bilinir.
 

@@ -8,16 +8,15 @@
 ## Kod üzerinden açıklama
 ```ts
 export async function getArticleStaticParams() {
-  const slugs = await getAllPostSlugs();
-  return slugs.map((slug) => ({ slug }));
+  return toSlugParams(await getAllPostSlugs());
 }
 ```
-Her iki sayfa da **bütün** slug'larla (iki dil, iki tür) önceden üretilir. Gerçek sayfa olmayan birleşimler (ör. `/tr/blog/saha-ekibi-yeni-surum`) yalnızca yönlendirme yapar. Yönlendirme derlemede belirlendiği için gerçek bir **HTTP 307** olur; istek anında belirlenseydi Cache Components akışı içinde 200 olarak gelirdi (Phase 3a notları).
+Her iki sayfa da **bütün** slug'larla (iki dil, iki tür; API'den) önceden üretilir. Hiç yazı yoksa `toSlugParams` tek bir yer tutucu verir (Cache Components boş listeyle derlemeyi durdurur). Derlemeden sonra yayınlanan yazının sayfası ilk ziyarette üretilir ve saklanır. Gerçek sayfa olmayan birleşimler (ör. `/tr/blog/saha-ekibi-yeni-surum`) yalnızca yönlendirme yapar. Yönlendirme derlemede belirlendiği için gerçek bir **HTTP 307** olur; istek anında belirlenseydi Cache Components akışı içinde 200 olarak gelirdi (Phase 3a notları).
 
 ```ts
 alternates: buildAlternates(locale, (language) => getPostHref(post.type, post.slugs[language])),
 ```
-`canonical` ve `hreflang` bağlantıları her dilin **kendi slug'ını** gösterir: `/tr/blog/monolitten-...` ↔ `/en/blog/from-monolith-...`.
+`canonical` ve `hreflang` bağlantıları her dilin **kendi slug'ını** gösterir: `/tr/blog/monolitten-...` ↔ `/en/blog/from-monolith-...`. Adres yazının gerçek adresi değilse (başka dil ya da tür; sayfa zaten yönlendirir) meta bilgisi boş döner.
 
 ## Kullanılan kavramlar
 - **generateStaticParams**, **Metadata API**, **hreflang / canonical**, **DRY**

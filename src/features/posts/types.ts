@@ -67,29 +67,33 @@ export type PostBody = { type: "doc"; content: BlockNode[] };
 // ---------------------------------------------------------------------------
 
 // Everything that is written differently in each language, including the address.
+// What is written differently in each language, including the address.
 export type PostTranslation = {
   slug: string;
   title: string;
   excerpt: string;
   author: string;
   tags: string[];
-  body: PostBody;
 };
 
-// A post as it is stored: shared fields + one translation per language.
-export type Post = {
+// What every language of a post shares.
+export type PostSharedFields = {
   id: string;
   type: PostType;
   // ISO date: "2026-12-04"
   publishedAt: string;
   cover: ProductMockVariant;
-  translations: Record<AppLocale, PostTranslation>;
 };
 
-// A post as components receive it: in one language, with every language's slug
-// (language switch, hreflang) and the reading time worked out from the body.
-export type LocalizedPost = Omit<Post, "translations"> &
+// A post in a list (cards, rows, "other posts"): one language, no body.
+// `slugs` holds every language's address (language switch, hreflang).
+export type PostSummary = PostSharedFields &
   PostTranslation & {
     slugs: Record<AppLocale, string>;
-    readingMinutes: number;
   };
+
+// A post on its own page: the summary, its body and the reading time worked out from it.
+export type LocalizedPost = PostSummary & {
+  body: PostBody;
+  readingMinutes: number;
+};

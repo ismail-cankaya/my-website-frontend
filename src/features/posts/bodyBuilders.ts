@@ -12,10 +12,10 @@ import type {
   ParagraphNode,
   PostBody,
   TextNode,
-} from "../types";
+} from "./types";
 
-// Small functions that build Tiptap JSON, so the mock posts stay short and readable.
-// They exist only for the mock data: in Phase 7 the bodies come from the API ready-made.
+// Small functions that build Tiptap JSON, so post bodies in tests stay short and readable.
+// The site itself never builds bodies: they come from the API ready-made.
 
 type Inline = string | TextNode;
 

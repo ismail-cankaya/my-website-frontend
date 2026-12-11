@@ -20,5 +20,7 @@
 
 Çeviri taklidi anahtar döndürdüğü için alanlar `fields.title`, sekmeler `tr` / `en` adıyla bulunur.
 
+Yayınladıktan sonra sitenin proje önbelleği tazelenir; tazeleme başarısız olsa da "Yayınlandı." görünür, hata görünmez.
+
 ## Bağlantılı dosyalar
 - `ProjectEditor.tsx`

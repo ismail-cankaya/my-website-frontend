@@ -12,7 +12,7 @@ import {
   link,
   paragraph,
   quote,
-} from "../mock-data/builders";
+} from "../bodyBuilders";
 import { ArticleBody } from "./ArticleBody";
 import { isSafeHref } from "./RichText";
 

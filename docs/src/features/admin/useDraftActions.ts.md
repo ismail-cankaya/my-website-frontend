@@ -6,7 +6,7 @@
 | Parametre | Anlamı |
 |---|---|
 | `item` | Sunucudan gelen taslak (`DraftItem<Content>`: durum + `content`). |
-| `api` | O içerik türünün istekleri (`DraftApi`): `save`, `publish`, `unpublish`, `discard`, `remove`. `useProjectActions.ts` ve `usePostActions.ts` bunları `browserApi.ts`'ten verir. |
+| `api` | O içerik türünün istekleri (`DraftApi`): `save`, `publish`, `unpublish`, `discard`, `remove` ve `refreshSite` (sitenin o türdeki önbelleğini boşaltır, Phase 7a). `useProjectActions.ts` ve `usePostActions.ts` bunları `browserApi.ts`'ten verir. |
 | `paths` | `list` (silindikten sonra gidilen liste), `preview(id)` (önizleme adresi). |
 
 Kanca içerik türünü bilmez; bu yüzden **generic**tir: `Content` içerik tipi, `Item` API'nin döndürdüğü taslak. Phase 6a'da yalnızca projeler için yazılmıştı (`useProjectActions`); 6b'de yazılar da aynı kurallara ihtiyaç duyunca buraya taşındı (**Strategy**: değişen kısım, yani istekler, dışarıdan verilir).
@@ -29,6 +29,7 @@ Kanca içerik türünü bilmez; bu yüzden **generic**tir: `Content` içerik tip
 - **Sil:** başarıdan sonra listeye (`paths.list`) gider.
 - **Önizle:** sekme **tıklama anında** açılır (`window.open("", "_blank")`); sonra gerekirse kaydedilir ve sekmenin adresi `paths.preview(id)` yapılır. Kayıt başarısızsa sekme kapanır. Neden: tarayıcılar yalnızca bir tıklamanın içinde açılan pencerelere izin verir; `await`'ten sonra açılan sekme açılır pencere engelleyicisine takılır.
 - **Hiçbir hata formu sıfırlamaz.** `401` → oturum mesajı; `EDIT_CONFLICT` → çakışma diyaloğu; diğerleri → alan hataları ya da genel mesaj.
+- **Sitenin önbelleği:** yayınla, yayından kaldır ve sil başarılı olunca `refreshSite()` çağrılır ve beklenir; "Yayınlandı." göründüğünde site değişikliği zaten gösterir. Bu istek başarısız olursa form hata göstermez (işlem kaydedildi); site en geç bir saatte kendini tazeler (`cacheLife("hours")`). Kaydet ve değişiklikleri at sitede görünen bir şeyi değiştirmez, çağırmaz.
 - **Güncel hâli yükle:** `router.refresh()` sayfayı sunucudan yeniden çizer; yeni `version` ile form baştan kurulur (`key`).
 
 ## Kod üzerinden açıklama

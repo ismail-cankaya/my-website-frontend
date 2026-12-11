@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ApiError } from "@/lib/api-client";
 
-import { reorderProjects } from "../browserApi";
+import { refreshSiteContent, reorderProjects } from "../browserApi";
 import type { AdminProjectSummary } from "../types";
 import { ProjectList } from "./ProjectList";
 
@@ -20,9 +20,11 @@ vi.mock("next/navigation", () => ({
 
 vi.mock("../browserApi", () => ({
   reorderProjects: vi.fn(),
+  refreshSiteContent: vi.fn(),
 }));
 
 const reorderMock = vi.mocked(reorderProjects);
+const refreshSiteMock = vi.mocked(refreshSiteContent);
 
 function summary(id: string, title: string, sortOrder: number): AdminProjectSummary {
   return {
@@ -47,6 +49,8 @@ function rowTitles(): string[] {
 beforeEach(() => {
   reorderMock.mockReset();
   refresh.mockReset();
+  refreshSiteMock.mockReset();
+  refreshSiteMock.mockResolvedValue(undefined);
 });
 
 describe("ProjectList", () => {
@@ -66,7 +70,21 @@ describe("ProjectList", () => {
 
     expect(reorderMock).toHaveBeenCalledWith(["b", "a", "c"]);
     expect(rowTitles()).toEqual(["Beta", "Alfa", "Gama"]);
+    expect(refreshSiteMock).toHaveBeenCalledWith("projects");
     expect(refresh).toHaveBeenCalled();
+  });
+
+  it("keeps the new order when the site's cache cannot be refreshed", async () => {
+    reorderMock.mockResolvedValue(undefined);
+    refreshSiteMock.mockRejectedValue(
+      new ApiError({ status: 0, code: "NETWORK_ERROR", message: "" }),
+    );
+    render(<ProjectList projects={projects} now="2026-12-11T12:00:00.000Z" />);
+
+    await userEvent.click(screen.getByRole("button", { name: "moveDown:Alfa" }));
+
+    expect(rowTitles()).toEqual(["Beta", "Alfa", "Gama"]);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
   it("disables every move button while saving", async () => {

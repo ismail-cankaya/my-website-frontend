@@ -1,31 +1,26 @@
-import { LOCALES, type AppLocale } from "@/lib/i18n/routing";
+import { cacheLife, cacheTag } from "next/cache";
 
-import { MOCK_PROJECTS } from "./mock-data";
-import type { LocalizedProject, Project } from "./types";
+import { requestJson } from "@/lib/api-client";
+import { CONTENT_TAGS } from "@/lib/content-cache";
+import { LOCALES, type AppLocale } from "@/lib/i18n/routing";
+import { isMissing, publicApiUrl } from "@/lib/public-api";
+
+import type { LocalizedProject } from "./types";
 
 // Facade: the only door to project data. Components call these functions and
-// never know where the data comes from. Today: mock-data.ts. Phase 7: the REST API.
-// Every function is async already, so nothing changes for callers when real requests arrive.
+// never know where the data comes from: the API's public project endpoints.
+// Answers are cached for an hour at most; publishing in the admin panel empties
+// the cache at once (tag "projects", see lib/content-cache.ts).
 
 const FEATURED_LIMIT = 3;
 
-function getSlugs(project: Project): Record<AppLocale, string> {
-  return { tr: project.translations.tr.slug, en: project.translations.en.slug };
-}
-
-// Picks one language out of a stored project.
-function localize(project: Project, locale: AppLocale): LocalizedProject {
-  const { translations, ...sharedFields } = project;
-
-  return { ...sharedFields, ...translations[locale], slugs: getSlugs(project) };
-}
-
-function getSortedProjects(): Project[] {
-  return [...MOCK_PROJECTS].sort((first, second) => first.order - second.order);
-}
-
+/** Every published project in one language, in the order the admin set. */
 export async function getProjects(locale: AppLocale): Promise<LocalizedProject[]> {
-  return getSortedProjects().map((project) => localize(project, locale));
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CONTENT_TAGS.projects);
+
+  return requestJson<LocalizedProject[]>(publicApiUrl("/projects", { locale }));
 }
 
 export async function getFeaturedProjects(
@@ -37,24 +32,27 @@ export async function getFeaturedProjects(
   return projects.filter((project) => project.isFeatured).slice(0, limit);
 }
 
-// Finds a project by its address in the given language. null = no such page.
+/**
+ * A project by its address, or null when there is no such project.
+ * The slug may come from any language (the language switch keeps it:
+ * /en/projects/gorev-takibi). The project still comes back in `locale`, so its
+ * `slug` differs from the one asked for: the page then redirects to it.
+ */
 export async function getProject(
   locale: AppLocale,
   slug: string,
 ): Promise<LocalizedProject | null> {
-  const project = MOCK_PROJECTS.find((item) => item.translations[locale].slug === slug);
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CONTENT_TAGS.projects);
 
-  return project ? localize(project, locale) : null;
-}
-
-// For the language switch: /en/projects/gorev-takibi carries a Turkish slug.
-// Returns the same project's slug in `locale` ("task-tracker"), or null if no language knows it.
-export async function findLocalizedSlug(locale: AppLocale, slug: string): Promise<string | null> {
-  const project = MOCK_PROJECTS.find((item) =>
-    LOCALES.some((anyLocale) => item.translations[anyLocale].slug === slug),
-  );
-
-  return project ? project.translations[locale].slug : null;
+  try {
+    const path = `/projects/${encodeURIComponent(slug)}`;
+    return await requestJson<LocalizedProject>(publicApiUrl(path, { locale }));
+  } catch (error) {
+    if (isMissing(error)) return null;
+    throw error;
+  }
 }
 
 // The project after this one; after the last project it starts again from the first.
@@ -69,7 +67,9 @@ export async function getNextProject(
   return projects[nextIndex];
 }
 
-// Every address of every project, for building the pages ahead of time.
-export async function getProjectSlugs(locale: AppLocale): Promise<string[]> {
-  return getSortedProjects().map((project) => project.translations[locale].slug);
+// Every address of every project in every language, for building the pages ahead of time.
+export async function getAllProjectSlugs(): Promise<string[]> {
+  const projects = await getProjects(LOCALES[0]);
+
+  return projects.flatMap((project) => LOCALES.map((locale) => project.slugs[locale]));
 }
