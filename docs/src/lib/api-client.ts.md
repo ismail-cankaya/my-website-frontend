@@ -6,7 +6,7 @@
 Mimari kuralı (`architecture.md`): bileşenler `fetch` çağırmaz; `features/*/…Api.ts` fonksiyonlarını kullanır, onlar da bu dosyayı. Böylece "yanıt nasıl okunur, hata nasıl anlaşılır" tek yerde yazılır. Phase 6'da admin paneli kullanıyor; Phase 7'de sitenin herkese açık sayfaları da kullanacak.
 
 API'nin yanıt biçimi (backend sözleşmesi):
-- başarı: `{ "data": … }`; içeriksiz başarı: `204`
+- başarı: `{ "data": … }`; sayfalı liste: `{ "data": [...], "meta": { "page", "pageSize", "total" } }`; içeriksiz başarı: `204`
 - hata: `{ "error": { "code": "SLUG_TAKEN", "message": "…", "details": [{ "path": "translations.en.slug", "message": "…" }] } }`
 
 ## Nasıl çalışır? (adım adım)
@@ -14,6 +14,7 @@ API'nin yanıt biçimi (backend sözleşmesi):
 2. `fetch` hiç yanıt alamazsa (ağ kopuk, sunucu kapalı) → `ApiError(status 0, "NETWORK_ERROR")`.
 3. Yanıt `2xx` değilse gövde okunur: API'nin hata biçimindeyse kod/mesaj/ayrıntılar alınır; değilse (ör. Next'in kendi `500` sayfası) `"UNKNOWN"`.
 4. `204` → `undefined`. Diğer başarılar → gövdedeki `data`.
+5. `requestPage(url)` aynı yoldan gider ama `data` ile birlikte `meta`'yı da döndürür (`PageMeta`: sayfa, sayfa boyu, toplam). Admin yazı listesi bunu kullanır (Phase 6b). İkisi de iç fonksiyon `requestBody`'yi çağırır: gönderme ve hata okuma tek yerde kalır.
 
 ## Kod üzerinden açıklama
 ```ts

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { ApiError, getApiUrl, requestJson } from "./api-client";
+import { ApiError, getApiUrl, requestJson, requestPage } from "./api-client";
 
 function jsonResponse(status: number, body: unknown): Response {
   return new Response(JSON.stringify(body), {
@@ -84,6 +84,26 @@ describe("requestJson", () => {
     const init = fetchMock.mock.calls[0][1] ?? {};
     expect(new Headers(init.headers).get("Content-Type")).toBe("application/json");
     expect(init.cache).toBe("no-store");
+  });
+});
+
+describe("requestPage", () => {
+  it("returns the items and the page details", async () => {
+    const meta = { page: 2, pageSize: 20, total: 41 };
+    stubFetch(jsonResponse(200, { data: [{ id: "a" }], meta }));
+
+    await expect(requestPage("http://api.test/items?page=2")).resolves.toEqual({
+      data: [{ id: "a" }],
+      meta,
+    });
+  });
+
+  it("throws the API's error like requestJson", async () => {
+    stubFetch(jsonResponse(401, { error: { code: "UNAUTHORIZED", message: "Sign in" } }));
+
+    const error = await catchError(requestPage("http://api.test/items"));
+
+    expect(error.status).toBe(401);
   });
 });
 

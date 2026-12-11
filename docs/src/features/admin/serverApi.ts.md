@@ -11,9 +11,14 @@ Admin sayfaları **Server Component**'tir: liste ve formun ilk hâli sunucuda, s
 3. Bilinen "yok" durumları `null`'a çevrilir: oturum yok → `getCurrentAdmin()` `null`; proje yok (`404`) ya da bozuk id (`400`) → `getAdminProject()` `null`. Sayfa buna göre giriş sayfasına yönlendirir ya da 404 gösterir.
 4. Diğer hatalar `ApiError` olarak atılır (ör. API kapalı).
 
+## Yazılar (Phase 6b)
+- `getAdminPosts({ type, page })`: bir sayfa yazı (`POSTS_PAGE_SIZE` = 20), son değişen en üstte. `type` verilmezse blog ve haberler birlikte gelir. Sayfa bilgisi (`meta`: toplam) de döner: liste sayfalamayı buradan çizer. Bunun için `requestJson` yerine `requestPage` kullanılır (`src/lib/api-client.ts`).
+- `getAdminPost(id)`: bir yazının taslağı; yoksa (`404`) ya da id bozuksa (`400`) `null`.
+- `sessionHeaders()`: çerez başlığını kuran ortak yardımcı; iki istek türü de kullanır.
+
 ## Kod üzerinden açıklama
 ```ts
-const headers = session ? { Cookie: `${SESSION_COOKIE}=${session}` } : undefined;
+return session ? { Cookie: `${SESSION_COOKIE}=${session}` } : undefined;
 ```
 Çerez yoksa başlık hiç gönderilmez; API `401` döner ve `getCurrentAdmin` `null` olur.
 

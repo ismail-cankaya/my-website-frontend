@@ -20,6 +20,16 @@ Formlar ve butonlar (Client Component'ler) bu fonksiyonları çağırır; kendil
 | `deleteProject(id)` | `DELETE …/:id` | — |
 | `reorderProjects(ids)` | `PUT /admin/projects/order` | — |
 
+Yazılar (Phase 6b) aynı istekleri `/api/v1/admin/posts` altında yapar; sıralama yoktur:
+
+| Fonksiyon | İstek |
+|---|---|
+| `createPost(content)` | `POST /admin/posts` |
+| `savePost({ id, version, content })` | `PUT /admin/posts/:id` |
+| `publishPost`, `unpublishPost`, `discardPostChanges`, `deletePost` | projelerdeki karşılıklarıyla aynı |
+
+`SaveInput<Content>`: kaydetme isteğinin ortak şekli (**generic type**); proje ve yazı aynı alanları gönderir, yalnızca içerik tipi farklıdır.
+
 `version`: formun başladığı sürüm. Arada başka biri kaydettiyse API `409 EDIT_CONFLICT` verir (**optimistic locking**, Phase 5b). Hatalar `ApiError` olarak atılır.
 
 ## Kod üzerinden açıklama

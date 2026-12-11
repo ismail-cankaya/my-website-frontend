@@ -1,9 +1,11 @@
 import type { ProductMockVariant } from "@/components/ui/ProductMock";
+import type { PostBody, PostType } from "@/features/posts/types";
 import type { MetricFormat } from "@/lib/format/formatMetric";
 import type { AppLocale } from "@/lib/i18n/routing";
 
 // The admin API's contract (my-website-docs/phases/phase-5b-admin-api.md).
-// Mirrors the backend: projects.admin.types.ts, projects.draft.schema.ts, shared/drafts.ts.
+// Mirrors the backend: projects.admin.types.ts, projects.draft.schema.ts, shared/drafts.ts
+// and, further down, the post equivalents.
 
 export type { MetricFormat };
 
@@ -97,4 +99,57 @@ export const PROJECT_TEXT_LIMITS: Record<ProjectTextField, number> = {
   problem: 5000,
   solution: 5000,
   result: 5000,
+};
+
+// ---------------------------------------------------------------------------
+// Posts (Phase 6b). Mirrors the backend: posts.admin.types.ts, posts.draft.schema.ts.
+// ---------------------------------------------------------------------------
+
+export type { PostType };
+
+export const POST_TYPES: readonly PostType[] = ["blog", "news"];
+
+// Everything that is written differently in each language. The body is the
+// Tiptap document in the site's own shape (features/posts/types.ts).
+export type PostDraftTranslation = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  author: string;
+  tags: string[];
+  body: PostBody;
+};
+
+// The fields the form shows as plain text boxes.
+export type PostTextField = "title" | "slug" | "excerpt" | "author";
+
+// A draft may be half written: empty texts, an empty body, no cover.
+export type PostDraftContent = {
+  type: PostType;
+  cover: MockVisual | null;
+  translations: Record<AppLocale, PostDraftTranslation>;
+};
+
+export type AdminPost = DraftState & {
+  content: PostDraftContent;
+};
+
+export type AdminPostSummary = DraftState & {
+  type: PostType;
+  titles: Record<AppLocale, string>;
+};
+
+// The backend's limits (posts.draft.schema.ts → MAX, richText.schema.ts).
+export const POST_LIMITS = {
+  tags: 10,
+  tag: 40,
+  figureCaption: 300,
+  link: 2000,
+} as const;
+
+export const POST_TEXT_LIMITS: Record<PostTextField, number> = {
+  slug: 200,
+  title: 200,
+  excerpt: 500,
+  author: 100,
 };

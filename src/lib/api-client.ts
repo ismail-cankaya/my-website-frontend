@@ -86,13 +86,35 @@ async function send(url: string, init: RequestInit): Promise<Response> {
   }
 }
 
-/** Sends a request and returns the "data" of the answer; throws ApiError otherwise. */
-export async function requestJson<T>(url: string, init: RequestInit = {}): Promise<T> {
+// A successful answer: { data } and, for lists that come in pages, { meta }.
+type SuccessBody<T, Meta> = { data: T; meta: Meta };
+
+async function requestBody<T, Meta>(
+  url: string,
+  init: RequestInit,
+): Promise<SuccessBody<T, Meta> | undefined> {
   const response = await send(url, init);
 
   if (!response.ok) throw await toApiError(response);
-  if (response.status === 204) return undefined as T;
+  if (response.status === 204) return undefined;
 
-  const body = (await readJson(response)) as { data: T };
-  return body.data;
+  return (await readJson(response)) as SuccessBody<T, Meta>;
+}
+
+/** Sends a request and returns the "data" of the answer; throws ApiError otherwise. */
+export async function requestJson<T>(url: string, init: RequestInit = {}): Promise<T> {
+  const body = await requestBody<T, unknown>(url, init);
+  return body?.data as T;
+}
+
+export type PageMeta = { page: number; pageSize: number; total: number };
+
+/** Like requestJson, for a list that comes in pages: the items and where this page is. */
+export async function requestPage<T>(
+  url: string,
+  init: RequestInit = {},
+): Promise<{ data: T[]; meta: PageMeta }> {
+  const body = await requestBody<T[], PageMeta>(url, init);
+  if (!body) throw new ApiError({ status: 204, code: "UNKNOWN", message: "No content" });
+  return { data: body.data, meta: body.meta };
 }

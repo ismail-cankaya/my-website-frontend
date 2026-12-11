@@ -1,20 +1,29 @@
 import { cookies } from "next/headers";
 
-import { ApiError, getApiUrl, requestJson } from "@/lib/api-client";
+import { ApiError, getApiUrl, requestJson, requestPage, type PageMeta } from "@/lib/api-client";
 
 import { SESSION_COOKIE } from "./session";
-import type { AdminProject, AdminProjectSummary, AdminUser } from "./types";
+import type {
+  AdminPost,
+  AdminPostSummary,
+  AdminProject,
+  AdminProjectSummary,
+  AdminUser,
+  PostType,
+} from "./types";
 
 // Admin reads made on the server (Server Components). The browser's session
 // cookie arrives with the page request; it is forwarded to the API as is.
 // Server-only: cookies() exists only while the server renders a request.
 
-async function getFromApi<T>(path: string): Promise<T> {
+async function sessionHeaders(): Promise<HeadersInit | undefined> {
   const cookieStore = await cookies();
   const session = cookieStore.get(SESSION_COOKIE)?.value;
-  const headers = session ? { Cookie: `${SESSION_COOKIE}=${session}` } : undefined;
+  return session ? { Cookie: `${SESSION_COOKIE}=${session}` } : undefined;
+}
 
-  return requestJson<T>(`${getApiUrl()}/api/v1${path}`, { headers });
+async function getFromApi<T>(path: string): Promise<T> {
+  return requestJson<T>(`${getApiUrl()}/api/v1${path}`, { headers: await sessionHeaders() });
 }
 
 function isStatus(error: unknown, ...statuses: number[]): boolean {
@@ -40,6 +49,36 @@ export function getAdminProjects(): Promise<AdminProjectSummary[]> {
 export async function getAdminProject(id: string): Promise<AdminProject | null> {
   try {
     return await getFromApi<AdminProject>(`/admin/projects/${encodeURIComponent(id)}`);
+  } catch (error) {
+    if (isStatus(error, 400, 404)) return null;
+    throw error;
+  }
+}
+
+// The admin post list's page size; the API allows up to 50.
+export const POSTS_PAGE_SIZE = 20;
+
+type AdminPostsQuery = { type?: PostType; page: number };
+
+/** One page of posts and news, drafts included, last changed first. */
+export async function getAdminPosts({
+  type,
+  page,
+}: AdminPostsQuery): Promise<{ posts: AdminPostSummary[]; meta: PageMeta }> {
+  const query = new URLSearchParams({ page: String(page), pageSize: String(POSTS_PAGE_SIZE) });
+  if (type) query.set("type", type);
+
+  const url = `${getApiUrl()}/api/v1/admin/posts?${query.toString()}`;
+  const { data, meta } = await requestPage<AdminPostSummary>(url, {
+    headers: await sessionHeaders(),
+  });
+  return { posts: data, meta };
+}
+
+/** One post's draft, or null when there is no such post (404, or 400 for a bad id). */
+export async function getAdminPost(id: string): Promise<AdminPost | null> {
+  try {
+    return await getFromApi<AdminPost>(`/admin/posts/${encodeURIComponent(id)}`);
   } catch (error) {
     if (isStatus(error, 400, 404)) return null;
     throw error;
