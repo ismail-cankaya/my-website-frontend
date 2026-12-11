@@ -53,6 +53,9 @@ export function LanguageTabs({ active, onChange, invalid }: LanguageTabsProps) {
             type="button"
             role="tab"
             id={getTabId(locale)}
+            // The name says it in words: "English, eksik alan var". Given as one
+            // label so every browser reads it the same (the tab is a flex box).
+            aria-label={invalid[locale] ? `${t(locale)}, ${t("missingFields")}` : undefined}
             aria-selected={isActive}
             aria-controls={getPanelId(locale)}
             tabIndex={isActive ? 0 : -1}
@@ -61,12 +64,7 @@ export function LanguageTabs({ active, onChange, invalid }: LanguageTabsProps) {
             onKeyDown={handleKeyDown}
           >
             {t(locale)}
-            {invalid[locale] && (
-              <>
-                <span className={styles.dot} aria-hidden="true" />
-                <span className="visually-hidden">{`, ${t("missingFields")}`}</span>
-              </>
-            )}
+            {invalid[locale] && <span className={styles.dot} aria-hidden="true" />}
           </button>
         );
       })}

@@ -9,12 +9,12 @@
 - Yalnızca seçili sekme Tab sırasındadır (`tabIndex={0}`, ötekiler `-1`). Sekmeler arasında **ok tuşlarıyla** gezilir (sona gelince başa döner); Tab bir sonraki alana, yani panele geçer.
 
 ```tsx
-<span className="visually-hidden">{`, ${t("missingFields")}`}</span>
+aria-label={invalid[locale] ? `${t(locale)}, ${t("missingFields")}` : undefined}
 ```
-Kırmızı nokta yalnızca görseldir (`aria-hidden`); ekran okuyucu sekmeyi "English, eksik alan var" diye okur.
+Kırmızı nokta yalnızca görseldir (`aria-hidden`); ekran okuyucu sekmeyi "English, eksik alan var" diye okur. Ad tek bir `aria-label` olarak verilir: sekme bir flex kutusu olduğundan tarayıcılar iç parçalardan ad kurarken araya farklı boşluklar koyuyordu ("English , eksik…").
 
 ## Kullanılan kavramlar
-- **WAI-ARIA tabs**, **roving tabindex**, **visually hidden text**.
+- **WAI-ARIA tabs**, **roving tabindex**, **`aria-label`**.
 
 ## Bağlantılı dosyalar
 - `LanguageTabs.module.css`, `ProjectEditor.tsx`, `LanguageTabs.test.tsx`
