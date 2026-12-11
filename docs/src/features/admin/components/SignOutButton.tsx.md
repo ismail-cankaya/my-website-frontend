@@ -9,3 +9,6 @@
 
 ## Bağlantılı dosyalar
 - `../browserApi.ts`, `../adminGate.ts`, `AdminShell.tsx`
+
+## Next.js sayfaları saklar (React Activity)
+`cacheComponents` açıkken Next.js ziyaret edilen sayfaları kapatmaz, gizler (React **`<Activity>`**); geri dönünce bileşenlerin durumu (`useState`) olduğu gibi gelir. Bu yüzden buton, giriş sayfasına geçtikten sonra yeniden kullanılır hâle gelir; tekrar giriş yapılınca saklanan panelde devre dışı kalmaz.

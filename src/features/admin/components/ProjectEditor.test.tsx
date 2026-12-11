@@ -16,7 +16,7 @@ vi.mock("next-intl", () => ({
 // Button.tsx also exports the site's locale-aware ButtonLink; keep that module out of the test.
 vi.mock("@/lib/i18n/navigation", () => ({ Link: () => null }));
 
-const router = { push: vi.fn(), refresh: vi.fn() };
+const router = { push: vi.fn(), refresh: vi.fn(), bfcacheId: "visit-1" };
 vi.mock("next/navigation", () => ({
   useRouter: () => router,
 }));
@@ -63,6 +63,7 @@ function titleField() {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  router.bfcacheId = "visit-1";
 });
 
 describe("ProjectEditor", () => {
@@ -72,6 +73,17 @@ describe("ProjectEditor", () => {
     await userEvent.type(titleField(), "Görev Takibi");
 
     expect(screen.getByLabelText("fields.slug")).toHaveValue("gorev-takibi");
+  });
+
+  it("starts again from the saved draft on a new visit (Next.js keeps the page)", async () => {
+    const initial = project();
+    const { rerender } = render(<ProjectEditor project={initial} now="2026-12-11T12:00:00.000Z" />);
+    await userEvent.type(titleField(), "Vazgeçildi");
+
+    router.bfcacheId = "visit-2";
+    rerender(<ProjectEditor project={initial} now="2026-12-11T12:00:00.000Z" />);
+
+    expect(titleField()).toHaveValue("");
   });
 
   it("keeps each language's texts when switching tabs", async () => {

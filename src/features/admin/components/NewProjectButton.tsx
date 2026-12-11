@@ -27,6 +27,8 @@ export function NewProjectButton() {
       router.push(`/admin/projects/${project.id}`);
     } catch {
       setHasError(true);
+    } finally {
+      // Next.js keeps the list page (React Activity): the button must be ready on return.
       setIsPending(false);
     }
   }

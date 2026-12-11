@@ -11,3 +11,6 @@ Neden hemen oluşturuluyor: form her zaman var olan bir taslağı düzenler (`PU
 
 ## Bağlantılı dosyalar
 - `../browserApi.ts`, `../projectDraft.ts`, `ProjectsOverview.tsx`
+
+## Next.js sayfaları saklar (React Activity)
+`cacheComponents` açıkken Next.js ziyaret edilen sayfaları kapatmaz, gizler (React **`<Activity>`**); geri dönünce bileşenlerin durumu (`useState`) olduğu gibi gelir. Bu yüzden buton, başarıda da (`finally`) yeniden kullanılır hâle gelir; listeye dönülünce "Oluşturuluyor…"da takılı kalmaz.

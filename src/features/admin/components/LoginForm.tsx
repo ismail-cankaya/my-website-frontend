@@ -47,6 +47,10 @@ export function LoginForm({ next }: LoginFormProps) {
     try {
       await signIn(email, password);
       router.replace(next);
+      // Next.js keeps visited pages (React Activity): leave the form empty and ready,
+      // so the password is not still there after signing out.
+      setPassword("");
+      setIsPending(false);
     } catch (error) {
       setErrorKey(getErrorKey(error));
       setPassword("");

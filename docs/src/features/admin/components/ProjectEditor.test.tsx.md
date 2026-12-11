@@ -6,6 +6,7 @@
 |---|---|
 | başlık yazılır | adres önerilir |
 | sekme değişir | her dilin yazdıkları korunur |
+| yeni ziyaret (`bfcacheId` değişir) | form kaydedilmiş taslakla baştan başlar |
 | Kaydet | `saveProject({ id, version: 3, content })`; "Kaydedilmemiş değişiklik" kaybolur |
 | kirliyken Yayınla | önce `saveProject`, sonra `publishProject({ version: 4 })` |
 | `VALIDATION_ERROR` `translations.en.title` | EN sekmesi "eksik alan var", üstte `messages.notReady`, EN başlık alanı "required" açıklamalı |

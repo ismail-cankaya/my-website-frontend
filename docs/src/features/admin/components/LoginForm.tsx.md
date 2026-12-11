@@ -30,3 +30,6 @@ Mesaj alanların üstünde, `role="alert"` ile: ekran okuyucu hemen okur. Şifre
 
 ## Bağlantılı dosyalar
 - `../browserApi.ts`, `LoginPanel.tsx`, `src/components/ui/TextField.tsx`, `src/components/ui/Button.tsx`, `LoginForm.test.tsx`
+
+## Next.js sayfaları saklar (React Activity)
+`cacheComponents` açıkken Next.js ziyaret edilen sayfaları kapatmaz, gizler (React **`<Activity>`**); geri dönünce bileşenlerin durumu (`useState`) olduğu gibi gelir. Bu yüzden başarılı girişten sonra da şifre alanı boşaltılır ve buton yeniden kullanılır hâle gelir: çıkış yapınca saklanan giriş sayfası şifreyi göstermez, "Giriş yapılıyor…"da takılı kalmaz.

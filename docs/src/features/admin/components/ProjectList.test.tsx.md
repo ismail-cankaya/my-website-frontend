@@ -11,6 +11,7 @@
 | "Alfa aşağı" | `reorderProjects(["b", "a", "c"])`, satırlar Beta-Alfa-Gama, `router.refresh()` |
 | bitmeyen istek | bütün butonlar devre dışı |
 | istek hata verir | `role="alert"` "orderFailed", satırlar eski sırada |
+| sayfa yeni liste gönderir (`rerender`) | yeni liste görünür |
 
 ## Bağlantılı dosyalar
 - `ProjectList.tsx`

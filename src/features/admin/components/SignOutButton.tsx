@@ -19,6 +19,8 @@ export function SignOutButton() {
     setIsPending(true);
     await signOut().catch(() => undefined);
     router.replace(LOGIN_PATH);
+    // Next.js keeps the panel (React Activity): the button must be ready after signing in again.
+    setIsPending(false);
   }
 
   return (

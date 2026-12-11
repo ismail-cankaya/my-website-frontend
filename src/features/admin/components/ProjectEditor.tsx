@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import type { AppLocale } from "@/lib/i18n/routing";
@@ -29,10 +30,18 @@ type ProjectEditorProps = {
   now: string;
 };
 
+// Next.js keeps visited pages and their state (React Activity). A new visit
+// (a link, router.push) gets a new bfcacheId and the form starts again from the
+// saved draft; Back / Forward keep the same id and restore what was typed.
+export function ProjectEditor(props: ProjectEditorProps) {
+  const { bfcacheId } = useRouter();
+  return <ProjectForm key={bfcacheId} {...props} />;
+}
+
 // The project form (Decision 4, A): the action bar on top, the "Genel" panel,
 // then the Turkish / English tabs with the texts of the selected language.
 // State and requests live in useProjectActions; this component lays them out.
-export function ProjectEditor({ project, now }: ProjectEditorProps) {
+function ProjectForm({ project, now }: ProjectEditorProps) {
   const t = useTranslations("admin");
   const tErrors = useTranslations("admin.errors");
   const tDialogs = useTranslations("admin.dialogs");

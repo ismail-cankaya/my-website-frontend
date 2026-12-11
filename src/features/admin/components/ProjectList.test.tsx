@@ -80,6 +80,19 @@ describe("ProjectList", () => {
     }
   });
 
+  it("shows the new list when the page sends one (a kept page, revisited)", () => {
+    const { rerender } = render(<ProjectList projects={projects} now="2026-12-11T12:00:00.000Z" />);
+
+    rerender(
+      <ProjectList
+        projects={[...projects, summary("d", "Delta", 3)]}
+        now="2026-12-11T12:00:00.000Z"
+      />,
+    );
+
+    expect(rowTitles()).toEqual(["Alfa", "Beta", "Gama", "Delta"]);
+  });
+
   it("puts the old order back and shows a message when saving fails", async () => {
     reorderMock.mockRejectedValue(new ApiError({ status: 500, code: "UNKNOWN", message: "" }));
     render(<ProjectList projects={projects} now="2026-12-11T12:00:00.000Z" />);

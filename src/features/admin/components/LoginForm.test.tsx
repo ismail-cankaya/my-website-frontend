@@ -71,4 +71,16 @@ describe("LoginForm", () => {
 
     expect(screen.getByRole("button", { name: "submitting" })).toBeDisabled();
   });
+
+  it("forgets the password and is ready again after signing in (the page may be kept)", async () => {
+    signInMock.mockResolvedValue({ id: "u1", email: "a@b.c", name: "Admin" });
+    render(<LoginForm next="/admin/projects" />);
+
+    await userEvent.type(screen.getByLabelText("email"), "a@b.c");
+    await userEvent.type(screen.getByLabelText("password"), "pw");
+    await userEvent.click(screen.getByRole("button", { name: "submit" }));
+
+    expect(screen.getByLabelText("password")).toHaveValue("");
+    expect(screen.getByRole("button", { name: "submit" })).toBeEnabled();
+  });
 });

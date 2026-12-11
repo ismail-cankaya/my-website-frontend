@@ -27,3 +27,8 @@ Sayfa (`[id]/page.tsx`) bileşeni `key={project.version}` ile çizer: sunucudan 
 
 ## Bağlantılı dosyalar
 - `ProjectGeneralFields.tsx`, `ProjectTranslationFields.tsx`, `LanguageTabs.tsx`, `../projectForm.ts`, `ProjectEditor.test.tsx`
+
+## Next.js sayfaları saklar (React Activity)
+`cacheComponents` açıkken Next.js ziyaret edilen sayfaları kapatmaz, gizler (React **`<Activity>`**); geri dönünce bileşenlerin durumu (`useState`) olduğu gibi gelir. Dıştaki `ProjectEditor`, formu `key={useRouter().bfcacheId}` ile çizer. **`bfcacheId`**: Next.js'in her yeni gezintide (bağlantı, `router.push`) değiştirdiği, geri/ileri tuşunda aynı bıraktığı kimlik. Sonuç:
+- projeye yeniden girilince form kaydedilmiş taslakla baştan başlar ("Kaydetmeden çık" denmiş değişiklikler geri gelmez),
+- tarayıcının geri/ileri tuşunda yazılanlar korunur.

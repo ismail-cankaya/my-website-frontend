@@ -33,6 +33,13 @@ export function ProjectList({ projects, now }: ProjectListProps) {
   const t = useTranslations("admin.projects");
   const router = useRouter();
   const [items, setItems] = useState(projects);
+  // Next.js keeps visited pages (React Activity) and their state. When the page
+  // sends a new list (revisit, refresh), show it instead of the kept one.
+  const [shownProjects, setShownProjects] = useState(projects);
+  if (projects !== shownProjects) {
+    setShownProjects(projects);
+    setItems(projects);
+  }
   const [isSaving, setIsSaving] = useState(false);
   const [hasError, setHasError] = useState(false);
   // The button to focus once saving ends: "<project id>:<direction>".

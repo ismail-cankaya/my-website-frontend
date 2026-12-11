@@ -34,3 +34,6 @@ Klavyeyle art arda taşıma: kaydetme bitince odak, taşınan projenin aynı yö
 
 ## Bağlantılı dosyalar
 - `ProjectList.module.css`, `StatusBadge.tsx`, `../display.ts`, `../browserApi.ts`, `ProjectList.test.tsx`
+
+## Next.js sayfaları saklar (React Activity)
+`cacheComponents` açıkken Next.js ziyaret edilen sayfaları kapatmaz, gizler (React **`<Activity>`**); geri dönünce bileşenlerin durumu (`useState`) olduğu gibi gelir. Liste kendi kopyasını (`items`, sıralama için) tuttuğu için sayfanın gönderdiği yeni liste (yeniden ziyaret, `router.refresh()`) `useState`'e kendiliğinden yansımazdı. `projects !== shownProjects` karşılaştırması bunu yakalar ve kopyayı yeniler (React'in "prop değişince durumu ayarla" kalıbı).

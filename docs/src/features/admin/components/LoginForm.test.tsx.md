@@ -13,6 +13,7 @@
 | başarılı giriş | `signIn("a@b.c", "pw")`, `router.replace("/admin/projects/abc")` |
 | yanlış şifre | `role="alert"`'te `errors.invalidCredentials`; şifre boş, e-posta duruyor; yönlendirme yok |
 | gönderiliyor | "submitting" yazan buton devre dışı |
+| başarılı giriş sonrası | şifre boş, buton yeniden kullanılır |
 
 ## Kullanılan kavramlar
 - **Testing Library**: kullanıcının gördüğü şeylerle (etiket, rol) bileşeni bulmak; `userEvent` ile gerçek yazma/tıklama.
