@@ -44,7 +44,7 @@ async function EditProjectContent({ params }: EditProjectPageProps) {
   const project = await loadProject(id);
 
   // key: when the server sends a newer version, the form starts over from it.
-  return <ProjectEditor key={project.version} project={project} />;
+  return <ProjectEditor key={project.version} project={project} now={new Date().toISOString()} />;
 }
 
 // /admin/projects/<id>: one project's form.

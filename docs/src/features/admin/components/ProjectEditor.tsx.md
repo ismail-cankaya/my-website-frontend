@@ -16,7 +16,11 @@
 
 Sayfa (`[id]/page.tsx`) bileşeni `key={project.version}` ile çizer: sunucudan yeni bir sürüm gelince form o sürümle baştan kurulur.
 
-Kaydet / Yayınla ve hata gösterimi Görev 8'de bu bileşene eklenir.
+## İşlemler ve hatalar
+- Durum ve istekler `useProjectActions`'ta; bu bileşen onları yerleştirir: üstte `ActionBar`, gerekirse oturum uyarısı (`SessionExpiredNotice`) ve hata mesajı (`role="alert"`).
+- `errorFor(yol)`: API'nin o alan için döndürdüğü hata anahtarını (`required`, `slugFormat`…) çevirip alanın altına yazar. Eksik alanı olan dil sekmesi kırmızı noktalıdır (`errors.invalidLocales`).
+- Sil, Yayından kaldır ve Değişiklikleri at önce `ConfirmDialog` açar (`confirming` durumu); onaylanınca işlem çalışır.
+- `useUnsavedChanges(isDirty)`: kaydedilmemiş değişiklik varken sekme kapatılırsa tarayıcı uyarır, menü bağlantıları sorar.
 
 ## Kullanılan kavramlar
 - **Single source of state**, **functional state update** (`setContent(current => …)`), **`key` ile yeniden kurma**.

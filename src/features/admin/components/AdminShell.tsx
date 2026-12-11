@@ -3,11 +3,12 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 
 import { siteConfig } from "@/config/site";
 
 import type { AdminUser } from "../types";
+import { UnsavedChangesProvider, useConfirmNavigation } from "../UnsavedChanges";
 import styles from "./AdminShell.module.css";
 import { SignOutButton } from "./SignOutButton";
 
@@ -24,10 +25,27 @@ type AdminShellProps = {
 };
 
 // The panel frame (Decision 3, A): a fixed menu on the left, the work area on the right.
+// The provider lets menu links ask before leaving a form with unsaved changes.
+export function AdminShell(props: AdminShellProps) {
+  return (
+    <UnsavedChangesProvider>
+      <Shell {...props} />
+    </UnsavedChangesProvider>
+  );
+}
+
 // Plain next/link: the panel has no language in its address.
-export function AdminShell({ admin, children }: AdminShellProps) {
+function Shell({ admin, children }: AdminShellProps) {
   const t = useTranslations("admin.nav");
   const pathname = usePathname();
+  const navigate = useConfirmNavigation();
+
+  function handleLinkClick(event: MouseEvent<HTMLAnchorElement>, href: string) {
+    // Ctrl/Cmd-click opens a new tab: nothing is lost here, let the browser do it.
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    navigate(href);
+  }
 
   return (
     <div className={styles.shell}>
@@ -48,6 +66,7 @@ export function AdminShell({ admin, children }: AdminShellProps) {
                     href={section.href}
                     className={isCurrent ? `${styles.link} ${styles.current}` : styles.link}
                     aria-current={isCurrent ? "page" : undefined}
+                    onClick={(event) => handleLinkClick(event, section.href)}
                   >
                     {t(section.key)}
                   </Link>

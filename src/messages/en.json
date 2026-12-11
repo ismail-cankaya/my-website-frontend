@@ -242,5 +242,10 @@
     "title": "We couldn't find that page.",
     "description": "The address may have changed or the page may have been removed.",
     "action": "Back to home"
+  },
+  "preview": {
+    "banner": "Preview — not published",
+    "backToEditor": "Back to editing",
+    "untitled": "Untitled project"
   }
 }

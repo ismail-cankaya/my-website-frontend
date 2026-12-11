@@ -6,7 +6,7 @@
 1. `readProject(id)` → `GET /api/v1/admin/projects/<id>` (admin'in çereziyle).
 2. `null` (yok ya da geçersiz id) → `notFound()`.
 3. `ApiError` 401 → `redirect("/admin/login?next=/admin/projects/<id>")`; girişten sonra admin bu sayfaya döner.
-4. Aksi → `<ProjectEditor key={project.version} project={project} />`.
+4. Aksi → `<ProjectEditor key={project.version} project={project} now={…} />`; `now` sunucunun saati ("2 saat önce" sunucu ve tarayıcıda aynı çıksın).
 5. Sekme başlığı projenin başlığıdır (`generateMetadata`).
 
 ## Kod üzerinden açıklama

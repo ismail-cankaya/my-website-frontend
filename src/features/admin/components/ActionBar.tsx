@@ -1,0 +1,132 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
+
+import { Button } from "@/components/ui/Button";
+
+import { getAvailableActions } from "../actions";
+import { formatUpdatedAt, getStatusKind } from "../display";
+import { useConfirmNavigation } from "../UnsavedChanges";
+import { PROJECTS_PATH, type ActionName } from "../useProjectActions";
+import type { DraftState } from "../types";
+import styles from "./ActionBar.module.css";
+import { StatusBadge } from "./StatusBadge";
+
+export type ActionBarProps = {
+  title: string;
+  state: DraftState;
+  isDirty: boolean;
+  pending: ActionName | null;
+  lastDone: ActionName | null;
+  // The server's clock at render time (same text on server and browser).
+  now: string;
+  onSave: () => void;
+  onPublish: () => void;
+  onPreview: () => void;
+  onDiscard: () => void;
+  onUnpublish: () => void;
+  onDelete: () => void;
+};
+
+// The "2 saat önce" clock: starts from the server's time, then ticks every 30 s.
+function useNow(initial: string): Date {
+  const [now, setNow] = useState(() => new Date(initial));
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 30_000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return now;
+}
+
+// The bar above the form: where you are, the state, who saved last, and the actions.
+// It sticks to the top while the long form scrolls.
+export function ActionBar(props: ActionBarProps) {
+  const { title, state, isDirty, pending, lastDone, now } = props;
+  const t = useTranslations("admin.actions");
+  const navigate = useConfirmNavigation();
+  const currentTime = useNow(now);
+  const { canDiscard, canUnpublish } = getAvailableActions(state, isDirty);
+  const isBusy = pending !== null;
+
+  // The running action's button says what is happening ("Yayınlanıyor…").
+  function label(action: ActionName, idle: string, busy: string) {
+    return pending === action ? busy : idle;
+  }
+
+  const savedAt = formatUpdatedAt(state.updatedAt, currentTime);
+
+  return (
+    <div className={styles.bar}>
+      <div className={styles.info}>
+        <nav aria-label={t("breadcrumb")} className={styles.breadcrumb}>
+          <a
+            href={PROJECTS_PATH}
+            onClick={(event) => {
+              event.preventDefault();
+              navigate(PROJECTS_PATH);
+            }}
+          >
+            {t("projects")}
+          </a>
+          <span aria-hidden="true"> / </span>
+          <span aria-current="page">{title}</span>
+        </nav>
+        <div className={styles.meta}>
+          <StatusBadge kind={getStatusKind(state)} />
+          <span>{state.updatedBy ? `${state.updatedBy.name} · ${savedAt}` : savedAt}</span>
+          {isDirty && <span className={styles.unsaved}>{t("unsaved")}</span>}
+          <span role="status" className={styles.done}>
+            {lastDone && t(`done.${lastDone}`)}
+          </span>
+        </div>
+      </div>
+      <div className={styles.actions}>
+        <button
+          type="button"
+          className={styles.textButton}
+          disabled={isBusy}
+          onClick={props.onPreview}
+        >
+          {label("preview", t("preview"), t("previewing"))}
+        </button>
+        {canDiscard && (
+          <button
+            type="button"
+            className={styles.textButton}
+            disabled={isBusy}
+            onClick={props.onDiscard}
+          >
+            {label("discard", t("discard"), t("discarding"))}
+          </button>
+        )}
+        {canUnpublish && (
+          <button
+            type="button"
+            className={styles.textButton}
+            disabled={isBusy}
+            onClick={props.onUnpublish}
+          >
+            {label("unpublish", t("unpublish"), t("unpublishing"))}
+          </button>
+        )}
+        <button
+          type="button"
+          className={`${styles.textButton} ${styles.danger}`}
+          disabled={isBusy}
+          onClick={props.onDelete}
+        >
+          {label("remove", t("delete"), t("deleting"))}
+        </button>
+        <Button variant="ghost" size="small" disabled={isBusy} onClick={props.onSave}>
+          {label("save", t("save"), t("saving"))}
+        </Button>
+        <Button size="small" disabled={isBusy} onClick={props.onPublish}>
+          {label("publish", t("publish"), t("publishing"))}
+        </Button>
+      </div>
+    </div>
+  );
+}

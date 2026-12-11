@@ -1,0 +1,29 @@
+# `src/features/admin/components/ActionBar.tsx`
+
+> **Özet:** Formun üstünde yapışık duran işlem çubuğu. Solda: konum izi ("Projeler / Görev Takibi"), durum rozeti, son kaydeden ve ne zaman, "Kaydedilmemiş değişiklik", son işlemin sonucu ("Kaydedildi."). Sağda: Önizle ↗, Değişiklikleri at, Yayından kaldır, Sil, Kaydet, **Yayınla**.
+
+## Nasıl çalışır?
+- "Değişiklikleri at" ve "Yayından kaldır" yalnızca anlamlıyken görünür (`getAvailableActions`, bkz. `actions.ts`).
+- Bir işlem sürerken **bütün** butonlar devre dışı; süren işlemin butonu ne olduğunu söyler ("Yayınlanıyor…").
+- Görsel ağırlık: Yayınla tek dolu (birincil) buton, Kaydet çerçeveli (ikincil), diğerleri metin butonu. Sil'in rengi üzerine gelince kırmızı.
+- "Projeler" izi `useConfirmNavigation` ile gider: kaydedilmemiş değişiklik varsa önce sorar.
+- Son işlemin sonucu `role="status"` bölgesinde: ekran okuyucu "Kaydedildi." der, odağı değiştirmeden.
+
+## Kod üzerinden açıklama
+```ts
+function useNow(initial: string): Date {
+  const [now, setNow] = useState(() => new Date(initial));
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 30_000);
+    return () => clearInterval(timer);
+  }, []);
+  return now;
+}
+```
+"2 saat önce" metni sunucunun saatiyle başlar (sunucu ve tarayıcı aynı metni üretir, **hydration** uyuşmazlığı olmaz), sonra tarayıcıda 30 saniyede bir güncellenir.
+
+## Kullanılan kavramlar
+- **Sticky positioning**, **live region** (`role="status"`), **interval + effect cleanup**.
+
+## Bağlantılı dosyalar
+- `ActionBar.module.css`, `StatusBadge.tsx`, `../actions.ts`, `../display.ts`, `../UnsavedChanges.tsx`, `ProjectEditor.tsx`, `ActionBar.test.tsx`

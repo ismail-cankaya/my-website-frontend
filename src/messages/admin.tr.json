@@ -11,7 +11,7 @@
   },
   "login": {
     "title": "Giriş yap",
-    "lead": "Yönetim paneline e-posta adresin ve şifrenle gir.",
+    "lead": "E-posta adresiniz ve şifrenizle yönetim paneline girin.",
     "email": "E-posta",
     "password": "Şifre",
     "submit": "Giriş yap",
@@ -100,7 +100,7 @@
       "solution": "Çözüm",
       "result": "Sonuç"
     },
-    "slugHint": "Başlıktan önerilir. Elle değiştirirsen öneri durur."
+    "slugHint": "Başlıktan önerilir. Elle değiştirirseniz öneri durur."
   },
   "errors": {
     "required": "Yayınlamak için gerekli.",
@@ -112,5 +112,63 @@
       "slugTaken": "Adres başka bir içerikte kullanılıyor. Farklı bir adres yazın.",
       "generic": "İşlem tamamlanamadı. Tekrar deneyin."
     }
+  },
+  "actions": {
+    "breadcrumb": "Konum",
+    "projects": "Projeler",
+    "unsaved": "Kaydedilmemiş değişiklik",
+    "preview": "Önizle ↗",
+    "previewing": "Önizleme hazırlanıyor…",
+    "discard": "Değişiklikleri at",
+    "discarding": "Geri alınıyor…",
+    "unpublish": "Yayından kaldır",
+    "unpublishing": "Kaldırılıyor…",
+    "delete": "Sil",
+    "deleting": "Siliniyor…",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor…",
+    "publish": "Yayınla",
+    "publishing": "Yayınlanıyor…",
+    "done": {
+      "save": "Kaydedildi.",
+      "publish": "Yayınlandı.",
+      "unpublish": "Yayından kaldırıldı.",
+      "discard": "Yayındaki hâle dönüldü.",
+      "remove": "Silindi.",
+      "preview": "Önizleme açıldı."
+    }
+  },
+  "dialogs": {
+    "cancel": "Vazgeç",
+    "delete": {
+      "title": "Proje silinsin mi?",
+      "body": "{title} silinecek. Taslak ve yayındaki hâli birlikte silinir. Geri alınamaz.",
+      "confirm": "Sil"
+    },
+    "unpublish": {
+      "title": "Yayından kaldırılsın mı?",
+      "body": "{title} sitede artık görünmeyecek. Taslak durur; istediğinizde tekrar yayınlayabilirsiniz.",
+      "confirm": "Yayından kaldır"
+    },
+    "discard": {
+      "title": "Değişiklikler atılsın mı?",
+      "body": "Yayındaki hâle dönülecek; kaydedilmemiş ve kaydedilmiş değişiklikler kaybolacak.",
+      "confirm": "Değişiklikleri at"
+    },
+    "leave": {
+      "title": "Kaydetmeden çıkılsın mı?",
+      "body": "Bu sayfada kaydedilmemiş değişiklikler var. Çıkarsanız kaybolacak.",
+      "confirm": "Kaydetmeden çık"
+    },
+    "conflict": {
+      "title": "Bu içerik başka biri tarafından değiştirildi",
+      "body": "Bu içerik siz açtıktan sonra başka biri tarafından kaydedildi. Güncel hâli yüklerseniz sizin kaydedilmemiş değişiklikleriniz kaybolur. Önce bir metni kopyalamak isterseniz Kapat'a basın.",
+      "reload": "Güncel hâli yükle",
+      "close": "Kapat"
+    }
+  },
+  "session": {
+    "message": "Oturumunuz sona erdi. Yazdıklarınız bu sayfada duruyor; giriş yaptıktan sonra bu sekmeye dönüp tekrar deneyin.",
+    "signIn": "Yeni sekmede giriş yap"
   }
 }

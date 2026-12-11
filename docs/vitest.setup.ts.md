@@ -21,3 +21,6 @@ Her testten sonra render edilen bileşenleri DOM'dan kaldırır. Böylece bir te
 
 ## Bağlantılı dosyalar
 - `vitest.config.mts`: bu dosyayı `setupFiles` ile yükler
+
+## `<dialog>` taklidi (Phase 6)
+jsdom `<dialog>` öğesini tanır ama `showModal()` ve `close()` yöntemlerini içermez. Kurulum bu yöntemler yoksa basit bir taklit ekler: `showModal()` `open` özniteliğini koyar, `close()` kaldırır. Panelin `ConfirmDialog` testleri için yeterlidir. Gerçek tarayıcıdaki odak tuzağı ve arka plan karartma taklit edilmez; onları uçtan uca testler (Playwright) gerçek tarayıcıda görür.

@@ -5,7 +5,7 @@
 ## Nasıl çalışır?
 - `FIELDS` dizisi alanların sırasını ve hangilerinin çok satırlı olduğunu tek yerde tutar.
 - `maxLength` backend sınırlarından (`PROJECT_TEXT_LIMITS`).
-- Adres alanının altında: "Başlıktan önerilir. Elle değiştirirsen öneri durur."
+- Adres alanının altında: "Başlıktan önerilir. Elle değiştirirseniz öneri durur."
 - Hata yolu `translations.<dil>.<alan>` (ör. `translations.en.title`).
 - Kapsayıcıda `lang={locale}`: İngilizce alanlarda tarayıcının yazım denetimi ve ekran okuyucu telaffuzu İngilizceye geçer.
 

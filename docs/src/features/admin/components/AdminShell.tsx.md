@@ -8,6 +8,8 @@
 3. Altta admin'in adı ve `SignOutButton`.
 4. En başta görünmez bir "İçeriğe geç" bağlantısı: klavyeyle gezen menüyü atlayıp doğrudan çalışma alanına geçer (odaklanınca görünür).
 
+5. Bütün çerçeve `UnsavedChangesProvider` içindedir: menü bağlantısına tıklanınca formda kaydedilmemiş değişiklik varsa önce sorulur (`useConfirmNavigation`). Ctrl/Cmd/Shift ile tıklama (yeni sekme) olduğu gibi bırakılır.
+
 ## Kod üzerinden açıklama
 ```tsx
 import Link from "next/link";
