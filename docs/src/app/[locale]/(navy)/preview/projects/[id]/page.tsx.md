@@ -6,7 +6,7 @@
 1. `proxy.ts` çerezi olmayanı giriş sayfasına yollar (Görev 3).
 2. `readProject(id)` admin API'sinden taslağı okur (çerez iletilir). Yoksa `notFound()`; oturum bitmişse `redirect("/admin/login?next=/tr/preview/projects/<id>")`; girişten sonra aynı önizlemeye dönülür.
 3. `toPreviewProject` taslağı sitenin şekline çevirir (yarım taslak kırılmaz).
-4. `PreviewBanner` + `ProjectHeader`, `ProjectVisual`, `ProjectStory`, `ProjectResults`. "Sonraki proje" (`NextProject`) yok: taslağın sitede bir sırası yok.
+4. `PreviewBanner` (`panel="sand"`) + `ProjectHeader`, `ProjectVisual`, `ProjectStory`, `ProjectResults`. "Sonraki proje" (`NextProject`) yok: taslağın sitede bir sırası yok.
 5. Header'daki dil düğmesi aynı adresin öteki diline geçer (`/en/preview/projects/<id>`): `routing.ts`'te bu yol iki dilde aynıdır.
 6. `generateMetadata`: başlık projenin o dildeki başlığı (boşsa "Adsız proje"), `robots: noindex, nofollow`.
 

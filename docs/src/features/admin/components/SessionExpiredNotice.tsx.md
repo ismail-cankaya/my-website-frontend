@@ -7,5 +7,7 @@ Aynı sekmede giriş sayfasına gitmek formdaki kaydedilmemiş yazıları silerd
 
 `role="alert"`: ekran okuyucu uyarıyı hemen okur.
 
+`returnPath`: formun kendi adresi (`/admin/projects/<id>`, `/admin/posts/<id>`). Giriş sayfası girişten sonra oraya döner (`getLoginPath`).
+
 ## Bağlantılı dosyalar
-- `SessionExpiredNotice.module.css`, `../adminGate.ts` (`getLoginPath`), `ProjectEditor.tsx`
+- `SessionExpiredNotice.module.css`, `../adminGate.ts` (`getLoginPath`), `DraftEditorFrame.tsx`

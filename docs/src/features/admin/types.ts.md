@@ -1,6 +1,6 @@
 # `src/features/admin/types.ts`
 
-> **Özet:** Admin API'sinin TypeScript sözleşmesi: bir taslağın durumu (`DraftState`), proje taslağının içeriği (`ProjectDraftContent`), listedeki özet (`AdminProjectSummary`), giriş yapan admin (`AdminUser`) ve formun uzunluk sınırları.
+> **Özet:** Admin API'sinin TypeScript sözleşmesi: bir taslağın durumu (`DraftState`), proje taslağının içeriği (`ProjectDraftContent`), listedeki özet (`AdminProjectSummary`), yazı taslağı ve özeti (`PostDraftContent`, `AdminPostSummary`, Phase 6b), giriş yapan admin (`AdminUser`) ve formların uzunluk sınırları.
 
 ## Ne işe yarar?
 Panelin her parçası (API fonksiyonları, form, liste, önizleme) aynı şekilleri kullanır. Tipler backend'deki karşılıklarını **birebir** yansıtır: `projects.admin.types.ts`, `projects.draft.schema.ts`, `shared/drafts.ts`. Backend bir alanı değiştirirse bu dosya da değişmelidir.
@@ -26,6 +26,19 @@ Gerçek görsel yerine kullanılan hazır çizimler (`dashboard`, `list`, `grid`
 export const PROJECT_TEXT_LIMITS: Record<ProjectTextField, number> = { slug: 200, title: 200, … };
 ```
 Backend'in en uzun uzunlukları; formdaki `maxLength` için. Sınır aşılırsa backend zaten `400` verir; buradaki amaç admin'in yazarken sınırı görmesi. `Record<ProjectTextField, number>` her metin alanı için bir sayı yazılmasını zorunlu kılar; alan eklenirse burada unutulamaz.
+
+## Yazılar (Phase 6b)
+Backend karşılıkları: `posts.admin.types.ts`, `posts.draft.schema.ts`.
+```ts
+export type PostDraftContent = {
+  type: PostType;              // "blog" | "news", sitenin kendi tipi
+  cover: MockVisual | null;    // kapak çizimi; yarım taslakta seçilmemiş olabilir
+  translations: Record<AppLocale, PostDraftTranslation>;
+};
+```
+`PostDraftTranslation.body` sitenin `PostBody` tipidir (`features/posts/types.ts`): editörün ürettiği belge, sitenin çizdiği belgeyle aynı şekildedir. `PostTextField` formda düz metin kutusu olan alanlar (başlık, adres, özet, yazar); etiketler ve gövde kendi bileşenleriyle girilir.
+
+`POST_LIMITS` (10 etiket, etiket başına 40 karakter, görsel alt yazısı 300, bağlantı adresi 2000) ve `POST_TEXT_LIMITS` backend'deki `MAX` ve `richText.schema.ts` sınırlarıdır.
 
 ## Kullanılan kavramlar
 - **Contract types** (sözleşme tipleri): iki uygulamanın konuştuğu verinin şekli.

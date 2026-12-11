@@ -21,9 +21,21 @@ export const EMPTY_FORM_ERRORS: FormErrors = {
   message: null,
 };
 
+// Fields the form shows as one box. An error deep inside one
+// ("translations.tr.body.content.3.content.0.text") or on one item ("tags.2")
+// is shown on the whole field ("translations.tr.body", "tags").
+const WHOLE_FIELDS = ["body", "tags", "technologies"];
+
+function toWholeField(path: string): string {
+  const parts = path.split(".");
+  const index = parts.findIndex((part) => WHOLE_FIELDS.includes(part));
+  return index === -1 ? path : parts.slice(0, index + 1).join(".");
+}
+
 // The API may name a path inside the request body ("content.translations…").
 function toFormPath(path: string): string {
-  return path.startsWith("content.") ? path.slice("content.".length) : path;
+  const formPath = path.startsWith("content.") ? path.slice("content.".length) : path;
+  return toWholeField(formPath);
 }
 
 // "translations.en.title" → "en"; "metrics.0.label.tr" → "tr"; "year" → null.

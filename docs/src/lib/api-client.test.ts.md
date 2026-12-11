@@ -1,6 +1,6 @@
 # `src/lib/api-client.test.ts`
 
-> **Özet:** `requestJson` ve `getApiUrl`'in birim testleri. `fetch` sahtesiyle (`vi.stubGlobal`) API'nin her yanıt türü taklit edilir.
+> **Özet:** `requestJson`, `requestPage` ve `getApiUrl`'in birim testleri. `fetch` sahtesiyle (`vi.stubGlobal`) API'nin her yanıt türü taklit edilir.
 
 ## Testler
 | Test | Beklenen |
@@ -11,6 +11,8 @@
 | JSON olmayan `500` | `ApiError`: `code "UNKNOWN"`, `details: []` |
 | `fetch` atar | `ApiError`: `status 0`, `code "NETWORK_ERROR"` |
 | gövdeli `POST` | `Content-Type: application/json`, `cache: "no-store"` |
+| `requestPage`: `200 { data, meta }` | `{ data, meta }` birlikte döner |
+| `requestPage`: `401` | aynı `ApiError` |
 | `API_URL="http://api.internal:4000/"` | `http://api.internal:4000` (sondaki `/` atılır) |
 | `API_URL` yok | `http://localhost:4000` |
 

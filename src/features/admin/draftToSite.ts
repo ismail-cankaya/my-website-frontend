@@ -1,7 +1,9 @@
+import type { LocalizedPost } from "@/features/posts/types";
+import { getReadingMinutes } from "@/features/posts/readingTime";
 import type { LocalizedProject, ProjectMetric } from "@/features/projects/types";
 import type { AppLocale } from "@/lib/i18n/routing";
 
-import type { ProjectDraftContent, ProjectDraftMetric } from "./types";
+import type { AdminPost, ProjectDraftContent, ProjectDraftMetric } from "./types";
 
 type PreviewInput = {
   id: string;
@@ -40,5 +42,32 @@ export function toPreviewProject({ id, content, locale }: PreviewInput): Localiz
     ...content.translations[locale],
     metrics,
     slugs: { tr: content.translations.tr.slug, en: content.translations.en.slug },
+  };
+}
+
+type PostPreviewInput = {
+  post: Pick<AdminPost, "id" | "content" | "publishedAt">;
+  locale: AppLocale;
+  // "2026-12-11": the date a never-published draft shows.
+  today: string;
+};
+
+/**
+ * A post draft in the shape the site's article components expect. A
+ * half-written draft must not break the page: never published → today's date,
+ * no cover → "dashboard", empty texts stay empty.
+ */
+export function toPreviewPost({ post, locale, today }: PostPreviewInput): LocalizedPost {
+  const { content } = post;
+  const translation = content.translations[locale];
+
+  return {
+    id: post.id,
+    type: content.type,
+    publishedAt: post.publishedAt ?? today,
+    cover: content.cover ?? "dashboard",
+    ...translation,
+    slugs: { tr: content.translations.tr.slug, en: content.translations.en.slug },
+    readingMinutes: getReadingMinutes(translation.body),
   };
 }

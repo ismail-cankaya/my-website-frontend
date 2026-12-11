@@ -12,6 +12,8 @@
 | `EDIT_CONFLICT`, `401` | — (çakışma diyaloğu ve oturum mesajı gösterir) | — |
 | diğer her şey (ağ, sunucu, `NOT_PUBLISHED`…) | — | `generic` — "İşlem tamamlanamadı. Tekrar deneyin." |
 
+**Tek kutu olan alanlar:** `body`, `tags`, `technologies`. Hatanın yolu bunların içine iniyorsa (`translations.tr.body.content.3.content.0.text`, `tags.2`) hata alanın bütününe yazılır (`translations.tr.body`, `tags`): formda o parçanın ayrı bir kutusu yoktur (`toWholeField`).
+
 Dil işareti: `translations.<dil>.*` ve `metrics.<n>.label.<dil>` yolları o dili işaretler; `year`, `visual` gibi ortak alanlar hiçbir dili işaretlemez.
 
 ## Kod üzerinden açıklama

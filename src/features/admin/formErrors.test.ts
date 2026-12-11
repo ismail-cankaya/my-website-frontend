@@ -84,6 +84,22 @@ describe("toFormErrors", () => {
     expect(fieldError(errors, "year")).toBe("required");
   });
 
+  it("shows an error deep inside the body, or on one tag, on the whole field", () => {
+    const errors = toFormErrors(
+      validationError([
+        { path: "translations.tr.body.content.3.content.0.marks.0.attrs.href", message: "Bad" },
+        { path: "translations.en.body", message: "Required" },
+        { path: "translations.en.tags.1", message: "Too big" },
+      ]),
+      { translations: { tr: { body: {} }, en: { body: {}, tags: ["a", "b"] } } },
+    );
+
+    expect(fieldError(errors, "translations.tr.body")).toBe("invalid");
+    expect(fieldError(errors, "translations.en.body")).toBe("required");
+    expect(fieldError(errors, "translations.en.tags")).toBe("invalid");
+    expect(errors.invalidLocales).toEqual({ tr: true, en: true });
+  });
+
   it("shows an address used by another project", () => {
     const errors = toFormErrors(
       new ApiError({

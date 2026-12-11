@@ -1,0 +1,11 @@
+# `src/features/admin/components/PostGeneralFields.tsx`
+
+> **Özet:** Yazı formunun "Genel" paneli: iki dilde aynı olan alanlar. Tür (Blog / Haber) ve kapak çizimi.
+
+## Nasıl çalışır?
+- Tür bir seçim kutusudur; değer önce bilinen türlerle karşılaştırılır (`toPostType`), tip dönüşümü (`as`) kullanılmaz.
+- Kapak, projelerdeki çizim seçimidir (`VisualSelect`, etiketi "Kapak"). Yayınlamak için gerekli; seçilmemişse yayında "Yayınlamak için gerekli." görünür.
+- `onChange({ type })` / `onChange({ cover })` yalnızca değişen kısmı bildirir.
+
+## Bağlantılı dosyalar
+- `PostGeneralFields.module.css`, `VisualSelect.tsx`, `PostEditor.tsx`

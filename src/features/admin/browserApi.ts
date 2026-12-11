@@ -1,6 +1,12 @@
 import { requestJson } from "@/lib/api-client";
 
-import type { AdminProject, AdminUser, ProjectDraftContent } from "./types";
+import type {
+  AdminPost,
+  AdminProject,
+  AdminUser,
+  PostDraftContent,
+  ProjectDraftContent,
+} from "./types";
 
 // Admin requests sent from the browser (Client Components). The address is the
 // site's own /api/v1: next.config.ts forwards it to the API, so the browser
@@ -8,6 +14,7 @@ import type { AdminProject, AdminUser, ProjectDraftContent } from "./types";
 
 const AUTH = "/api/v1/auth";
 const PROJECTS = "/api/v1/admin/projects";
+const POSTS = "/api/v1/admin/posts";
 
 function post<T>(url: string, body?: unknown): Promise<T> {
   return requestJson<T>(url, {
@@ -33,12 +40,14 @@ export function createProject(content: ProjectDraftContent): Promise<AdminProjec
   return post<AdminProject>(PROJECTS, { content });
 }
 
-type SaveProjectInput = {
+type SaveInput<Content> = {
   id: string;
   // The version the form started from: an older one is refused (EDIT_CONFLICT).
   version: number;
-  content: ProjectDraftContent;
+  content: Content;
 };
+
+type SaveProjectInput = SaveInput<ProjectDraftContent>;
 
 export function saveProject({ id, version, content }: SaveProjectInput): Promise<AdminProject> {
   return put<AdminProject>(`${PROJECTS}/${id}`, { version, content });
@@ -62,4 +71,34 @@ export function deleteProject(id: string): Promise<void> {
 
 export function reorderProjects(ids: string[]): Promise<void> {
   return put<void>(`${PROJECTS}/order`, { ids });
+}
+
+// Posts (Phase 6b): the same requests as projects, without an order.
+
+export function createPost(content: PostDraftContent): Promise<AdminPost> {
+  return post<AdminPost>(POSTS, { content });
+}
+
+export function savePost({
+  id,
+  version,
+  content,
+}: SaveInput<PostDraftContent>): Promise<AdminPost> {
+  return put<AdminPost>(`${POSTS}/${id}`, { version, content });
+}
+
+export function publishPost({ id, version }: { id: string; version: number }) {
+  return post<AdminPost>(`${POSTS}/${id}/publish`, { version });
+}
+
+export function unpublishPost(id: string): Promise<AdminPost> {
+  return post<AdminPost>(`${POSTS}/${id}/unpublish`);
+}
+
+export function discardPostChanges(id: string): Promise<AdminPost> {
+  return post<AdminPost>(`${POSTS}/${id}/discard`);
+}
+
+export function deletePost(id: string): Promise<void> {
+  return requestJson<void>(`${POSTS}/${id}`, { method: "DELETE" });
 }

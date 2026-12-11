@@ -25,6 +25,7 @@ export const routing = defineRouting({
     "/contact": { tr: "/iletisim", en: "/contact" },
     // Draft previews for signed-in admins (Phase 6): the same address in both languages.
     "/preview/projects/[id]": "/preview/projects/[id]",
+    "/preview/posts/[id]": "/preview/posts/[id]",
   },
 });
 

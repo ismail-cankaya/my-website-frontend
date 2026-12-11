@@ -7,6 +7,7 @@
     "brand": "Yönetim",
     "skipToContent": "İçeriğe geç",
     "projects": "Projeler",
+    "posts": "Blog ve haberler",
     "signOut": "Çıkış yap"
   },
   "login": {
@@ -100,7 +101,21 @@
       "solution": "Çözüm",
       "result": "Sonuç"
     },
-    "slugHint": "Başlıktan önerilir. Elle değiştirirseniz öneri durur."
+    "slugHint": "Başlıktan önerilir. Elle değiştirirseniz öneri durur.",
+    "type": "Tür",
+    "cover": "Kapak",
+    "postFields": {
+      "title": "Başlık",
+      "slug": "Adres",
+      "excerpt": "Özet",
+      "author": "Yazar",
+      "tags": "Etiketler",
+      "body": "Gövde"
+    },
+    "excerptHint": "Listelerde ve paylaşımlarda başlığın altında görünür.",
+    "tagsHint": "Bir etiket yazıp Enter'a ya da virgüle basın.",
+    "tagsFull": "En çok 10 etiket eklenebilir.",
+    "removeTag": "{name} etiketini kaldır"
   },
   "errors": {
     "required": "Yayınlamak için gerekli.",
@@ -136,12 +151,18 @@
       "discard": "Yayındaki hâle dönüldü.",
       "remove": "Silindi.",
       "preview": "Önizleme açıldı."
-    }
+    },
+    "posts": "Blog ve haberler"
   },
   "dialogs": {
     "cancel": "Vazgeç",
     "delete": {
       "title": "Proje silinsin mi?",
+      "body": "{title} silinecek. Taslak ve yayındaki hâli birlikte silinir. Geri alınamaz.",
+      "confirm": "Sil"
+    },
+    "deletePost": {
+      "title": "Yazı silinsin mi?",
       "body": "{title} silinecek. Taslak ve yayındaki hâli birlikte silinir. Geri alınamaz.",
       "confirm": "Sil"
     },
@@ -170,5 +191,67 @@
   "session": {
     "message": "Oturumunuz sona erdi. Yazdıklarınız bu sayfada duruyor; giriş yaptıktan sonra bu sekmeye dönüp tekrar deneyin.",
     "signIn": "Yeni sekmede giriş yap"
+  },
+  "posts": {
+    "title": "Blog ve haberler",
+    "listLabel": "Yazılar, son değişen en üstte",
+    "filterLabel": "Türe göre",
+    "filters": {
+      "all": "Tümü",
+      "blog": "Blog",
+      "news": "Haberler"
+    },
+    "types": {
+      "blog": "Blog",
+      "news": "Haber"
+    },
+    "empty": "Henüz yazı yok.",
+    "emptyFiltered": "Bu türde yazı yok.",
+    "untitled": "Adsız yazı",
+    "updatedBy": "{name} · {time}",
+    "pagination": "Sayfalar",
+    "pageOf": "Sayfa {page} / {pages}",
+    "previousPage": "Önceki sayfa",
+    "nextPage": "Sonraki sayfa",
+    "newBlog": "Yeni blog yazısı",
+    "newNews": "Yeni haber",
+    "creating": "Oluşturuluyor…",
+    "createFailed": "Yazı oluşturulamadı."
+  },
+  "editor": {
+    "toolbar": {
+      "label": "{field} araçları",
+      "blockStyle": "Paragraf biçimi",
+      "blockStyles": {
+        "paragraph": "Paragraf",
+        "heading2": "Ara başlık",
+        "heading3": "Alt başlık",
+        "codeBlock": "Kod bloğu"
+      },
+      "bold": "Kalın",
+      "italic": "İtalik",
+      "code": "Kod",
+      "link": "Bağlantı",
+      "bulletList": "Madde listesi",
+      "orderedList": "Numaralı liste",
+      "blockquote": "Alıntı",
+      "callout": "Not kutusu",
+      "figure": "Görsel",
+      "undo": "Geri al",
+      "redo": "Yinele"
+    },
+    "link": {
+      "address": "Bağlantı adresi",
+      "hint": "https://, http://, mailto: ya da / ile başlar.",
+      "invalid": "Bu adres kullanılamaz. https://, http://, mailto: ya da / ile başlamalı.",
+      "apply": "Uygula",
+      "remove": "Bağlantıyı kaldır",
+      "cancel": "Vazgeç"
+    },
+    "figure": {
+      "visual": "Çizim",
+      "caption": "Alt yazı",
+      "remove": "Görseli kaldır"
+    }
   }
 }

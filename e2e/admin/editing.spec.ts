@@ -69,7 +69,10 @@ test.describe("editing a project", () => {
     const id = await createProject(page);
     await page.getByLabel("Kategori").fill("Kaydedilmedi");
 
-    await page.getByRole("navigation", { name: "Yönetim menüsü" }).getByRole("link").click();
+    await page
+      .getByRole("navigation", { name: "Yönetim menüsü" })
+      .getByRole("link", { name: "Blog ve haberler" })
+      .click();
     const dialog = page.getByRole("dialog", { name: "Kaydetmeden çıkılsın mı?" });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole("button", { name: "Vazgeç" })).toBeFocused();

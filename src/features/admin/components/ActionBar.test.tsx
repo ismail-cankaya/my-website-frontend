@@ -30,6 +30,7 @@ function renderBar(props: Partial<ActionBarProps> = {}) {
   const noop = vi.fn();
   render(
     <ActionBar
+      section={{ label: "Projeler", href: "/admin/projects" }}
       title="Görev Takibi"
       state={draft}
       isDirty={false}

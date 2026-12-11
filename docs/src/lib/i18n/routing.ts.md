@@ -17,6 +17,7 @@ Phase 3a'da adresler de dile göre değişir oldu (Karar B, `my-website-docs/pha
 | `/about` | `/tr/hakkimizda` | `/en/about` |
 | `/contact` | `/tr/iletisim` | `/en/contact` |
 | `/preview/projects/[id]` | `/tr/preview/projects/…` | `/en/preview/projects/…` |
+| `/preview/posts/[id]` | `/tr/preview/posts/…` | `/en/preview/posts/…` |
 
 ## Nasıl çalışır? (adım adım)
 1. `src/app` içindeki klasörler tek dilde kalır: `projects`, `[slug]`. Bunlara **iç ad** (internal pathname) denir.
@@ -69,4 +70,4 @@ Bu bir **type guard** (tip koruyucu). `true` dönerse TypeScript `value`'nun art
 - Türkçe adreslerde ASCII harf kullanılır (`hakkimizda`, `iletisim`): `ı`, `ş` gibi harfler adreste `%C4%B1` şeklinde kodlanıp okunmaz hale gelir.
 
 ## Önizleme adresi (Phase 6)
-`/preview/projects/[id]` giriş yapmış admin'lerin taslak önizlemesidir. İki dilde aynı yazılır (`id` dilden bağımsız). Sitenin dil ağacında durduğu için sitenin çevirileri, teması ve dil düğmesi önizlemede de çalışır; `proxy.ts` çerezi olmayanı giriş sayfasına gönderir.
+`/preview/projects/[id]` ve `/preview/posts/[id]` (Phase 6b) giriş yapmış admin'lerin taslak önizlemesidir. İki dilde aynı yazılır (`id` dilden bağımsız). Sitenin dil ağacında durduğu için sitenin çevirileri, teması ve dil düğmesi önizlemede de çalışır; `proxy.ts` çerezi olmayanı giriş sayfasına gönderir.
