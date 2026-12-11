@@ -1,0 +1,35 @@
+# `src/features/admin/browserApi.ts`
+
+> **Özet:** Panelin **tarayıcıdan** yaptığı istekler: giriş/çıkış ve projeleri oluşturma, kaydetme, yayınlama, kaldırma, değişiklikleri atma, silme, sıralama. Hepsi sitenin kendi adresindeki `/api/v1/...`'e gider.
+
+## Ne işe yarar?
+Formlar ve butonlar (Client Component'ler) bu fonksiyonları çağırır; kendileri `fetch` yazmaz. Adresler **görelidir** (`/api/v1/admin/projects`): tarayıcı isteği sitenin kendisine atar, `next.config.ts`'teki `rewrites` onu Express'e iletir. Böylece:
+- oturum çerezi kendiliğinden gönderilir (aynı adres),
+- tarayıcı `Origin` başlığına sitenin adresini yazar; Express'in CSRF kontrolü (`requireSameOrigin`) bunu bekler.
+
+## Fonksiyonlar
+| Fonksiyon | İstek | Döner |
+|---|---|---|
+| `signIn(email, password)` | `POST /auth/login` | `AdminUser` |
+| `signOut()` | `POST /auth/logout` | — |
+| `createProject(content)` | `POST /admin/projects` | yeni taslak |
+| `saveProject({ id, version, content })` | `PUT /admin/projects/:id` | yeni `version`'lı taslak |
+| `publishProject({ id, version })` | `POST …/:id/publish` | taslak (`status: published`) |
+| `unpublishProject(id)` | `POST …/:id/unpublish` | taslak |
+| `discardProjectChanges(id)` | `POST …/:id/discard` | yayın hâline dönmüş taslak |
+| `deleteProject(id)` | `DELETE …/:id` | — |
+| `reorderProjects(ids)` | `PUT /admin/projects/order` | — |
+
+`version`: formun başladığı sürüm. Arada başka biri kaydettiyse API `409 EDIT_CONFLICT` verir (**optimistic locking**, Phase 5b). Hatalar `ApiError` olarak atılır.
+
+## Kod üzerinden açıklama
+```ts
+function post<T>(url: string, body?: unknown): Promise<T> {
+```
+Küçük yardımcılar (`post`, `put`) tekrarı önler: her fonksiyon tek satır kalır ve yalnızca "hangi adrese, ne gönderiyorum"u söyler.
+
+## Kullanılan kavramlar
+- **Same-origin istek**, **optimistic locking**, **Facade** (bileşenler API'nin ayrıntısını bilmez).
+
+## Bağlantılı dosyalar
+- `src/lib/api-client.ts`, `types.ts`, `serverApi.ts` (okuma tarafı)

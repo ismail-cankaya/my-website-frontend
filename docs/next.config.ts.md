@@ -48,3 +48,18 @@ Bu, **Decorator / Higher-Order Function** fikridir: bir fonksiyon, ayar nesnesin
 - Cache Components açıkken `export const dynamicParams` ve `export const runtime` gibi eski sayfa ayarları kullanılamaz; derleme hata verir.
 - Ağ adresiniz değişirse (başka bir ağ kartı, başka bir bilgisayar), `next dev` çıktısındaki `Network:` adresini `allowedDevOrigins` listesine ekleyin ve sunucuyu yeniden başlatın. Belirti: sayfa açılır ama hiçbir animasyon çalışmaz, konsolda `/_next/hmr` WebSocket hatası görünür.
 - `new Date()` veya `Math.random()` gibi her çalışmada farklı sonuç veren kodlar ya `"use cache"` ile önbelleğe alınmalı ya da açıkça dinamik yapılmalıdır. Bkz. `SiteFooter.tsx`.
+
+## `rewrites` — API'ye aynı adresten gitmek (Phase 6)
+```ts
+async rewrites() {
+  return [{ source: "/api/v1/:path*", destination: `${getApiUrl()}/api/v1/:path*` }];
+},
+```
+Tarayıcı admin panelinden API'ye sitenin **kendi adresiyle** gider: `http://localhost:3000/api/v1/admin/projects`. Next.js sunucusu bu isteği arka planda Express'e (`API_URL`, yerelde `http://localhost:4000`) iletir ve yanıtı olduğu gibi geri verir. Bu desenin adı **reverse proxy** (ters vekil): istemci asıl sunucuyu görmez, aradaki sunucuyla konuşur.
+
+Neden: tarayıcı için site ve API tek adres olur (**same-origin**). Giriş çerezi olduğu gibi gider, CORS'un `credentials` ayarı gerekmez, CSRF kontrolü Express'te tek yerde yapılır (`Origin` başlığı da iletilir). Karar: `my-website-docs/phases/phase-6-admin-panel.md`, Karar 2.
+
+Dikkat:
+- `rewrites` **build anında** okunur: canlıda `API_URL` `npm run build`'den önce ayarlanmalı.
+- Next.js iletirken ziyaretçinin IP adresini eklemez (`X-Forwarded-For` yok). Express bütün istekleri Next sunucusundan geliyormuş gibi görür; giriş denemesi sınırı bu yüzden canlıda ayrı bir ön sunucu ister (Phase 9 notu).
+- `proxy.ts`'in eşleştiricisi `api` ile başlayan adresleri zaten atlıyor; dil yönlendirmesi `/api/v1`'e karışmaz.

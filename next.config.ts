@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
+import { getApiUrl } from "./src/lib/api-client";
+
 // Points next-intl to our request config (kept under lib/i18n by our architecture rules).
 const withNextIntl = createNextIntlPlugin("./src/lib/i18n/request.ts");
 
@@ -12,6 +14,11 @@ const nextConfig: NextConfig = {
   // (the "Network:" line of `next dev`) load the dev scripts. Without it,
   // React never starts on that address and no animation runs.
   allowedDevOrigins: ["192.168.56.1"],
+  // The browser calls the API at the site's own address (/api/v1/...); the
+  // Next.js server forwards it to Express (Phase 6, same-origin). Read at build time.
+  async rewrites() {
+    return [{ source: "/api/v1/:path*", destination: `${getApiUrl()}/api/v1/:path*` }];
+  },
 };
 
 export default withNextIntl(nextConfig);
