@@ -1,0 +1,6 @@
+# `src/features/admin/formErrors.test.ts`
+
+> **Özet:** Hata eşlemenin testleri: eksik alan ve dili, yanlış biçimli adres, metrik etiketinin dili, ortak alan (dil yok), boş yıl (`null` → gerekli), kullanılan adres, çakışma ve oturum (boş sonuç), ağ hatası ve bilinmeyen hata (genel mesaj).
+
+## Bağlantılı dosyalar
+- `formErrors.ts`

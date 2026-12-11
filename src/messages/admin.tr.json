@@ -101,5 +101,16 @@
       "result": "Sonuç"
     },
     "slugHint": "Başlıktan önerilir. Elle değiştirirsen öneri durur."
+  },
+  "errors": {
+    "required": "Yayınlamak için gerekli.",
+    "slugFormat": "Yalnızca küçük harf, rakam ve tek tire.",
+    "invalid": "Geçersiz değer.",
+    "slugTaken": "Bu adres başka bir içerikte kullanılıyor.",
+    "messages": {
+      "notReady": "Yayınlamak için eksikleri tamamlayın. Eksik alanlar işaretlendi.",
+      "slugTaken": "Adres başka bir içerikte kullanılıyor. Farklı bir adres yazın.",
+      "generic": "İşlem tamamlanamadı. Tekrar deneyin."
+    }
   }
 }
