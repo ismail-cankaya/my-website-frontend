@@ -22,5 +22,25 @@
       "missingFields": "E-posta ve şifreyi girin.",
       "generic": "Giriş yapılamadı. Bağlantınızı kontrol edip tekrar deneyin."
     }
+  },
+  "status": {
+    "draft": "Taslak",
+    "published": "Yayında",
+    "changed": "Yayında · değişiklik var",
+    "unpublished": "Yayından kaldırıldı"
+  },
+  "projects": {
+    "title": "Projeler",
+    "listLabel": "Projeler, sitedeki sırayla",
+    "empty": "Henüz proje yok.",
+    "untitled": "Adsız proje",
+    "unknownEditor": "Bilinmeyen",
+    "updatedBy": "{name} · {time}",
+    "moveUp": "{title} yukarı taşı",
+    "moveDown": "{title} aşağı taşı",
+    "orderFailed": "Sıra kaydedilemedi. Tekrar deneyin.",
+    "newProject": "Yeni proje",
+    "creating": "Oluşturuluyor…",
+    "createFailed": "Proje oluşturulamadı."
   }
 }
