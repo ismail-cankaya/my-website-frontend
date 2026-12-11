@@ -53,7 +53,7 @@ export function useProjectActions(project: AdminProject) {
   }
 
   function fail(error: unknown) {
-    setErrors(toFormErrors(error));
+    setErrors(toFormErrors(error, content));
     if (error instanceof ApiError && error.code === "EDIT_CONFLICT") setConflict(true);
     if (error instanceof ApiError && error.status === 401) setSessionExpired(true);
   }

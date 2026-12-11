@@ -5,7 +5,7 @@
 ## Kurallar
 | API cevabı | Alan hatası | Formun üstündeki mesaj |
 |---|---|---|
-| `VALIDATION_ERROR`, mesaj `"Required"` ya da `"… received null"` | `required` — "Yayınlamak için gerekli." | `notReady` |
+| `VALIDATION_ERROR`, taslakta o alan boş (ya da mesaj `"Required"` / `"… received null"`) | `required` — "Yayınlamak için gerekli." | `notReady` |
 | `VALIDATION_ERROR`, yol `.slug` ile bitiyor | `slugFormat` — "Yalnızca küçük harf, rakam ve tek tire." | `notReady` |
 | `VALIDATION_ERROR`, diğer | `invalid` — "Geçersiz değer." | `notReady` |
 | `SLUG_TAKEN` | `slugTaken` — "Bu adres başka bir içerikte kullanılıyor." | `slugTaken` |
@@ -16,9 +16,12 @@ Dil işareti: `translations.<dil>.*` ve `metrics.<n>.label.<dil>` yolları o dil
 
 ## Kod üzerinden açıklama
 ```ts
-if (detail.message === "Required" || detail.message.includes("received null")) return "required";
+if (content !== undefined && isEmpty(valueAt(content, path))) return "required";
 ```
-API boş metin için `"Required"` yazar; boş yıl ya da çizim (`null`) için Zod'un kendi mesajı gelir ("expected number, received null"). İkisi de admin için aynı şeydir: alan doldurulmamış.
+
+"Zorunlu" kararını **taslağın kendisi** verir: `toFormErrors(error, content)` gönderilen taslağı da alır; `valueAt` hatanın yolundaki değeri bulur (`"metrics.0.label.en"` → `content.metrics[0].label.en`), `isEmpty` boş mu diye bakar (`null`, boşluklardan ibaret metin, boş liste). API'nin cümlesi alana göre değişir: boş metin `"Required"`, boş yıl `"… received null"`, seçilmemiş çizim `"Invalid option: expected one of …"`. Cümleye bakan ilk sürüm sonuncusunu "Geçersiz değer." diye gösteriyordu; uçtan uca ekran kontrolünde yakalandı. Taslak verilmezse eski kural (cümleye bakmak) yedek olarak çalışır.
+
+**Fabrika fonksiyonu (factory):** `validationKeyFor(content)` taslağı hatırlayan bir fonksiyon döndürür (**closure**); `collect` her hata için onu çağırır.
 
 ```ts
 return path.startsWith("content.") ? path.slice("content.".length) : path;

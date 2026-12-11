@@ -10,7 +10,7 @@
 | `isDirty` | `content` ≠ `saved.content` → "Kaydedilmemiş değişiklik". |
 | `pending` | Süren işlem; sürerken bütün butonlar devre dışı. |
 | `lastDone` | Son başarılı işlem ("Kaydedildi." mesajı için). |
-| `errors` | `toFormErrors`'ın sonucu (alan hataları, dil noktaları, üst mesaj). |
+| `errors` | `toFormErrors(error, content)`'in sonucu (alan hataları, dil noktaları, üst mesaj); taslak, boş alanların "gerekli" diye işaretlenmesi için verilir. |
 | `conflict` / `sessionExpired` | Çakışma diyaloğu / oturum mesajı açık mı. |
 
 ## Kurallar

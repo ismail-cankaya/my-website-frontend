@@ -4,3 +4,7 @@
 
 ## Bağlantılı dosyalar
 - `formErrors.ts`
+
+## Taslağa bakan kurallar
+- Seçilmemiş çizim (`visual: null`, API: "Invalid option …") ve boşluklardan ibaret metrik etiketi → `required`.
+- Değer var ama yanlışsa (`visual: "photo"`) → `invalid` kalır.

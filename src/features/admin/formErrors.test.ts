@@ -22,6 +22,34 @@ describe("toFormErrors", () => {
     expect(errors.message).toBe("notReady");
   });
 
+  it("calls a field required when the draft has nothing there, whatever the API's words", () => {
+    const errors = toFormErrors(
+      validationError([
+        {
+          path: "visual",
+          message: 'Invalid option: expected one of "dashboard"|"list"|"grid"|"code"|"chart"',
+        },
+        {
+          path: "metrics.0.label.en",
+          message: "Too small: expected string to have >=1 characters",
+        },
+      ]),
+      { visual: null, metrics: [{ label: { tr: "Kullanıcı", en: "  " } }] },
+    );
+
+    expect(fieldError(errors, "visual")).toBe("required");
+    expect(fieldError(errors, "metrics.0.label.en")).toBe("required");
+  });
+
+  it("keeps 'invalid' for a value that is there but wrong", () => {
+    const errors = toFormErrors(
+      validationError([{ path: "visual", message: "Invalid option: expected one of …" }]),
+      { visual: "photo" },
+    );
+
+    expect(fieldError(errors, "visual")).toBe("invalid");
+  });
+
   it("explains a slug in the wrong form", () => {
     const errors = toFormErrors(
       validationError([
