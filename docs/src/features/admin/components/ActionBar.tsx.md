@@ -4,7 +4,8 @@
 
 ## Nasıl çalışır?
 - "Değişiklikleri at" ve "Yayından kaldır" yalnızca anlamlıyken görünür (`getAvailableActions`, bkz. `actions.ts`).
-- Bir işlem sürerken **bütün** butonlar devre dışı; süren işlemin butonu ne olduğunu söyler ("Yayınlanıyor…").
+- Bir işlem sürerken **bütün** butonlar kullanılamaz; süren işlemin butonu ne olduğunu söyler ("Yayınlanıyor…").
+- Bunun için `disabled` değil **`aria-disabled`** kullanılır (`actionProps`): `disabled` bir buton odağı bırakır, klavyeyle "Kaydet"e basan kişi sayfanın başına düşerdi. `aria-disabled="true"` butonu odakta tutar, ekran okuyucu "devre dışı" der; tıklama yok sayılır (`onClick: undefined`). Uçtan uca klavye kontrolünde yakalandı.
 - Görsel ağırlık: Yayınla tek dolu (birincil) buton, Kaydet çerçeveli (ikincil), diğerleri metin butonu. Sil'in rengi üzerine gelince kırmızı.
 - "Projeler" izi `useConfirmNavigation` ile gider: kaydedilmemiş değişiklik varsa önce sorar.
 - Son işlemin sonucu `role="status"` bölgesinde: ekran okuyucu "Kaydedildi." der, odağı değiştirmeden.

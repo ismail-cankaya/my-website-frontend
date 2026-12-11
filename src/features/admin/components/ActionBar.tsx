@@ -51,6 +51,12 @@ export function ActionBar(props: ActionBarProps) {
   const { canDiscard, canUnpublish } = getAvailableActions(state, isDirty);
   const isBusy = pending !== null;
 
+  // While an action runs every button is unavailable but stays focusable
+  // (aria-disabled, not disabled): a keyboard user keeps their place in the bar.
+  function actionProps(onClick: () => void) {
+    return { "aria-disabled": isBusy, onClick: isBusy ? undefined : onClick };
+  }
+
   // The running action's button says what is happening ("Yayınlanıyor…").
   function label(action: ActionName, idle: string, busy: string) {
     return pending === action ? busy : idle;
@@ -84,46 +90,30 @@ export function ActionBar(props: ActionBarProps) {
         </div>
       </div>
       <div className={styles.actions}>
-        <button
-          type="button"
-          className={styles.textButton}
-          disabled={isBusy}
-          onClick={props.onPreview}
-        >
+        <button type="button" className={styles.textButton} {...actionProps(props.onPreview)}>
           {label("preview", t("preview"), t("previewing"))}
         </button>
         {canDiscard && (
-          <button
-            type="button"
-            className={styles.textButton}
-            disabled={isBusy}
-            onClick={props.onDiscard}
-          >
+          <button type="button" className={styles.textButton} {...actionProps(props.onDiscard)}>
             {label("discard", t("discard"), t("discarding"))}
           </button>
         )}
         {canUnpublish && (
-          <button
-            type="button"
-            className={styles.textButton}
-            disabled={isBusy}
-            onClick={props.onUnpublish}
-          >
+          <button type="button" className={styles.textButton} {...actionProps(props.onUnpublish)}>
             {label("unpublish", t("unpublish"), t("unpublishing"))}
           </button>
         )}
         <button
           type="button"
           className={`${styles.textButton} ${styles.danger}`}
-          disabled={isBusy}
-          onClick={props.onDelete}
+          {...actionProps(props.onDelete)}
         >
           {label("remove", t("delete"), t("deleting"))}
         </button>
-        <Button variant="ghost" size="small" disabled={isBusy} onClick={props.onSave}>
+        <Button variant="ghost" size="small" {...actionProps(props.onSave)}>
           {label("save", t("save"), t("saving"))}
         </Button>
-        <Button size="small" disabled={isBusy} onClick={props.onPublish}>
+        <Button size="small" {...actionProps(props.onPublish)}>
           {label("publish", t("publish"), t("publishing"))}
         </Button>
       </div>

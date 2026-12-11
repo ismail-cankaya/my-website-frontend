@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import type { DraftState } from "../types";
@@ -63,12 +64,27 @@ describe("ActionBar", () => {
     expect(screen.getByText("unsaved")).toBeInTheDocument();
   });
 
-  it("disables every action while one runs and names the running one", () => {
+  it("marks every action unavailable while one runs and names the running one", () => {
     renderBar({ pending: "publish" });
 
-    expect(screen.getByRole("button", { name: "publishing" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "publishing" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
     for (const name of ["save", "preview", "delete"]) {
-      expect(screen.getByRole("button", { name })).toBeDisabled();
+      expect(screen.getByRole("button", { name })).toHaveAttribute("aria-disabled", "true");
     }
+  });
+
+  it("keeps the keyboard focus on the running action and ignores presses", async () => {
+    const onSave = vi.fn();
+    renderBar({ pending: "save", onSave });
+    const save = screen.getByRole("button", { name: "saving" });
+
+    save.focus();
+    await userEvent.keyboard("{Enter}");
+
+    expect(save).toHaveFocus();
+    expect(onSave).not.toHaveBeenCalled();
   });
 });

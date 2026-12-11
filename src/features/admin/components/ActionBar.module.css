@@ -77,16 +77,16 @@
   cursor: pointer;
 }
 
-.textButton:hover:not(:disabled) {
+.textButton:hover:not([aria-disabled="true"]) {
   color: var(--color-text);
   text-decoration: underline;
 }
 
-.textButton:disabled {
+.textButton[aria-disabled="true"] {
   opacity: 0.45;
   cursor: progress;
 }
 
-.danger:hover:not(:disabled) {
+.danger:hover:not([aria-disabled="true"]) {
   color: var(--color-error);
 }

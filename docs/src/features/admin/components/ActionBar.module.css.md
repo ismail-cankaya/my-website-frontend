@@ -12,3 +12,7 @@ Yapışık çubuğun arkası boş olsaydı altından kayan alanlar görünürdü
 
 ## Bağlantılı dosyalar
 - `ActionBar.tsx`
+
+## Kullanılamayan buton
+`.textButton[aria-disabled="true"]`: işlem sürerken butonlar soluk görünür (`disabled` değil `aria-disabled`; odak butonda kalsın diye, bkz. `ActionBar.tsx.md`). Üzerine gelince altı çizilmez.
+
