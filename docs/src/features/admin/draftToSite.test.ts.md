@@ -4,3 +4,7 @@
 
 ## Bağlantılı dosyalar
 - `draftToSite.ts`
+
+## Yazılar
+- Boş yazı taslağı: başlık boş, kapak `dashboard`, tarih `today`, okuma süresi 1 dakika.
+- Dolu taslak: seçilen dilin başlığı, seçili kapak, ilk yayın tarihi, iki dilin adresi.

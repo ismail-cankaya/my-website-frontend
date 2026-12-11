@@ -63,7 +63,7 @@ async function PreviewContent({ params }: PreviewPageProps) {
 
   return (
     <>
-      <PreviewBanner editorPath={`/admin/projects/${id}`} />
+      <PreviewBanner editorPath={`/admin/projects/${id}`} panel="sand" />
       <ProjectHeader project={project} />
       <ProjectVisual project={project} />
       <ProjectStory project={project} />

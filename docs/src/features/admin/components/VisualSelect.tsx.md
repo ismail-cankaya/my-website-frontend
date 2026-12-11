@@ -9,3 +9,5 @@
 
 ## Bağlantılı dosyalar
 - `VisualSelect.module.css`, `src/components/ui/ProductMock.tsx`, `../types.ts` (`MOCK_VISUALS`)
+
+`label` (isteğe bağlı): alanın adı. Verilmezse "Görsel"; yazı formu "Kapak" verir (Phase 6b). Aynı bileşen iki yerde de aynı davranır.
