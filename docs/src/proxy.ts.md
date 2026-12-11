@@ -1,6 +1,6 @@
 # `src/proxy.ts`
 
-> **Özet:** Her sayfa isteğinden önce çalışan kapı görevlisi. Dili olmayan adresi dil ön ekine yönlendirir (`/` → `/tr`) ve dile göre yazılmış adresi doğru klasöre bağlar (`/tr/projeler` → `projects` klasörü).
+> **Özet:** Her sayfa isteğinden önce çalışan kapı görevlisi. Phase 6'dan beri önce admin kapısına bakar: `/admin` ve önizleme sayfalarında oturum çerezi yoksa giriş sayfasına yönlendirir; `/admin`'i dil yönlendirmesinden ayırır. Dili olmayan adresi dil ön ekine yönlendirir (`/` → `/tr`) ve dile göre yazılmış adresi doğru klasöre bağlar (`/tr/projeler` → `projects` klasörü).
 
 ## Ne işe yarar?
 Next.js 16'da `middleware.ts`'in yeni adı **Proxy**'dir. İstek sayfaya ulaşmadan önce burada işlenir. Bu dosya yalnızca next-intl'in hazır proxy'sini `routing` ayarıyla kurar:
@@ -31,3 +31,17 @@ Proxy'nin hangi adreslerde çalışacağını söyleyen düzenli ifade (regex). 
 
 ## Dikkat
 - Proxy her istekte çalışır; burada veritabanı ya da API çağrısı gibi yavaş işler yapılmaz.
+
+## Admin kapısı (Phase 6)
+```ts
+const redirectTo = getAdminGateRedirect(pathname, request.cookies.has(SESSION_COOKIE));
+if (redirectTo) return NextResponse.redirect(new URL(redirectTo, request.url));
+if (isAdminPath(pathname)) return NextResponse.next();
+return intlProxy(request);
+```
+Sıra:
+1. **Kapı:** `adminGate.ts` "bu isteği başka yere gönder" derse 307 yönlendirme (`/admin` → `/admin/projects`; çerezsiz `/admin/...` ya da `/tr/preview/...` → `/admin/login?next=…`).
+2. **Panel dilsizdir:** `/admin/...` next-intl'e hiç verilmez; verilseydi `/tr/admin/...`'e yönlendirirdi.
+3. Geri kalan her şey eskisi gibi next-intl'e.
+
+Kapı yalnızca çerezin **varlığına** bakar, geçerliliğine değil: süresi dolmuş bir çerezle gelen admin sayfaya ulaşır, sayfa API'ye sorar (`/auth/me` → 401) ve giriş sayfasına yönlendirir. Proxy her istekte çalıştığı için burada ağ isteği yapılmaz.
