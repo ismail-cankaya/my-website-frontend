@@ -9,3 +9,5 @@ Kaydet, yayınla, önizle, çakışma ve oturum kuralları `useDraftActions.ts`'
 
 ## Bağlantılı dosyalar
 - `useDraftActions.ts`, `useProjectActions.ts` (aynı kalıp), `browserApi.ts`, `components/PostEditor.tsx`
+
+`POST_API.refreshSite`: yayınla, yayından kaldır ve silden sonra sitenin yazı önbelleğini boşaltır (`refreshSiteContent("posts")`, Phase 7a).

@@ -6,25 +6,22 @@
 `[slug]` bir **dynamic segment**'tir: tek dosya, adresteki değere göre her proje için ayrı sayfa üretir.
 
 ## Nasıl çalışır? (adım adım)
-1. **Derleme:** `generateStaticParams` her iki dil klasörü için bütün slug'ları verir. Next.js her biri için HTML üretir.
-2. **İstek:** Adresteki slug `params`'tan okunur, `getProject(locale, slug)` ile proje aranır.
-3. Bulunursa sayfa çizilir: başlık, görsel, hikâye, sonuçlar, sonraki proje.
-4. Bulunamazsa `findLocalizedSlug` bakar: bu slug başka bir dilde var mı?
-   - Varsa → aynı projenin bu dildeki adresine **redirect** (307).
-   - Yoksa → `notFound()`: `(navy)/not-found.tsx` gösterilir.
+1. **Derleme:** `generateStaticParams` bütün projelerin bütün dillerdeki slug'larını API'den alır (`getAllProjectSlugs`). Next.js her biri için HTML üretir. Derlemeden sonra yayınlanan bir projenin sayfası ilk ziyarette üretilir ve saklanır (**ISR**).
+2. **İstek:** Adresteki slug `params`'tan okunur, `getProject(locale, slug)` ile API'ye sorulur. API slug'ı **her dilde** tanır ve projeyi bu sayfanın dilinde döndürür.
+3. Bulunamazsa → `notFound()`: `(navy)/not-found.tsx` gösterilir.
+4. Bulunduysa ama projenin bu dildeki `slug`'ı adrestekinden farklıysa (slug başka dilindi) → aynı projenin bu dildeki adresine **redirect** (307).
+5. Yoksa sayfa çizilir: başlık, görsel, hikâye, sonuçlar, sonraki proje.
 
 ### Dil değiştirince ne olur?
-`/tr/projeler/gorev-takibi` sayfasında EN'ye basılır. Dil değiştirici slug'ı olduğu gibi korur → `/en/projects/gorev-takibi`. Bu adres İngilizcede yoktur; 4. adım devreye girer ve ziyaretçi `/en/projects/task-tracker`'a yönlendirilir.
+`/tr/projeler/gorev-takibi` sayfasında EN'ye basılır. Dil değiştirici slug'ı olduğu gibi korur → `/en/projects/gorev-takibi`. API projeyi yine bulur ama İngilizce `slug`'ı `task-tracker`'dır; 4. adım devreye girer ve ziyaretçi `/en/projects/task-tracker`'a yönlendirilir.
 
 ## Kod üzerinden açıklama
 ```ts
 export async function generateStaticParams() {
-  const slugsPerLocale = await Promise.all(LOCALES.map((locale) => getProjectSlugs(locale)));
-  const uniqueSlugs = new Set(slugsPerLocale.flat());
-  return [...uniqueSlugs].map((slug) => ({ slug }));
+  return toSlugParams(await getAllProjectSlugs());
 }
 ```
-Her dilde **bütün dillerin** slug'ları hazırlanır. `/en/projects/gorev-takibi` de derlemede üretilir, ama sonucu yalnızca bir yönlendirmedir. Neden? Next.js 16'nın **Cache Components** düzeninde istek anında verilen kararlar, çoktan başlamış bir `200` cevabının içinde akış (streaming) olarak gönderilir. Derleme sırasında verilen yönlendirme ise gerçek bir HTTP `307` olarak kaydedilir. `Set` aynı slug'ın iki dilde tekrarını önler.
+Her dilde **bütün dillerin** slug'ları hazırlanır. `/en/projects/gorev-takibi` de derlemede üretilir, ama sonucu yalnızca bir yönlendirmedir. Neden? Next.js 16'nın **Cache Components** düzeninde istek anında verilen kararlar, çoktan başlamış bir `200` cevabının içinde akış (streaming) olarak gönderilir. Derleme sırasında verilen yönlendirme ise gerçek bir HTTP `307` olarak kaydedilir. `toSlugParams` (`src/lib/static-params.ts`) her slug'ı bir kez yazar ve hiç proje yoksa (ilk kurulum) tek bir yer tutucu verir: Cache Components boş listeyle derlemeyi durdurur.
 
 ```ts
 export const instant = false;
@@ -32,12 +29,13 @@ export const instant = false;
 **Instant navigation** (Next.js 16.3): Normalde site içi geçişlerde sayfanın ortak bir iskeleti (App Shell) önceden indirilip anında gösterilir. Bu sayfanın her parçası slug'a bağlı, ortak bir iskelet yok. `false` sayfanın geçişte kendi hazır HTML'ini beklemesine izin verir. Sayfalar zaten derlemede üretildiği için bekleme kısadır.
 
 ```ts
-if (localizedSlug) {
-  redirect({ href: { pathname: "/projects/[slug]", params: { slug: localizedSlug } }, locale });
+if (!project) notFound();
+
+if (project.slug !== slug) {
+  redirect({ href: { pathname: "/projects/[slug]", params: { slug: project.slug } }, locale });
 }
-notFound();
 ```
-`redirect` ve `notFound` fonksiyonları **hata fırlatarak** çalışır (dönüş tipleri `never`): çağrıldıkları satırdan sonrası çalışmaz. Bu yüzden `else` gerekmez.
+`redirect` ve `notFound` fonksiyonları **hata fırlatarak** çalışır (dönüş tipleri `never`): çağrıldıkları satırdan sonrası çalışmaz. Bu yüzden `else` gerekmez ve sonrasında `project`'in var olduğu bilinir.
 
 ```ts
 alternates: buildAlternates(locale, (language) => ({
@@ -59,5 +57,5 @@ hreflang bağlantılarında her dil **kendi** slug'ını kullanır; arama motoru
 - `e2e/projects.spec.ts`
 
 ## Dikkat
-- **Bilinmeyen slug (ör. `/tr/projeler/olmayan`) HTTP `200` ile döner**, içerik 404 sayfasıdır ve `<meta name="robots" content="noindex">` eklenir. Bu, Next.js 16 Cache Components'in belgelenmiş davranışıdır (`node_modules/next/dist/docs/.../loading.md#status-codes`). Arama motoru sayfayı dizine almaz. Gerçek `404` durum kodu gerekirse kontrol proxy'ye taşınmalıdır; Phase 7'de (gerçek API) değerlendirilecek.
+- **Bilinmeyen slug (ör. `/tr/projeler/olmayan`) HTTP `200` ile döner**, içerik 404 sayfasıdır ve `<meta name="robots" content="noindex">` eklenir. Bu, Next.js 16 Cache Components'in belgelenmiş davranışıdır (`node_modules/next/dist/docs/.../loading.md#status-codes`). Arama motoru sayfayı dizine almaz. Gerçek `404` durum kodu gerekirse kontrol proxy'ye taşınmalıdır; Phase 8'de (SEO) değerlendirilecek. Derlemeden sonra yayınlanan bir projenin yanlış dildeki adresi de aynı nedenle ilk ziyarette 200 içinde yönlendirilebilir; derlemede bilinen adresler gerçek 307'dir.
 - Yeni proje eklenince sayfa yeniden derlenene kadar o proje istek anında üretilir (çalışır, ama ilk açılış biraz yavaş olur).

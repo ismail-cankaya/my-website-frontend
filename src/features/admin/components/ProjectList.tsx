@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-import { reorderProjects } from "../browserApi";
+import { refreshSiteContent, reorderProjects } from "../browserApi";
 import { formatUpdatedAt, getDisplayTitle, getStatusKind } from "../display";
 import type { AdminProjectSummary } from "../types";
 import styles from "./ProjectList.module.css";
@@ -67,6 +67,8 @@ export function ProjectList({ projects, now }: ProjectListProps) {
 
     try {
       await reorderProjects(next.map((project) => project.id));
+      // The order is saved; if the site's cache cannot be dropped now, it refreshes within the hour.
+      await refreshSiteContent("projects").catch(() => undefined);
       router.refresh();
     } catch {
       setItems(previous);

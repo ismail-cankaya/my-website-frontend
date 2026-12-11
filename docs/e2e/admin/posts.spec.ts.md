@@ -6,7 +6,8 @@
 |---|---|
 | boş blog yazısında Yayınla | "Yayınlamak için eksikleri tamamlayın.", English sekmesinde eksik işareti, gövde kutusunun açıklaması "Yayınlamak için gerekli." |
 | iki dil doldurulur, gövde araç çubuğuyla yazılır, Yayınla | "Yayınlandı."; herkese açık API (`/api/v1/posts/e2e-yazisi?locale=tr`) gövdeyi **birebir** editörün yazdığı gibi döndürür (başlık, kalın kelime, not kutusu) |
-| Yayından kaldır, sonra Sil | API 404; "Yazı silinsin mi?" → `/admin/blog`, yazı yok |
+| sitede `/tr/blog` ve `/tr/blog/e2e-yazisi` (yeni sekme) | yayınlanan yazı listede ve kendi sayfasında; `/en/blog/e2e-yazisi` → `/en/blog/e2e-post` (Phase 7a: önbellek yayından sonra boşaltıldı) |
+| Yayından kaldır, sonra Sil | API 404; sitede yazı sayfası "Aradığınız sayfa bulunamadı.", listede yok; "Yazı silinsin mi?" → `/admin/blog`, yazı yok |
 | menüden "Haberler"; yeni boş blog taslağı, menüden "Blog", süzgeç "Taslak" sonra "Yayında" | `/admin/news` başlık "Haberler", örnek haber ve "Yeni haber" butonu; `/admin/blog?status=draft`'ta "Adsız yazı" var, `/admin/blog?status=published`'ta yok |
 | yeni haberde Önizle | yeni sekme `/tr/preview/posts/<id>`, şerit, H1, gövdedeki H2 ve not kutusu (`role="note"`); "English" → `/en/…` ve EN başlık |
 | `javascript:alert(1)` bağlantısı | "Bu adres kullanılamaz…"; `https://example.com` kabul edilir ve metin bağlantı olur |

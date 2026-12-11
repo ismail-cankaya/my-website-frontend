@@ -5,7 +5,7 @@ import { StatList, type StatItem } from "@/components/ui/StatList";
 
 import styles from "./Stats.module.css";
 
-// Company numbers. Placeholder values until the API provides them (Phase 7).
+// Company numbers. Placeholder values until the API provides them (Phase 7c).
 const COMPANY_STATS = [
   { id: "projects", value: 12 },
   { id: "articles", value: 48 },

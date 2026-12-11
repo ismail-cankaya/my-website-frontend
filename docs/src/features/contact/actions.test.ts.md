@@ -6,7 +6,7 @@
 ```ts
 vi.mock("./deliver", () => ({ deliverContactMessage: vi.fn() }));
 ```
-Gönderim fonksiyonu sahte bir **spy** ile değiştirilir: test "çağrıldı mı, neyle çağrıldı?" sorusunu sorabilir. Phase 7'de gerçek gönderim gelse de bu testler ağ isteği yapmaz.
+Gönderim fonksiyonu sahte bir **spy** ile değiştirilir: test "çağrıldı mı, neyle çağrıldı?" sorusunu sorabilir. Phase 7c'de gerçek gönderim gelse de bu testler ağ isteği yapmaz.
 
 ```ts
 function createFormData(fields: Record<string, string>): FormData { ... }

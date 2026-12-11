@@ -38,6 +38,9 @@ function post<T>(url: string, body?: unknown): Promise<T> {
 ```
 Küçük yardımcılar (`post`, `put`) tekrarı önler: her fonksiyon tek satır kalır ve yalnızca "hangi adrese, ne gönderiyorum"u söyler.
 
+## Sitenin önbelleği (Phase 7a)
+`refreshSiteContent(kind)`: `POST /admin/site-content` (`kind`: `"projects"` ya da `"posts"`). API'ye değil, **sitenin kendi** Route Handler'ına gider (`src/app/admin/site-content/route.ts`): yayınlanan bir değişikliğin sitede hemen görünmesi için.
+
 ## Kullanılan kavramlar
 - **Same-origin istek**, **optimistic locking**, **Facade** (bileşenler API'nin ayrıntısını bilmez).
 

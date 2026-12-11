@@ -1,6 +1,13 @@
 "use client";
 
-import { deletePost, discardPostChanges, publishPost, savePost, unpublishPost } from "./browserApi";
+import {
+  deletePost,
+  discardPostChanges,
+  publishPost,
+  refreshSiteContent,
+  savePost,
+  unpublishPost,
+} from "./browserApi";
 import { getPostListPath } from "./postList";
 import type { AdminPost, PostDraftContent } from "./types";
 import { useDraftActions, type DraftApi, type DraftPaths } from "./useDraftActions";
@@ -16,6 +23,7 @@ const POST_API: DraftApi<PostDraftContent, AdminPost> = {
   unpublish: unpublishPost,
   discard: discardPostChanges,
   remove: deletePost,
+  refreshSite: () => refreshSiteContent("posts"),
 };
 
 /**

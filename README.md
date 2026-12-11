@@ -28,11 +28,19 @@ npx playwright install chromium   # yalnızca uçtan uca testler için
 | `npm run typecheck`      | TypeScript tip kontrolü                                         |
 | `npm run format`         | Prettier ile biçimlendirme                                      |
 | `npm test`               | Birim testleri (Vitest)                                         |
-| `npm run test:e2e`       | Uçtan uca testler (Playwright, masaüstü + mobil)                |
+| `npm run test:e2e`       | Sitenin uçtan uca testleri, gerçek API ile (aşağıya bakın)      |
 | `npm run test:e2e:admin` | Admin paneli uçtan uca testleri, gerçek API ile (aşağıya bakın) |
 | `npm run docs:check`     | Her kod dosyasının rehberi var mı                               |
 
 Commit öncesi otomatik çalışanlar (Husky): değişen dosyalarda ESLint + Prettier, ardından `docs:check`.
+
+## Site içeriği ve API
+
+Site projeleri, blog yazılarını ve haberleri backend'in herkese açık API'sinden okur (Phase 7a); veri `features/projects/api.ts` ve `features/posts/api.ts`'te, en çok bir saat önbellekte kalır.
+
+- **Derleme ve çalıştırma API'ye ulaşabilmelidir:** `npm run build` sayfaları API'den hazırlar. Önce backend'i açın (`npm run dev`, backend reposunda), sonra derleyin. `npm run dev` de içeriği API'den okur.
+- Panelde yayınlanan, kaldırılan, silinen ya da sırası değişen içerik sitede hemen görünür: panel sitenin önbelleğini boşaltır (`src/app/admin/site-content/route.ts`).
+- Henüz yayında içerik yoksa site yine derlenir (detay sayfaları ilk ziyarette oluşur).
 
 ## Admin paneli
 
@@ -43,16 +51,16 @@ API'ye **sitenin kendi adresinden** ulaşılır: tarayıcı `/api/v1/...` ister,
 - Backend'in `.env`'indeki `FRONTEND_URL` siteyi açtığınız adresle **birebir** aynı olmalı (`http://localhost:3000`). Başka bir port ya da `127.0.0.1` kullanırsanız API panelden gelen yazma isteklerini `403 FORBIDDEN_ORIGIN` ile reddeder.
 - `API_URL` derleme sırasında yazılır: değiştirince `npm run build`'i yeniden çalıştırın.
 
-### Panel uçtan uca testleri (`npm run test:e2e:admin`)
+### Uçtan uca testler (`npm run test:e2e`, `npm run test:e2e:admin`)
 
-Gerçek API ve ayrı bir veritabanıyla (`my_website_e2e`) çalışır; her koşu veritabanını boşaltıp örnek içerikle doldurur. Önkoşullar:
+İkisi de gerçek API ve ayrı bir veritabanıyla (`my_website_e2e`) çalışır; her koşu veritabanını boşaltıp örnek içerikle doldurur. Site testleri (`test:e2e`) yalnızca okur, paralel çalışır; panel testleri (`test:e2e:admin`) veritabanını değiştirir, tek tek çalışır. İkisini aynı anda çalıştırmayın (aynı API portu). Önkoşullar:
 
 1. Backend reposu bu reponun yanında: `../my-website-backend`.
 2. Orada `.env.e2e` hazır: `cp .env.e2e.example .env.e2e`.
 3. PostgreSQL açık: backend'de `npm run db:up`. (Docker volume'u Phase 6'dan eskiyse veritabanını bir kez oluşturun: `docker compose exec postgres createdb -U my_website my_website_e2e`.)
-4. 3200 ve 4100 portları boş.
+4. 4100 portu ve sitenin portu boş (site testleri 3100, panel testleri 3200).
 
-Komut iki sunucuyu kendisi açar: API (4100, `npm run e2e:serve`) ve sitenin derlenmiş hâli (3200). Ayrıntı: `docs/playwright.admin.config.ts.md`.
+Komut iki sunucuyu sırayla kendisi açar: API (4100, `npm run e2e:serve`) ve sitenin derlenmiş hâli. Ayrıntı: `docs/playwright.config.ts.md`, `docs/playwright.admin.config.ts.md`.
 
 ## Klasör yapısı
 
@@ -74,6 +82,6 @@ src/
 ├─ styles/                  tokens, themes, typography, globals, fonts
 ├─ config/site.ts           Marka bilgileri (tek yer)
 └─ proxy.ts                 Dil yönlendirmesi
-e2e/                        Playwright testleri (admin/: panel, gerçek API ile)
+e2e/                        Playwright testleri, gerçek API ile (admin/: panel)
 docs/                       Kod rehberleri
 ```

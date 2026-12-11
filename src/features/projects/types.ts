@@ -3,7 +3,7 @@ import type { MetricFormat } from "@/lib/format/formatMetric";
 import type { AppLocale } from "@/lib/i18n/routing";
 
 // The contract between the site and the API (my-website-docs/architecture.md).
-// The mock data follows exactly this shape, so Phase 7 only swaps the data source.
+// The API's public project endpoints answer in exactly this shape.
 
 // A number shown in the "results" part of a project: "%40 less time".
 export type ProjectMetric = {
@@ -28,8 +28,8 @@ export type ProjectTranslation = {
   metrics: ProjectMetric[];
 };
 
-// A project as it is stored: shared fields + one translation per language.
-export type Project = {
+// What every language of a project shares.
+export type ProjectSharedFields = {
   id: string;
   year: number;
   technologies: string[];
@@ -37,12 +37,11 @@ export type Project = {
   // Lower number = shown first.
   order: number;
   visual: ProductMockVariant;
-  translations: Record<AppLocale, ProjectTranslation>;
 };
 
-// A project as components receive it: already in one language,
+// A project as components receive it: in one language,
 // plus the slug of every language for the language switch and hreflang links.
-export type LocalizedProject = Omit<Project, "translations"> &
+export type LocalizedProject = ProjectSharedFields &
   ProjectTranslation & {
     slugs: Record<AppLocale, string>;
   };

@@ -2,11 +2,11 @@ import { PanelGrow } from "@/components/motion/PanelGrow";
 import { Panel } from "@/components/ui/Panel";
 import { ProductMock } from "@/components/ui/ProductMock";
 
-import type { LocalizedPost } from "../types";
+import type { PostSummary } from "../types";
 import styles from "./ArticleCover.module.css";
 
 type ArticleCoverProps = {
-  post: LocalizedPost;
+  post: PostSummary;
 };
 
 // The cover under the article header: a navy panel on the sand page that widens

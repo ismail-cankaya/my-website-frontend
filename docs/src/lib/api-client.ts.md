@@ -3,7 +3,7 @@
 > **Özet:** API'ye giden her isteğin geçtiği tek `fetch` sarmalayıcısı. Başarılı yanıttan `data`'yı çıkarır; hata yanıtını kodu, mesajı ve alan ayrıntılarıyla bir `ApiError`'a çevirir. Ayrıca Next.js sunucusunun API'ye hangi adresten gideceğini (`getApiUrl`) söyler.
 
 ## Ne işe yarar?
-Mimari kuralı (`architecture.md`): bileşenler `fetch` çağırmaz; `features/*/…Api.ts` fonksiyonlarını kullanır, onlar da bu dosyayı. Böylece "yanıt nasıl okunur, hata nasıl anlaşılır" tek yerde yazılır. Phase 6'da admin paneli kullanıyor; Phase 7'de sitenin herkese açık sayfaları da kullanacak.
+Mimari kuralı (`architecture.md`): bileşenler `fetch` çağırmaz; `features/*/…Api.ts` fonksiyonlarını kullanır, onlar da bu dosyayı. Böylece "yanıt nasıl okunur, hata nasıl anlaşılır" tek yerde yazılır. Admin paneli (Phase 6) ve sitenin herkese açık sayfaları (Phase 7a, `features/*/api.ts` → `public-api.ts`) kullanır. İçindeki `cache: "no-store"` Next.js'in `fetch` önbelleğini kapatır; sitenin önbelleği bir üst katmanda, `"use cache"` fonksiyonlarındadır.
 
 API'nin yanıt biçimi (backend sözleşmesi):
 - başarı: `{ "data": … }`; sayfalı liste: `{ "data": [...], "meta": { "page", "pageSize", "total" } }`; içeriksiz başarı: `204`

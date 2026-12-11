@@ -9,12 +9,12 @@
 4. `isSafeHref`: web, e-posta ve site içi adreslere izin verir; `javascript:`, `//` ve `/\` ile başlayanları reddeder (son ikisi `/` ile başlasa da başka siteye gider).
 
 ```ts
-import { bold, bulletList, ... } from "../mock-data/builders";
+import { bold, bulletList, ... } from "../bodyBuilders";
 ```
-Test gövdelerini sahte verideki kurucu fonksiyonlarla kurar: kısa ve okunur.
+Test gövdelerini kurucu fonksiyonlarla (`bodyBuilders.ts`) kurar: kısa ve okunur.
 
 ## Kullanılan kavramlar
 - **Component test (Testing Library)**, **Security test (güvenlik testi)**, **Rol sorguları (`getByRole`)**
 
 ## Bağlantılı dosyalar
-- `ArticleBody.tsx`, `RichText.tsx`, `../mock-data/builders.ts`
+- `ArticleBody.tsx`, `RichText.tsx`, `../bodyBuilders.ts`

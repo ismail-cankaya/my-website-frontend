@@ -6,11 +6,11 @@ import { formatDate } from "@/lib/format/formatDate";
 import { Link } from "@/lib/i18n/navigation";
 
 import { getPostHref } from "../paths";
-import type { LocalizedPost } from "../types";
+import type { PostSummary } from "../types";
 import styles from "./PostHighlight.module.css";
 
 type PostHighlightProps = {
-  post: LocalizedPost;
+  post: PostSummary;
 };
 
 // The newest post at the top of a list page, larger than the rest:

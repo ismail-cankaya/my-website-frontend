@@ -13,5 +13,7 @@
 | istek hata verir | `role="alert"` "orderFailed", satırlar eski sırada |
 | sayfa yeni liste gönderir (`rerender`) | yeni liste görünür |
 
+Sıralama sonrası sitenin proje önbelleği tazelenir (`refreshSiteContent("projects")`); tazeleme başarısız olsa da yeni sıra kalır ve hata görünmez.
+
 ## Bağlantılı dosyalar
 - `ProjectList.tsx`

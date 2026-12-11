@@ -3,7 +3,7 @@
 > **Özet:** Blog ve haber yazılarının veri sözleşmesi: yazının kendisi, çevirileri ve Tiptap biçimindeki gövdesi.
 
 ## Ne işe yarar?
-Site ile API arasındaki **sözleşmedir** (contract-first). Sahte veri bugün, API Phase 7'de tam bu şekli verir. Blog ve haber **tek modeldir**; farkı `type: "blog" | "news"` alanı söyler (`architecture.md`: `Post.type`).
+Site ile API arasındaki **sözleşmedir** (contract-first). API'nin herkese açık uçları tam bu şekli verir (backend: `src/modules/posts/posts.types.ts`); site Phase 7a'ya kadar aynı şekildeki sahte veriyle çalıştı. Blog ve haber **tek modeldir**; farkı `type: "blog" | "news"` alanı söyler (`architecture.md`: `Post.type`).
 
 ## Kod üzerinden açıklama
 
@@ -28,22 +28,23 @@ Metnin biçimi ("kalın", "bağlantı") metnin içine HTML olarak değil, **işa
 export type CalloutNode = { type: "callout"; content: ParagraphNode[] };
 export type FigureNode = { type: "figure"; attrs: { visual: ProductMockVariant; caption: string } };
 ```
-Not kutusu ve açıklamalı görsel Tiptap'ta hazır gelmez; Phase 6'da kendi eklentimiz (extension) olarak yazılacak. Görsel yükleme gelene kadar `figure` bir ürün çizimi gösterir.
+Not kutusu ve açıklamalı görsel Tiptap'ta hazır gelmez; panelde kendi eklentilerimiz (extension) olarak yazıldı (Phase 6b, `features/admin/editor/`). Görsel yükleme gelene kadar `figure` bir ürün çizimi gösterir.
 
 ### Yazı
 ```ts
-export type Post = { id; type; publishedAt; cover; translations: Record<AppLocale, PostTranslation> };
+export type PostTranslation = { slug; title; excerpt; author; tags };
+export type PostSharedFields = { id; type; publishedAt; cover };
+export type PostSummary = PostSharedFields & PostTranslation & { slugs };
+export type LocalizedPost = PostSummary & { body: PostBody; readingMinutes: number };
 ```
-Dile bağlı her şey (slug dahil, Karar B) `PostTranslation` içindedir: **Translation Table Pattern**. `publishedAt` ISO tarih metnidir (`"2026-12-04"`).
-
-```ts
-export type LocalizedPost = Omit<Post, "translations"> & PostTranslation & { slugs; readingMinutes };
-```
-Bileşenlerin aldığı şekil: tek dile indirilmiş yazı + her dilin slug'ı (dil değiştirme, hreflang) + gövdeden hesaplanan okuma süresi.
+- Dile bağlı her şey (slug dahil, Karar B) `PostTranslation` içindedir: **Translation Table Pattern**. `publishedAt` ISO tarih metnidir (`"2026-12-04"`).
+- `PostSummary`: listelerde (kartlar, satırlar, "diğer yazılar") kullanılan, **gövdesiz** hali. API listelerde gövde göndermez (Phase 7a, Karar 5).
+- `LocalizedPost`: yazının kendi sayfası. Gövde ve ondan hesaplanan okuma süresi yalnızca burada vardır; bir liste bileşenine yanlışlıkla gövde gerekirse derleme hata verir.
+- `slugs`: her dilin adresi (dil değiştirme, hreflang).
 
 ## Kullanılan kavramlar
 - **Contract-first development**, **Discriminated union**, **Tree (ağaç) veri yapısı**
-- **Translation Table Pattern**, **Utility types (`Omit`, `Record`)**
+- **Translation Table Pattern**, **Intersection types**, **Utility types (`Record`)**
 
 ## Bağlantılı dosyalar
-- `api.ts`, `readingTime.ts`, `mock-data/`, `components/ArticleBody.tsx`, `components/RichText.tsx`
+- `api.ts`, `readingTime.ts`, `bodyBuilders.ts`, `components/ArticleBody.tsx`, `components/RichText.tsx`

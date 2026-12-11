@@ -6,7 +6,7 @@
 1. Satırdaki ↑ / ↓ tıklanınca liste **hemen** yeni sırayla çizilir (**optimistic update**: sunucunun cevabı beklenmez, arayüz anında tepki verir).
 2. `reorderProjects(yeniSıra)` → `PUT /api/v1/admin/projects/order` (bütün id'ler, yeni sırayla).
 3. İstek sürerken **bütün** taşıma butonları devre dışı: iki istek yarışıp sırayı karıştırmasın.
-4. Başarı → `router.refresh()` (sayfa sunucudan taze veriyle yeniden çizilir).
+4. Başarı → `refreshSiteContent("projects")` (sitenin proje önbelleği boşalır; başarısız olursa sessizce geçilir, sıra kaydedilmiştir) → `router.refresh()` (sayfa sunucudan taze veriyle yeniden çizilir).
 5. Hata → eski sıraya dönülür ve listenin üstünde "Sıra kaydedilemedi." (`role="alert"`).
 6. İlk satırda ↑, son satırda ↓ devre dışı.
 7. Son düzenleyen bilinmiyorsa (örnek/seed içerik) yalnızca zaman yazılır.

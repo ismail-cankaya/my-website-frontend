@@ -18,6 +18,7 @@ export default defineConfig({
   reporter: "list",
   use: { baseURL: BASE_URL },
   projects: [{ name: "desktop", use: { ...devices["Desktop Chrome"] } }],
+  // Started one after the other: the build reads the site's content from the API.
   webServer: [
     {
       // Empties and seeds the database, opens the test admin, starts the API.
@@ -28,7 +29,9 @@ export default defineConfig({
     },
     {
       // The production build, talking to the test API through the /api/v1 rewrite.
-      command: `npm run build && npm run start -- --port ${FRONTEND_PORT} --hostname 127.0.0.1`,
+      // No --hostname 127.0.0.1: with it, the language proxy's rewrite goes to
+      // localhost and every localized address (/tr/projeler) redirects to itself.
+      command: `npm run build && npm run start -- --port ${FRONTEND_PORT}`,
       url: BASE_URL,
       env: { API_URL },
       reuseExistingServer: false,

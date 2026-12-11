@@ -1,13 +1,13 @@
-# `src/features/posts/mock-data/builders.ts`
+# `src/features/posts/bodyBuilders.ts`
 
-> **Özet:** Sahte yazıların Tiptap JSON gövdesini kısa ve okunur yazmak için küçük kurucu fonksiyonlar.
+> **Özet:** Testlerdeki yazı gövdelerini (Tiptap JSON) kısa ve okunur yazmak için küçük kurucu fonksiyonlar.
 
 ## Ne işe yarar?
 Tiptap JSON'u elle yazmak çok uzundur: tek bir paragraf 5–6 satır tutar. Bu fonksiyonlarla aynı paragraf tek satır olur:
 ```ts
 paragraph("Bu yaygın hataya ", inlineCode("N+1"), " sorgu problemi deniyor.")
 ```
-Yalnızca sahte veri için vardır. Phase 7'de gövdeler API'den hazır gelir ve bu dosya silinir.
+Yalnızca testler için vardır: site gövdeleri API'den hazır alır (Phase 7'ye kadar sahte veriyi de bunlar kuruyordu; aynı içerik artık backend'in örnek verisinde, `prisma/seed-data/builders.ts`).
 
 ## Kod üzerinden açıklama
 ```ts
@@ -35,5 +35,5 @@ export function doc(...content: PostBody["content"]): PostBody
 - **Builder / factory functions**, **Rest parameters**, **Indexed access type (`PostBody["content"]`)**
 
 ## Bağlantılı dosyalar
-- `blog-posts.ts`, `more-blog-posts.ts`, `news-posts.ts`, `../types.ts`
-- `../components/ArticleBody.test.tsx` (testte de kullanılır)
+- `types.ts`
+- `components/ArticleBody.test.tsx`

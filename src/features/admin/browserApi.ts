@@ -1,4 +1,5 @@
 import { requestJson } from "@/lib/api-client";
+import type { ContentKind } from "@/lib/content-cache";
 
 import type {
   AdminPost,
@@ -101,4 +102,12 @@ export function discardPostChanges(id: string): Promise<AdminPost> {
 
 export function deletePost(id: string): Promise<void> {
   return requestJson<void>(`${POSTS}/${id}`, { method: "DELETE" });
+}
+
+/**
+ * Asks the site to drop its cached projects or posts after a change it shows
+ * (src/app/admin/site-content/route.ts). The site's own address, not the API's.
+ */
+export function refreshSiteContent(kind: ContentKind): Promise<void> {
+  return post<void>("/admin/site-content", { kind });
 }

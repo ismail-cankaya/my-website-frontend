@@ -1,94 +1,125 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import {
-  findPostAddress,
-  getAllPostSlugs,
-  getLatestPosts,
-  getPost,
-  getPosts,
-  getRelatedPosts,
-} from "./api";
+import { paragraph, doc } from "./bodyBuilders";
+import type { PostSummary } from "./types";
+
+import { getAllPostSlugs, getLatestPosts, getPost, getPosts, getRelatedPosts } from "./api";
+
+// Outside Next.js there is no cache: the cache calls only need to exist.
+vi.mock("next/cache", () => ({ cacheLife: vi.fn(), cacheTag: vi.fn() }));
+
+function summary(id: string, slugs: { tr: string; en: string }) {
+  return { id, type: "blog", slug: slugs.tr, slugs, title: id } as unknown as PostSummary;
+}
+
+const POSTS = [
+  summary("a", { tr: "yeni-surum", en: "new-release" }),
+  summary("b", { tr: "monolit", en: "monolith" }),
+  summary("c", { tr: "tasarim", en: "design" }),
+  summary("d", { tr: "ekip", en: "team" }),
+];
+
+function jsonResponse(status: number, body: unknown): Response {
+  return new Response(JSON.stringify(body), { status });
+}
+
+// A fake API that sends the list two posts at a time, whatever page size is asked.
+function pageOfPosts(url: URL): Response {
+  const page = Number(url.searchParams.get("page"));
+  const data = POSTS.slice((page - 1) * 2, page * 2);
+  return jsonResponse(200, { data, meta: { page, pageSize: 2, total: POSTS.length } });
+}
+
+function stubApi(single: Response = jsonResponse(200, { data: {} })) {
+  const fetchMock = vi.fn(async (address: string) => {
+    const url = new URL(address);
+    return url.pathname === "/api/v1/posts" ? pageOfPosts(url) : single;
+  });
+  vi.stubGlobal("fetch", fetchMock);
+  return fetchMock;
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe("getPosts", () => {
-  it("lists the newest post first", async () => {
-    const posts = await getPosts("tr");
-    const dates = posts.map((post) => post.publishedAt);
+  it("reads every page of the list", async () => {
+    const fetchMock = stubApi();
 
-    expect(dates).toEqual([...dates].sort().reverse());
+    expect(await getPosts("tr")).toEqual(POSTS);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledWith(
+      "http://localhost:4000/api/v1/posts?locale=tr&page=2&pageSize=50",
+      expect.anything(),
+    );
   });
 
-  it("filters by type", async () => {
-    const news = await getPosts("en", "news");
+  it("asks for one type only when given", async () => {
+    const fetchMock = stubApi();
 
-    expect(news.length).toBeGreaterThan(0);
-    expect(news.every((post) => post.type === "news")).toBe(true);
+    await getPosts("en", "news");
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "http://localhost:4000/api/v1/posts?locale=en&type=news&page=1&pageSize=50",
+      expect.anything(),
+    );
   });
 
-  it("returns posts in the requested language with a reading time", async () => {
-    const [post] = await getPosts("en");
+  it("stops at an empty page even if the total says more", async () => {
+    const fetchMock = vi.fn(async () =>
+      jsonResponse(200, { data: [], meta: { page: 1, pageSize: 50, total: 3 } }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
 
-    expect(post.slug).toBe(post.slugs.en);
-    expect(post.readingMinutes).toBeGreaterThanOrEqual(1);
+    expect(await getPosts("tr")).toEqual([]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
 
-describe("getLatestPosts", () => {
-  it("returns three posts by default", async () => {
-    expect(await getLatestPosts("tr")).toHaveLength(3);
+describe("getLatestPosts and getRelatedPosts", () => {
+  it("returns the newest three posts", async () => {
+    stubApi();
+
+    expect((await getLatestPosts("tr")).map((post) => post.id)).toEqual(["a", "b", "c"]);
+  });
+
+  it("leaves the current post out of the related posts", async () => {
+    stubApi();
+
+    expect((await getRelatedPosts("tr", "a")).map((post) => post.id)).toEqual(["b", "c"]);
   });
 });
 
 describe("getPost", () => {
-  it("finds a post by its slug in the same language", async () => {
-    const post = await getPost("tr", "blog", "monolitten-servislere-gecis");
+  it("returns the post with its reading time", async () => {
+    const body = doc(paragraph("Kısa bir yazı."));
+    const fetchMock = stubApi(jsonResponse(200, { data: { ...POSTS[0], body } }));
 
-    expect(post?.title).toBe("Monolitten servislere geçişte öğrendiklerimiz");
+    const post = await getPost("tr", "yeni-surum");
+
+    expect(post?.body).toEqual(body);
+    expect(post?.readingMinutes).toBe(1);
+    expect(fetchMock).toHaveBeenCalledWith(
+      "http://localhost:4000/api/v1/posts/yeni-surum?locale=tr",
+      expect.anything(),
+    );
   });
 
-  it("does not find a post under the wrong type", async () => {
-    expect(await getPost("tr", "news", "monolitten-servislere-gecis")).toBeNull();
-  });
+  it("returns null when the API knows no such post", async () => {
+    stubApi(jsonResponse(404, { error: { code: "NOT_FOUND", message: "Post not found" } }));
 
-  it("does not find a post by the other language's slug", async () => {
-    expect(await getPost("en", "blog", "monolitten-servislere-gecis")).toBeNull();
-  });
-});
-
-describe("findPostAddress", () => {
-  it("translates a slug into the other language", async () => {
-    expect(await findPostAddress("en", "monolitten-servislere-gecis")).toEqual({
-      type: "blog",
-      slug: "from-monolith-to-modules",
-    });
-  });
-
-  it("tells the real type of a post", async () => {
-    expect(await findPostAddress("tr", "saha-ekibi-yeni-surum")).toEqual({
-      type: "news",
-      slug: "saha-ekibi-yeni-surum",
-    });
-  });
-
-  it("returns null for an unknown slug", async () => {
-    expect(await findPostAddress("tr", "no-such-post")).toBeNull();
-  });
-});
-
-describe("getRelatedPosts", () => {
-  it("never includes the current post", async () => {
-    const related = await getRelatedPosts("tr", "monolith-to-modules");
-
-    expect(related).toHaveLength(2);
-    expect(related.map((post) => post.id)).not.toContain("monolith-to-modules");
+    expect(await getPost("tr", "olmayan")).toBeNull();
   });
 });
 
 describe("getAllPostSlugs", () => {
-  it("lists every language's slug once", async () => {
+  it("lists every slug of every language", async () => {
+    stubApi();
+
     const slugs = await getAllPostSlugs();
 
-    expect(slugs).toContain("monolitten-servislere-gecis");
-    expect(slugs).toContain("from-monolith-to-modules");
-    expect(new Set(slugs).size).toBe(slugs.length);
+    expect(slugs).toHaveLength(8);
+    expect(slugs).toEqual(expect.arrayContaining(["yeni-surum", "new-release"]));
   });
 });

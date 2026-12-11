@@ -1,11 +1,11 @@
 import { Reveal } from "@/components/motion/Reveal";
 
-import type { LocalizedPost } from "../types";
+import type { PostSummary } from "../types";
 import { PostRow } from "./PostRow";
 import styles from "./PostList.module.css";
 
 type PostListProps = {
-  posts: LocalizedPost[];
+  posts: PostSummary[];
   label: string;
   headingLevel?: "h2" | "h3";
 };

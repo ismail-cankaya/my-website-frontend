@@ -1,46 +1,41 @@
 # `src/features/posts/api.ts`
 
-> **Özet:** Yazı verisinin tek kapısı (Facade): listeler, son yazılar, tek yazı, yanlış adres çözümü ve ilgili yazılar.
+> **Özet:** Yazı verisinin tek kapısı (Facade): listeler, son yazılar, tek yazı ve ilgili yazılar. Veri backend'in herkese açık uçlarından (`GET /api/v1/posts`, `/posts/:slug`) gelir ve en çok bir saat önbellekte kalır.
 
 ## Ne işe yarar?
-Bileşenler yazıları yalnızca buradan ister; verinin nereden geldiğini bilmezler. Bugün `mock-data/`, Phase 7'de REST API. Fonksiyonlar şimdiden `async`, böylece gerçek istekler gelince çağıran kod değişmez. Yapı `features/projects/api.ts` ile aynıdır.
+Bileşenler yazıları yalnızca buradan ister; verinin nereden geldiğini bilmezler. Phase 7a'da sahte veriden API'ye geçildi; bileşenler değişmedi. Yapı ve önbellek düzeni `features/projects/api.ts` ile aynıdır (`"use cache"`, `cacheLife("hours")`, `cacheTag("posts")`; ayrıntı orada).
+
+| Fonksiyon | Ne döndürür |
+|---|---|
+| `getPosts(locale, type?)` | Yayındaki bütün yazılar ya da bir tür, en yeni üstte (`PostSummary[]`, gövdesiz) |
+| `getLatestPosts(locale, limit = 3)` | En yeni N yazı |
+| `getPost(locale, slug)` | Slug'a (herhangi bir dil, herhangi bir tür) ait yazı, `locale` dilinde, gövde ve okuma süresiyle; ya da `null` |
+| `getRelatedPosts(locale, currentId, limit = 2)` | Bu yazı dışındaki en yeni yazılar |
+| `getAllPostSlugs()` | Bütün yazıların bütün dillerdeki slug'ları (`generateStaticParams`) |
 
 ## Kod üzerinden açıklama
 ```ts
-function localize(post: Post, locale: AppLocale): LocalizedPost {
-  const { translations, ...sharedFields } = post;
-  ...
-  return { ...sharedFields, ...translation, slugs: getSlugs(post), readingMinutes: getReadingMinutes(translation.body) };
+for (let page = 1; hasMore; page += 1) {
+  const { data, meta } = await requestPage<PostSummary>(getPostsPageUrl(locale, type, page));
+  posts.push(...data);
+  hasMore = data.length > 0 && posts.length < meta.total;
 }
 ```
-Saklanan yazıyı tek bir dile indirir. Okuma süresi burada hesaplanır, bileşenler hazır alır.
+API listeleri sayfa sayfa gönderir (en çok 50); sitenin listeleri bütün yazıları gösterir, bu yüzden sayfalar sırayla okunur. Boş bir sayfa gelirse, `total` ne derse desin durulur: sonsuz döngüye girilmez. Sonuç tek bir önbellek kaydıdır.
 
 ```ts
-[...MOCK_POSTS].sort((first, second) => second.publishedAt.localeCompare(first.publishedAt));
+const post = await requestJson<PostAnswer>(publicApiUrl(path, { locale }));
+return { ...post, readingMinutes: getReadingMinutes(post.body) };
 ```
-En yeni yazı önce. ISO tarihler (`"2026-12-04"`) yıl-ay-gün sırasında yazıldığı için düz metin olarak karşılaştırılınca doğru sıralanır. `[...]` ile kopya alınır; `sort` diziyi yerinde değiştirdiği için asıl veri bozulmaz.
+Okuma süresi API'de değil, sitede gövdeden hesaplanır (`readingTime.ts`).
 
-```ts
-export async function getPost(locale, type, slug) {
-  const post = MOCK_POSTS.find((item) => item.type === type && item.translations[locale].slug === slug);
-```
-Yazı hem **türüyle** hem **bu dildeki slug'ıyla** aranır. Haber adresinde bir blog yazısı bulunmaz.
+**Yanlış adres:** API slug'ı her dilde ve her türde tanır; cevap yazının kendi `type`'ını ve `locale` dilindeki `slug`'ını taşır. `ArticlePage` bunlar adresle uyuşmazsa doğru adrese yönlendirir (`/tr/haberler/<blog-slug>` → `/tr/blog/<blog-slug>`). Eski `findPostAddress` bu yüzden kalktı.
 
-```ts
-export async function findPostAddress(locale, slug): Promise<PostAddress | null>
-```
-Yanlış adresler için: slug başka dilin (`/en/blog/monolitten-...`) ya da başka türün (`/tr/blog/saha-ekibi-...`) olabilir. Bütün dillerde arar ve yazının **doğru adresini** (`{ type, slug }`) döndürür. Sayfa bu adrese yönlendirir.
-
-```ts
-export async function getAllPostSlugs(): Promise<string[]> {
-  ...
-  return [...new Set(slugs)];
-}
-```
-Bütün dillerin bütün slug'ları, tekrarsız (`Set`). Makale sayfaları derlemede bunlarla üretilir; böylece yanlış adres yönlendirmeleri de derlemede hazırlanır ve gerçek 307 kodu döner.
+`getLatestPosts` ve `getRelatedPosts` API'ye ayrıca gitmez: önbellekteki `getPosts` sonucunu keser.
 
 ## Kullanılan kavramlar
-- **Facade Pattern**, **Contract-first**, **Immutability (kopya üzerinde sıralama)**, **Set ile tekrar ayıklama**
+- **Facade Pattern**, **Cache Components** (`use cache`), **on-demand revalidation**, **pagination** (sayfalı okuma).
 
 ## Bağlantılı dosyalar
-- `types.ts`, `mock-data/index.ts`, `readingTime.ts`, `articleRoute.ts`, `components/ArticlePage.tsx`
+- `types.ts`, `readingTime.ts`, `articleRoute.ts`, `components/ArticlePage.tsx`, `api.test.ts`
+- `src/lib/public-api.ts`, `src/lib/content-cache.ts`, `src/app/admin/site-content/route.ts`

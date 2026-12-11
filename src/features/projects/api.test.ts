@@ -1,64 +1,104 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import type { LocalizedProject } from "./types";
 
 import {
-  findLocalizedSlug,
+  getAllProjectSlugs,
   getFeaturedProjects,
   getNextProject,
   getProject,
-  getProjectSlugs,
   getProjects,
 } from "./api";
 
-describe("projects api", () => {
-  it("lists projects in their display order", async () => {
-    const projects = await getProjects("tr");
+// Outside Next.js there is no cache: the cache calls only need to exist.
+vi.mock("next/cache", () => ({ cacheLife: vi.fn(), cacheTag: vi.fn() }));
 
-    expect(projects.map((project) => project.order)).toEqual([1, 2, 3, 4]);
+function project(id: string, slugs: { tr: string; en: string }, isFeatured = true) {
+  return { id, slug: slugs.tr, slugs, isFeatured, title: id } as unknown as LocalizedProject;
+}
+
+const PROJECTS = [
+  project("a", { tr: "gorev-takibi", en: "task-tracker" }),
+  project("b", { tr: "saha-ekibi", en: "field-team" }, false),
+  project("c", { tr: "odeme", en: "payments" }),
+  project("d", { tr: "rapor", en: "reports" }),
+  project("e", { tr: "stok", en: "stock" }),
+];
+
+function jsonResponse(status: number, body: unknown): Response {
+  return new Response(JSON.stringify(body), { status });
+}
+
+// A fake API: the list for /projects, one answer for any /projects/:slug.
+function stubApi(single: Response = jsonResponse(200, { data: PROJECTS[0] })) {
+  const fetchMock = vi.fn(async (url: string) => {
+    const { pathname } = new URL(url);
+    return pathname === "/api/v1/projects" ? jsonResponse(200, { data: PROJECTS }) : single;
+  });
+  vi.stubGlobal("fetch", fetchMock);
+  return fetchMock;
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("projects api", () => {
+  it("asks the API for the published projects in one language", async () => {
+    const fetchMock = stubApi();
+
+    expect(await getProjects("en")).toEqual(PROJECTS);
+    expect(fetchMock).toHaveBeenCalledWith(
+      "http://localhost:4000/api/v1/projects?locale=en",
+      expect.anything(),
+    );
   });
 
   it("returns at most three featured projects", async () => {
-    const featured = await getFeaturedProjects("en");
+    stubApi();
 
-    expect(featured).toHaveLength(3);
-    expect(featured.every((project) => project.isFeatured)).toBe(true);
+    const featured = await getFeaturedProjects("tr");
+
+    expect(featured.map((item) => item.id)).toEqual(["a", "c", "d"]);
   });
 
-  it("returns a project in the requested language, with both slugs", async () => {
-    const project = await getProject("en", "task-tracker");
+  it("asks for a project by its slug, in the page's language", async () => {
+    const fetchMock = stubApi();
 
-    expect(project?.title).toBe("Task Tracker");
-    expect(project?.slugs).toEqual({ tr: "gorev-takibi", en: "task-tracker" });
+    expect(await getProject("en", "görev takibi")).toEqual(PROJECTS[0]);
+    expect(fetchMock).toHaveBeenCalledWith(
+      "http://localhost:4000/api/v1/projects/g%C3%B6rev%20takibi?locale=en",
+      expect.anything(),
+    );
   });
 
-  it("returns null for an unknown slug", async () => {
+  it("returns null when the API knows no such project", async () => {
+    stubApi(jsonResponse(404, { error: { code: "NOT_FOUND", message: "Project not found" } }));
+
     expect(await getProject("tr", "olmayan-proje")).toBeNull();
   });
 
-  it("does not accept a slug from the other language", async () => {
-    expect(await getProject("en", "gorev-takibi")).toBeNull();
-  });
+  it("passes other errors on", async () => {
+    stubApi(jsonResponse(500, { error: { code: "INTERNAL", message: "Boom" } }));
 
-  it("translates a slug from the other language", async () => {
-    expect(await findLocalizedSlug("en", "gorev-takibi")).toBe("task-tracker");
-    expect(await findLocalizedSlug("tr", "task-tracker")).toBe("gorev-takibi");
-    expect(await findLocalizedSlug("tr", "olmayan-proje")).toBeNull();
+    await expect(getProject("tr", "gorev-takibi")).rejects.toMatchObject({ status: 500 });
   });
 
   it("starts again from the first project after the last one", async () => {
-    const projects = await getProjects("tr");
-    const lastProject = projects[projects.length - 1];
+    stubApi();
 
-    const next = await getNextProject("tr", lastProject.id);
+    const next = await getNextProject("tr", "e");
 
-    expect(next.id).toBe(projects[0].id);
+    expect(next.id).toBe("a");
   });
 
-  it("lists every slug of a language", async () => {
-    expect(await getProjectSlugs("en")).toEqual([
-      "task-tracker",
-      "field-crew",
-      "deploy-tool",
-      "report-hub",
-    ]);
+  it("lists every slug of every language", async () => {
+    stubApi();
+
+    const slugs = await getAllProjectSlugs();
+
+    expect(slugs).toHaveLength(10);
+    expect(slugs).toContain("gorev-takibi");
+    expect(slugs).toContain("task-tracker");
   });
 });
