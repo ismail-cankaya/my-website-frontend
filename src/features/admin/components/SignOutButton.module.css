@@ -1,0 +1,18 @@
+.button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+
+.button:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.button:disabled {
+  cursor: progress;
+}

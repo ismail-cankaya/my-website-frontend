@@ -1,0 +1,31 @@
+.page {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: var(--space-6) var(--page-margin);
+}
+
+.panel {
+  width: min(100%, 420px);
+  padding: var(--space-7) var(--space-6);
+  border: 1px solid var(--color-border);
+}
+
+.brand {
+  margin-bottom: var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+.title {
+  font-size: var(--text-h4);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  margin: var(--space-2) 0 var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}

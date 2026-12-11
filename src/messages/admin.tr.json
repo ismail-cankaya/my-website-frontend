@@ -1,5 +1,26 @@
 {
   "meta": {
     "title": "Yönetim"
+  },
+  "nav": {
+    "label": "Yönetim menüsü",
+    "brand": "Yönetim",
+    "skipToContent": "İçeriğe geç",
+    "projects": "Projeler",
+    "signOut": "Çıkış yap"
+  },
+  "login": {
+    "title": "Giriş yap",
+    "lead": "Yönetim paneline e-posta adresin ve şifrenle gir.",
+    "email": "E-posta",
+    "password": "Şifre",
+    "submit": "Giriş yap",
+    "submitting": "Giriş yapılıyor…",
+    "errors": {
+      "invalidCredentials": "E-posta ya da şifre yanlış.",
+      "tooManyAttempts": "Çok fazla deneme. Biraz sonra tekrar deneyin.",
+      "missingFields": "E-posta ve şifreyi girin.",
+      "generic": "Giriş yapılamadı. Bağlantınızı kontrol edip tekrar deneyin."
+    }
   }
 }

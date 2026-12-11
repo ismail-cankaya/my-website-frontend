@@ -1,0 +1,23 @@
+# `src/features/admin/components/AdminShell.tsx`
+
+> **Özet:** Panelin çerçevesi (Karar 3, A): solda sabit menü (marka, bölümler, giriş yapan admin'in adı, "Çıkış yap"), sağda çalışma alanı.
+
+## Nasıl çalışır? (adım adım)
+1. `SECTIONS` listesi menünün bölümleri. 6a'da yalnızca **Projeler**; Blog ve Haberler Phase 6b'de eklenir.
+2. `usePathname()` şu anki adresi verir; adres bölümün kendisi ya da altı ise (`/admin/projects/abc`) bağlantı `aria-current="page"` alır ve vurgulanır.
+3. Altta admin'in adı ve `SignOutButton`.
+4. En başta görünmez bir "İçeriğe geç" bağlantısı: klavyeyle gezen menüyü atlayıp doğrudan çalışma alanına geçer (odaklanınca görünür).
+
+## Kod üzerinden açıklama
+```tsx
+import Link from "next/link";
+```
+Panelde sitenin `@/lib/i18n/navigation`'ı **kullanılmaz**: o, adrese dil ekler (`/tr/admin/...`). Panel adresleri dilsizdir.
+
+`"use client"`: `usePathname` tarayıcıda çalışan bir kancadır (hook).
+
+## Kullanılan kavramlar
+- **Skip link** (erişilebilirlik), **`aria-current`**, **Client Component**.
+
+## Bağlantılı dosyalar
+- `AdminShell.module.css`, `SignOutButton.tsx`, `src/app/admin/(panel)/layout.tsx`
