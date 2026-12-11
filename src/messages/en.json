@@ -246,6 +246,7 @@
   "preview": {
     "banner": "Preview — not published",
     "backToEditor": "Back to editing",
-    "untitled": "Untitled project"
+    "untitled": "Untitled project",
+    "untitledPost": "Untitled post"
   }
 }

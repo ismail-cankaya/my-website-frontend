@@ -1,0 +1,61 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.select {
+  margin-right: var(--space-2);
+  padding: 6px var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-small);
+}
+
+.button {
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-small);
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.button:hover:not([aria-disabled="true"]) {
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+/* On: the cursor is in bold text, in a list... */
+.button[aria-pressed="true"] {
+  border-color: var(--color-border);
+  background-color: var(--color-card-strong);
+  color: var(--color-text);
+}
+
+.button[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.button code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

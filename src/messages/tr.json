@@ -246,6 +246,7 @@
   "preview": {
     "banner": "Önizleme — yayında değil",
     "backToEditor": "Düzenlemeye dön",
-    "untitled": "Adsız proje"
+    "untitled": "Adsız proje",
+    "untitledPost": "Adsız yazı"
   }
 }
