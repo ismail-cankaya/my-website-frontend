@@ -1,21 +1,27 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
-import { TechnologiesInput } from "./TechnologiesInput";
+import { TagListInput } from "./TagListInput";
 
-vi.mock("next-intl", () => ({
-  useTranslations: () => (key: string, values?: Record<string, string>) =>
-    values?.name ? `${key}:${values.name}` : key,
-}));
-
-function Harness({ initial = [] }: { initial?: string[] }) {
+function Harness({ initial = [], max = 20 }: { initial?: string[]; max?: number }) {
   const [value, setValue] = useState(initial);
-  return <TechnologiesInput value={value} onChange={setValue} />;
+  return (
+    <TagListInput
+      label="technologies"
+      value={value}
+      onChange={setValue}
+      max={max}
+      maxLength={50}
+      hint="hint"
+      fullHint="full"
+      removeLabel={(name) => `removeTechnology:${name}`}
+    />
+  );
 }
 
-describe("TechnologiesInput", () => {
+describe("TagListInput", () => {
   it("adds a technology with Enter", async () => {
     render(<Harness />);
 
@@ -40,5 +46,15 @@ describe("TechnologiesInput", () => {
 
     expect(screen.queryByText("Express")).not.toBeInTheDocument();
     expect(screen.getByText("Next.js")).toBeInTheDocument();
+  });
+
+  it("stops at the limit and says so", async () => {
+    render(<Harness initial={["Next.js"]} max={2} />);
+
+    await userEvent.type(screen.getByLabelText("technologies"), "Express{Enter}");
+
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+    expect(screen.getByLabelText("technologies")).toBeDisabled();
+    expect(screen.getByText("full")).toBeInTheDocument();
   });
 });

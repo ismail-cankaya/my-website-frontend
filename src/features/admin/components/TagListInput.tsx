@@ -1,34 +1,41 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import { useId, useState, type KeyboardEvent } from "react";
 
-import { PROJECT_LIMITS } from "../types";
-import styles from "./TechnologiesInput.module.css";
+import styles from "./TagListInput.module.css";
 
-type TechnologiesInputProps = {
+type TagListInputProps = {
+  label: string;
   value: string[];
-  onChange: (technologies: string[]) => void;
+  onChange: (items: string[]) => void;
+  // How many items fit, and how long one may be (the API's limits).
+  max: number;
+  maxLength: number;
+  // Already translated: the hint, the hint once the list is full, the remove button's name.
+  hint: string;
+  fullHint: string;
+  removeLabel: (name: string) => string;
   error?: string;
 };
 
-function hasTechnology(list: string[], name: string): boolean {
+function hasItem(list: string[], name: string): boolean {
   const lowerName = name.toLocaleLowerCase("tr");
   return list.some((item) => item.toLocaleLowerCase("tr") === lowerName);
 }
 
-// Technologies as tags: type a name, press Enter or a comma to add it.
-// Empty names and names already in the list (any letter case) are not added; at most 20.
-export function TechnologiesInput({ value, onChange, error }: TechnologiesInputProps) {
-  const t = useTranslations("admin.form");
+// A list of short names as tags (a project's technologies, a post's tags):
+// type a name, press Enter or a comma to add it. Empty names and names already
+// in the list (any letter case) are not added; at most `max`.
+export function TagListInput(props: TagListInputProps) {
+  const { label, value, onChange, max, error } = props;
   const inputId = useId();
   const [text, setText] = useState("");
-  const isFull = value.length >= PROJECT_LIMITS.technologies;
+  const isFull = value.length >= max;
 
   function add() {
     const name = text.trim();
     setText("");
-    if (!name || isFull || hasTechnology(value, name)) return;
+    if (!name || isFull || hasItem(value, name)) return;
     onChange([...value, name]);
   }
 
@@ -41,7 +48,7 @@ export function TechnologiesInput({ value, onChange, error }: TechnologiesInputP
   return (
     <div className={styles.field}>
       <label htmlFor={inputId} className={styles.label}>
-        {t("technologies")}
+        {label}
       </label>
       {value.length > 0 && (
         <ul className={styles.tags}>
@@ -51,7 +58,7 @@ export function TechnologiesInput({ value, onChange, error }: TechnologiesInputP
               <button
                 type="button"
                 className={styles.remove}
-                aria-label={t("removeTechnology", { name })}
+                aria-label={props.removeLabel(name)}
                 onClick={() => onChange(value.filter((item) => item !== name))}
               >
                 ×
@@ -64,7 +71,7 @@ export function TechnologiesInput({ value, onChange, error }: TechnologiesInputP
         id={inputId}
         className={styles.input}
         value={text}
-        maxLength={PROJECT_LIMITS.technology}
+        maxLength={props.maxLength}
         disabled={isFull}
         aria-describedby={`${inputId}-hint`}
         aria-invalid={error ? true : undefined}
@@ -73,7 +80,7 @@ export function TechnologiesInput({ value, onChange, error }: TechnologiesInputP
         onBlur={add}
       />
       <p id={`${inputId}-hint`} className={styles.hint}>
-        {isFull ? t("technologiesFull") : t("technologiesHint")}
+        {isFull ? props.fullHint : props.hint}
       </p>
       {error && <p className={styles.error}>{error}</p>}
     </div>

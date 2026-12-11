@@ -1,6 +1,6 @@
 # `src/features/admin/components/ProjectEditor.tsx`
 
-> **Özet:** Proje formu (Karar 4, A): üstte başlık ve "Genel" paneli, altında Türkçe / English sekmeleri ve seçili dilin metinleri. Formun bütün içeriği tek bir durumdur (`content`).
+> **Özet:** Proje formu (Karar 4, A): ortak iskeletin (`DraftEditorFrame`) içine projenin "Genel" panelini ve seçili dilin metinlerini yerleştirir. Formun bütün içeriği tek bir durumdur (`content`).
 
 ## Nasıl çalışır?
 1. `content` sunucudan gelen taslakla başlar (`project.content`).
@@ -17,16 +17,14 @@
 Sayfa (`[id]/page.tsx`) bileşeni `key={project.version}` ile çizer: sunucudan yeni bir sürüm gelince form o sürümle baştan kurulur.
 
 ## İşlemler ve hatalar
-- Durum ve istekler `useProjectActions`'ta; bu bileşen onları yerleştirir: üstte `ActionBar`, gerekirse oturum uyarısı (`SessionExpiredNotice`) ve hata mesajı (`role="alert"`).
-- `errorFor(yol)`: API'nin o alan için döndürdüğü hata anahtarını (`required`, `slugFormat`…) çevirip alanın altına yazar. Eksik alanı olan dil sekmesi kırmızı noktalıdır (`errors.invalidLocales`).
-- Sil, Yayından kaldır ve Değişiklikleri at önce `ConfirmDialog` açar (`confirming` durumu); onaylanınca işlem çalışır.
-- `useUnsavedChanges(isDirty)`: kaydedilmemiş değişiklik varken sekme kapatılırsa tarayıcı uyarır, menü bağlantıları sorar.
+- Durum ve istekler `useProjectActions`'ta; eylem çubuğu, uyarılar, sekmeler ve diyaloglar `DraftEditorFrame`'de.
+- `errorFor(yol)`: API'nin o alan için döndürdüğü hata anahtarını (`required`, `slugFormat`…) çevirip alanın altına yazar.
 
 ## Kullanılan kavramlar
 - **Single source of state**, **functional state update** (`setContent(current => …)`), **`key` ile yeniden kurma**.
 
 ## Bağlantılı dosyalar
-- `ProjectGeneralFields.tsx`, `ProjectTranslationFields.tsx`, `LanguageTabs.tsx`, `../projectForm.ts`, `ProjectEditor.test.tsx`
+- `DraftEditorFrame.tsx`, `ProjectGeneralFields.tsx`, `ProjectTranslationFields.tsx`, `../projectForm.ts`, `../useProjectActions.ts`, `ProjectEditor.test.tsx`
 
 ## Next.js sayfaları saklar (React Activity)
 `cacheComponents` açıkken Next.js ziyaret edilen sayfaları kapatmaz, gizler (React **`<Activity>`**); geri dönünce bileşenlerin durumu (`useState`) olduğu gibi gelir. Dıştaki `ProjectEditor`, formu `key={useRouter().bfcacheId}` ile çizer. **`bfcacheId`**: Next.js'in her yeni gezintide (bağlantı, `router.push`) değiştirdiği, geri/ileri tuşunda aynı bıraktığı kimlik. Sonuç:

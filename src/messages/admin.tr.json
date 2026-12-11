@@ -145,6 +145,11 @@
       "body": "{title} silinecek. Taslak ve yayındaki hâli birlikte silinir. Geri alınamaz.",
       "confirm": "Sil"
     },
+    "deletePost": {
+      "title": "Yazı silinsin mi?",
+      "body": "{title} silinecek. Taslak ve yayındaki hâli birlikte silinir. Geri alınamaz.",
+      "confirm": "Sil"
+    },
     "unpublish": {
       "title": "Yayından kaldırılsın mı?",
       "body": "{title} sitede artık görünmeyecek. Taslak durur; istediğinizde tekrar yayınlayabilirsiniz.",

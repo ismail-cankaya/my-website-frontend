@@ -3,11 +3,11 @@
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 
-import type { ProjectDraftContent } from "../types";
+import { PROJECT_LIMITS, type ProjectDraftContent } from "../types";
 import { MetricsEditor } from "./MetricsEditor";
 import { NumberField } from "./NumberField";
 import styles from "./ProjectGeneralFields.module.css";
-import { TechnologiesInput } from "./TechnologiesInput";
+import { TagListInput } from "./TagListInput";
 import { VisualSelect } from "./VisualSelect";
 
 type ProjectGeneralFieldsProps = {
@@ -40,8 +40,14 @@ export function ProjectGeneralFields({ content, onChange, errorFor }: ProjectGen
           error={errorFor?.("visual")}
         />
       </div>
-      <TechnologiesInput
+      <TagListInput
+        label={t("technologies")}
         value={content.technologies}
+        max={PROJECT_LIMITS.technologies}
+        maxLength={PROJECT_LIMITS.technology}
+        hint={t("technologiesHint")}
+        fullHint={t("technologiesFull")}
+        removeLabel={(name) => t("removeTechnology", { name })}
         onChange={(technologies) => onChange({ technologies })}
         error={errorFor?.("technologies")}
       />

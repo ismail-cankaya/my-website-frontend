@@ -8,12 +8,16 @@ import { Button } from "@/components/ui/Button";
 import { getAvailableActions } from "../actions";
 import { formatUpdatedAt, getStatusKind } from "../display";
 import { useConfirmNavigation } from "../UnsavedChanges";
-import { PROJECTS_PATH, type ActionName } from "../useProjectActions";
 import type { DraftState } from "../types";
+import type { ActionName } from "../useDraftActions";
 import styles from "./ActionBar.module.css";
 import { StatusBadge } from "./StatusBadge";
 
+// The list the form belongs to, the first step of the breadcrumb.
+export type EditorSection = { label: string; href: string };
+
 export type ActionBarProps = {
+  section: EditorSection;
   title: string;
   state: DraftState;
   isDirty: boolean;
@@ -44,7 +48,7 @@ function useNow(initial: string): Date {
 // The bar above the form: where you are, the state, who saved last, and the actions.
 // It sticks to the top while the long form scrolls.
 export function ActionBar(props: ActionBarProps) {
-  const { title, state, isDirty, pending, lastDone, now } = props;
+  const { section, title, state, isDirty, pending, lastDone, now } = props;
   const t = useTranslations("admin.actions");
   const navigate = useConfirmNavigation();
   const currentTime = useNow(now);
@@ -69,13 +73,13 @@ export function ActionBar(props: ActionBarProps) {
       <div className={styles.info}>
         <nav aria-label={t("breadcrumb")} className={styles.breadcrumb}>
           <a
-            href={PROJECTS_PATH}
+            href={section.href}
             onClick={(event) => {
               event.preventDefault();
-              navigate(PROJECTS_PATH);
+              navigate(section.href);
             }}
           >
-            {t("projects")}
+            {section.label}
           </a>
           <span aria-hidden="true"> / </span>
           <span aria-current="page">{title}</span>
