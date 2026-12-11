@@ -12,8 +12,11 @@ import { UnsavedChangesProvider, useConfirmNavigation } from "../UnsavedChanges"
 import styles from "./AdminShell.module.css";
 import { SignOutButton } from "./SignOutButton";
 
-// Panel sections. Blog and news arrive in Phase 6b.
-const SECTIONS = [{ key: "projects", href: "/admin/projects" }] as const;
+// Panel sections. Blog posts and news share one section (Phase 6b, Decision 1).
+const SECTIONS = [
+  { key: "projects", href: "/admin/projects" },
+  { key: "posts", href: "/admin/posts" },
+] as const;
 
 function isCurrentSection(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
