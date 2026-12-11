@@ -30,3 +30,12 @@ export async function createProject(page: Page): Promise<string> {
   await expect(page.getByLabel("Başlık")).toBeVisible();
   return page.url().split("/").at(-1) ?? "";
 }
+
+/** Creates an empty post with "Yeni blog yazısı" or "Yeni haber" and returns its id. */
+export async function createPost(page: Page, button: "Yeni blog yazısı" | "Yeni haber") {
+  await page.goto("/admin/posts");
+  await page.getByRole("button", { name: button }).click();
+  await expect(page).toHaveURL(/\/admin\/posts\/[\w-]+$/);
+  await expect(page.getByLabel("Başlık")).toBeVisible();
+  return page.url().split("/").at(-1) ?? "";
+}

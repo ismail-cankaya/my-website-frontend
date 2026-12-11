@@ -241,7 +241,7 @@
       "redo": "Yinele"
     },
     "link": {
-      "address": "Adres",
+      "address": "Bağlantı adresi",
       "hint": "https://, http://, mailto: ya da / ile başlar.",
       "invalid": "Bu adres kullanılamaz. https://, http://, mailto: ya da / ile başlamalı.",
       "apply": "Uygula",
