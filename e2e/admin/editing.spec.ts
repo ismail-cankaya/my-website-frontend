@@ -71,7 +71,7 @@ test.describe("editing a project", () => {
 
     await page
       .getByRole("navigation", { name: "Yönetim menüsü" })
-      .getByRole("link", { name: "Blog ve haberler" })
+      .getByRole("link", { name: "Blog", exact: true })
       .click();
     const dialog = page.getByRole("dialog", { name: "Kaydetmeden çıkılsın mı?" });
     await expect(dialog).toBeVisible();

@@ -1,8 +1,8 @@
 # `src/features/admin/components/PostsOverview.test.tsx`
 
-> **Özet:** Liste sayfasının testleri: satırda başlık (İngilizceye düşer), tür ve durum; tek sayfada sayfa bağlantısı yok; seçili filtre işaretli, sayfa bağlantıları filtreyi korur ("?type=news&page=3"); filtrede yazı yoksa ona özel not.
+> **Özet:** Liste sayfasının testleri: türün başlığı; satırda başlık (İngilizceye düşer) ve durum; tek sayfada sayfa bağlantısı yok; seçili durum süzgeci işaretli, "Hepsi" sade liste adresine gider, sayfa bağlantıları süzgeci korur (`/admin/news?status=published&page=3`); boş listede türe özel not, boş süzgeçte "Bu durumda yazı yok." notu.
 
-`NewPostButtons` taklit edilir (`vi.mock`): yönlendirici ve API gerektirir, bu testin konusu değildir.
+`NewPostButton` taklit edilir (`vi.mock`): yönlendirici ve API gerektirir, bu testin konusu değildir.
 
 ## Bağlantılı dosyalar
 - `PostsOverview.tsx`

@@ -1,15 +1,16 @@
 # `src/features/admin/components/PostsOverview.tsx`
 
-> **Özet:** Yazı listesi sayfası (Phase 6b, Karar 1): başlık ve iki "yeni" butonu, tür filtresi (Tümü · Blog · Haberler), bir sayfa yazı (ya da boş notu) ve sayfa bağlantıları.
+> **Özet:** Blog listesi ya da haber listesi (Phase 6 tasarımı, "Yazı listesi"): türün başlığı ve "yeni" butonu, durum süzgeci (Hepsi · Taslak · Yayında · Yayından kaldırıldı), bir sayfa yazı (ya da boş notu) ve sayfa bağlantıları.
 
 ## Nasıl çalışır?
-- Filtre, adresi değiştiren sade bağlantılardır (`getPostsHref`); seçili olan `aria-current="page"` taşır ve altı çizili görünür. Filtre değişince 1. sayfaya dönülür.
-- Sayfa bağlantıları yalnızca birden çok sayfa varsa görünür; filtre korunur ("Önceki sayfa", "Sayfa 2 / 3", "Sonraki sayfa").
-- Boş not filtreye göre: "Henüz yazı yok." ya da "Bu türde yazı yok."
-- İki ayrı `nav` vardır, adları farklıdır ("Türe göre", "Sayfalar"): ekran okuyucu ikisini ayırt eder.
+- `type` hangi listenin çizildiğini söyler: başlık ("Blog" / "Haberler"), buton ("Yeni blog yazısı" / "Yeni haber") ve bütün bağlantılar ona göre.
+- Süzgeç, adresi değiştiren sade bağlantılardır (`getPostsHref`); seçili olan `aria-current="page"` taşır ve altı çizili görünür. Süzgeç değişince 1. sayfaya dönülür.
+- Sayfa bağlantıları yalnızca birden çok sayfa varsa görünür; süzgeç korunur ("Önceki sayfa", "Sayfa 2 / 3", "Sonraki sayfa").
+- Boş not: süzgeç yoksa türe göre ("Henüz blog yazısı yok.", "Henüz haber yok."), varsa "Bu durumda yazı yok."
+- İki ayrı `nav` vardır, adları farklıdır ("Duruma göre", "Sayfalar"): ekran okuyucu ikisini ayırt eder.
 
 ## Kullanılan kavramlar
 - **URL as state** (durum adreste), **landmark** (`nav` + `aria-label`).
 
 ## Bağlantılı dosyalar
-- `PostsOverview.module.css`, `PostList.tsx`, `NewPostButtons.tsx`, `../postList.ts`, `PostsOverview.test.tsx`
+- `PostsOverview.module.css`, `PostList.tsx`, `NewPostButton.tsx`, `PostsListPage.tsx`, `../postList.ts`, `PostsOverview.test.tsx`

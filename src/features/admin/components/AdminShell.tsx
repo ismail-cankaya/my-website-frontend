@@ -15,7 +15,8 @@ import { SignOutButton } from "./SignOutButton";
 // Panel sections. Blog posts and news share one section (Phase 6b, Decision 1).
 const SECTIONS = [
   { key: "projects", href: "/admin/projects" },
-  { key: "posts", href: "/admin/posts" },
+  { key: "blog", href: "/admin/blog" },
+  { key: "news", href: "/admin/news" },
 ] as const;
 
 function isCurrentSection(pathname: string, href: string): boolean {

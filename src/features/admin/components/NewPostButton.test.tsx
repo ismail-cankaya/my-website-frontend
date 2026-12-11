@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { createPost } from "../browserApi";
-import { NewPostButtons } from "./NewPostButtons";
+import { NewPostButton } from "./NewPostButton";
 
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string) => key,
@@ -21,23 +21,23 @@ vi.mock("../browserApi", () => ({
   createPost: vi.fn(),
 }));
 
-describe("NewPostButtons", () => {
-  it("creates a draft of the chosen type and opens it", async () => {
+describe("NewPostButton", () => {
+  it("creates a draft of its type and opens it", async () => {
     vi.mocked(createPost).mockResolvedValue({ id: "n1" } as never);
-    render(<NewPostButtons />);
+    render(<NewPostButton type="news" />);
 
-    await userEvent.click(screen.getByRole("button", { name: "newNews" }));
+    await userEvent.click(screen.getByRole("button", { name: "new.news" }));
 
     expect(vi.mocked(createPost).mock.calls[0][0].type).toBe("news");
     expect(push).toHaveBeenCalledWith("/admin/posts/n1");
-    expect(screen.getByRole("button", { name: "newNews" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "new.news" })).toBeEnabled();
   });
 
   it("says so when the draft cannot be created", async () => {
     vi.mocked(createPost).mockRejectedValue(new Error("offline"));
-    render(<NewPostButtons />);
+    render(<NewPostButton type="blog" />);
 
-    await userEvent.click(screen.getByRole("button", { name: "newBlog" }));
+    await userEvent.click(screen.getByRole("button", { name: "new.blog" }));
 
     expect(screen.getByRole("alert")).toHaveTextContent("createFailed");
   });

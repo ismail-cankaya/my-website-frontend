@@ -9,8 +9,8 @@ vi.mock("next-intl", () => ({
     values ? `${key}:${JSON.stringify(values)}` : key,
 }));
 
-// NewPostButtons needs the router and the API; the list page is tested without it.
-vi.mock("./NewPostButtons", () => ({ NewPostButtons: () => null }));
+// NewPostButton needs the router and the API; the list page is tested without it.
+vi.mock("./NewPostButton", () => ({ NewPostButton: () => null }));
 
 const summary: AdminPostSummary = {
   id: "b1",
@@ -27,9 +27,10 @@ const summary: AdminPostSummary = {
 const NOW = "2026-12-11T12:00:00.000Z";
 
 describe("PostsOverview", () => {
-  it("lists posts with their title, type and state", () => {
+  it("lists posts with their title and state under the type's title", () => {
     render(
       <PostsOverview
+        type="news"
         posts={[summary]}
         meta={{ page: 1, pageSize: 20, total: 1 }}
         query={{ page: 1 }}
@@ -37,51 +38,63 @@ describe("PostsOverview", () => {
       />,
     );
 
+    expect(screen.getByRole("heading", { name: "title.news" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Launch" })).toHaveAttribute("href", "/admin/posts/b1");
-    expect(screen.getByText("types.news")).toBeInTheDocument();
     expect(screen.getByText("changed")).toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "pagination" })).not.toBeInTheDocument();
   });
 
-  it("marks the current filter and keeps it in the page links", () => {
+  it("marks the current status filter and keeps it in the page links", () => {
     render(
       <PostsOverview
+        type="news"
         posts={[summary]}
         meta={{ page: 2, pageSize: 20, total: 45 }}
-        query={{ type: "news", page: 2 }}
+        query={{ status: "published", page: 2 }}
         now={NOW}
       />,
     );
 
-    expect(screen.getByRole("link", { name: "filters.news" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "filters.published" })).toHaveAttribute(
       "aria-current",
       "page",
     );
     expect(screen.getByRole("link", { name: "filters.all" })).toHaveAttribute(
       "href",
-      "/admin/posts",
+      "/admin/news",
     );
     expect(screen.getByRole("link", { name: "previousPage" })).toHaveAttribute(
       "href",
-      "/admin/posts?type=news",
+      "/admin/news?status=published",
     );
     expect(screen.getByRole("link", { name: "nextPage" })).toHaveAttribute(
       "href",
-      "/admin/posts?type=news&page=3",
+      "/admin/news?status=published&page=3",
     );
     expect(screen.getByText('pageOf:{"page":2,"pages":3}')).toBeInTheDocument();
   });
 
-  it("says when a filter has no posts", () => {
-    render(
+  it("says when the list or a filter has no posts", () => {
+    const { rerender } = render(
       <PostsOverview
+        type="blog"
         posts={[]}
         meta={{ page: 1, pageSize: 20, total: 0 }}
-        query={{ type: "blog", page: 1 }}
+        query={{ page: 1 }}
         now={NOW}
       />,
     );
+    expect(screen.getByText("empty.blog")).toBeInTheDocument();
 
+    rerender(
+      <PostsOverview
+        type="blog"
+        posts={[]}
+        meta={{ page: 1, pageSize: 20, total: 0 }}
+        query={{ status: "draft", page: 1 }}
+        now={NOW}
+      />,
+    );
     expect(screen.getByText("emptyFiltered")).toBeInTheDocument();
   });
 });

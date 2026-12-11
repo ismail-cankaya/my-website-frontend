@@ -1,13 +1,13 @@
 # `e2e/admin/posts.spec.ts`
 
-> **Özet:** Paneldeki "Blog ve haberler" bölümünün uçtan uca testleri, gerçek API ile: boş taslaktan yayına ve silmeye, tür filtresi, iki dilde önizleme, tehlikeli bağlantının reddi ve adres çakışması.
+> **Özet:** Paneldeki "Blog" ve "Haberler" bölümlerinin uçtan uca testleri, gerçek API ile: boş taslaktan yayına ve silmeye, ayrı listeler ve durum süzgeci, iki dilde önizleme, tehlikeli bağlantının reddi ve adres çakışması.
 
 | Test | Beklenen |
 |---|---|
 | boş blog yazısında Yayınla | "Yayınlamak için eksikleri tamamlayın.", English sekmesinde eksik işareti, gövde kutusunun açıklaması "Yayınlamak için gerekli." |
 | iki dil doldurulur, gövde araç çubuğuyla yazılır, Yayınla | "Yayınlandı."; herkese açık API (`/api/v1/posts/e2e-yazisi?locale=tr`) gövdeyi **birebir** editörün yazdığı gibi döndürür (başlık, kalın kelime, not kutusu) |
-| Yayından kaldır, sonra Sil | API 404; "Yazı silinsin mi?" → liste, yazı yok |
-| menüden "Blog ve haberler", sonra "Haberler" filtresi | `/admin/posts` → `/admin/posts?type=news`; listede yalnızca "Haber" rozeti |
+| Yayından kaldır, sonra Sil | API 404; "Yazı silinsin mi?" → `/admin/blog`, yazı yok |
+| menüden "Haberler"; yeni boş blog taslağı, menüden "Blog", süzgeç "Taslak" sonra "Yayında" | `/admin/news` başlık "Haberler", örnek haber ve "Yeni haber" butonu; `/admin/blog?status=draft`'ta "Adsız yazı" var, `/admin/blog?status=published`'ta yok |
 | yeni haberde Önizle | yeni sekme `/tr/preview/posts/<id>`, şerit, H1, gövdedeki H2 ve not kutusu (`role="note"`); "English" → `/en/…` ve EN başlık |
 | `javascript:alert(1)` bağlantısı | "Bu adres kullanılamaz…"; `https://example.com` kabul edilir ve metin bağlantı olur |
 | örnek veri haberinin adresi (`saha-ekibi-yeni-surum`) | "Adres başka bir içerikte kullanılıyor." uyarısı ve Türkçe "Adres" alanının açıklamasında hata |
@@ -21,7 +21,7 @@
 | `fillTexts(page, texts)` | Metin alanlarını doldurur, etiketi Enter'la ekler. |
 | `writeBody(page, words)` | Araç çubuğu ve klavyeyle bir H2, kalın kelimeli bir paragraf ve bir not kutusu yazar. |
 
-Gövde **gerçek kullanıcı gibi** yazılır (tıklama + `keyboard.type`), içerik doğrudan editöre konmaz. Böylece araç çubuğu, normalleştirme (`toPostBody`) ve backend sözleşmesi (`richText.schema.ts`) birlikte sınanır (**contract test**). `getByRole("alert").filter(...)`: Next.js'in sayfa duyurucusu da bir `alert` olduğundan doğru uyarı metniyle seçilir.
+Gövde **gerçek kullanıcı gibi** yazılır (tıklama + `keyboard.type`), içerik doğrudan editöre konmaz. Böylece araç çubuğu, normalleştirme (`toPostBody`) ve backend sözleşmesi (`richText.schema.ts`) birlikte sınanır (**contract test**). `getByRole("alert").filter(...)`: Next.js'in sayfa duyurucusu da bir `alert` olduğundan doğru uyarı metniyle seçilir. Süzgeç bağlantıları `exact: true` ile seçilir: "Yayında" adı "Yayından kaldırıldı"nın da başıdır.
 
 ## Bağlantılı dosyalar
 - `signIn.ts`, `src/features/admin/PostEditor.tsx`, `src/features/admin/editor/PostBodyEditor.tsx`, `src/features/admin/postBody.ts`, `src/app/[locale]/(sand)/preview/posts/[id]/page.tsx`

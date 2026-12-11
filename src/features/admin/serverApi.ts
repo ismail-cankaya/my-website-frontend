@@ -9,6 +9,7 @@ import type {
   AdminProject,
   AdminProjectSummary,
   AdminUser,
+  DraftStatus,
   PostType,
 } from "./types";
 
@@ -58,15 +59,20 @@ export async function getAdminProject(id: string): Promise<AdminProject | null> 
 // The admin post list's page size; the API allows up to 50.
 export const POSTS_PAGE_SIZE = 20;
 
-type AdminPostsQuery = { type?: PostType; page: number };
+type AdminPostsQuery = { type: PostType; status?: DraftStatus; page: number };
 
-/** One page of posts and news, drafts included, last changed first. */
+/** One page of blog posts or news, drafts included, last changed first; optionally one status only. */
 export async function getAdminPosts({
   type,
+  status,
   page,
 }: AdminPostsQuery): Promise<{ posts: AdminPostSummary[]; meta: PageMeta }> {
-  const query = new URLSearchParams({ page: String(page), pageSize: String(POSTS_PAGE_SIZE) });
-  if (type) query.set("type", type);
+  const query = new URLSearchParams({
+    type,
+    page: String(page),
+    pageSize: String(POSTS_PAGE_SIZE),
+  });
+  if (status) query.set("status", status);
 
   const url = `${getApiUrl()}/api/v1/admin/posts?${query.toString()}`;
   const { data, meta } = await requestPage<AdminPostSummary>(url, {

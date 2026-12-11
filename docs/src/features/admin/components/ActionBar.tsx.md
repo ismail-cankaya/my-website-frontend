@@ -1,6 +1,6 @@
 # `src/features/admin/components/ActionBar.tsx`
 
-> **Özet:** Formun üstünde yapışık duran işlem çubuğu (proje ve yazı formlarında aynı). Solda: konum izi ("Projeler / Görev Takibi", "Blog ve haberler / …"), durum rozeti, son kaydeden ve ne zaman, "Kaydedilmemiş değişiklik", son işlemin sonucu ("Kaydedildi."). Sağda: Önizle ↗, Değişiklikleri at, Yayından kaldır, Sil, Kaydet, **Yayınla**.
+> **Özet:** Formun üstünde yapışık duran işlem çubuğu (proje ve yazı formlarında aynı). Solda: konum izi ("Projeler / Görev Takibi", "Blog / …", "Haberler / …"), durum rozeti, son kaydeden ve ne zaman, "Kaydedilmemiş değişiklik", son işlemin sonucu ("Kaydedildi."). Sağda: Önizle ↗, Değişiklikleri at, Yayından kaldır, Sil, Kaydet, **Yayınla**.
 
 ## Nasıl çalışır?
 - "Değişiklikleri at" ve "Yayından kaldır" yalnızca anlamlıyken görünür (`getAvailableActions`, bkz. `actions.ts`).

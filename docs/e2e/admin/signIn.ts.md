@@ -10,7 +10,7 @@
 | `fillSignIn(page, password?)` | Formu doldurup "Giriş yap"a basar. |
 | `signIn(page)` | Giriş yapar ve proje listesini bekler. |
 | `createProject(page)` | "Yeni proje"ye basar, form açılınca adresteki id'yi döndürür. |
-| `createPost(page, button)` | `/admin/posts`'ta verilen butona ("Yeni blog yazısı" ya da "Yeni haber") basar, form açılınca id'yi döndürür. |
+| `createPost(page, button)` | "Yeni blog yazısı"na `/admin/blog`'da, "Yeni haber"e `/admin/news`'te basar, form açılınca id'yi döndürür. |
 
 Her test kendi projesini ya da yazısını açar: testler birbirinin verisine güvenmez (**test isolation**).
 

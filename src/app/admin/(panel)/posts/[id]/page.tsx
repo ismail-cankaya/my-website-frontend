@@ -7,7 +7,7 @@ import { ApiError } from "@/lib/api-client";
 import { getLoginPath } from "@/features/admin/adminGate";
 import { PostEditor } from "@/features/admin/components/PostEditor";
 import { getDisplayTitle } from "@/features/admin/display";
-import { POSTS_PATH } from "@/features/admin/postList";
+import { getPostFormPath } from "@/features/admin/postList";
 import { getAdminPost } from "@/features/admin/serverApi";
 import type { AdminPost } from "@/features/admin/types";
 
@@ -24,7 +24,7 @@ async function loadPost(id: string): Promise<AdminPost> {
     return post;
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
-      redirect(getLoginPath(`${POSTS_PATH}/${id}`));
+      redirect(getLoginPath(getPostFormPath(id)));
     }
     throw error;
   }
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: EditPostPageProps): Promise<M
   const { id } = await params;
   const t = await getTranslations("admin.posts");
   const post = await readPost(id).catch(() => null);
-  if (!post) return { title: t("title") };
+  if (!post) return { title: t("untitled") };
 
   const { tr, en } = post.content.translations;
   return { title: getDisplayTitle({ tr: tr.title, en: en.title }, t("untitled")) };
