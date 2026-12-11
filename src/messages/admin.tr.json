@@ -34,7 +34,6 @@
     "listLabel": "Projeler, sitedeki sırayla",
     "empty": "Henüz proje yok.",
     "untitled": "Adsız proje",
-    "unknownEditor": "Bilinmeyen",
     "updatedBy": "{name} · {time}",
     "moveUp": "{title} yukarı taşı",
     "moveDown": "{title} aşağı taşı",
@@ -42,5 +41,65 @@
     "newProject": "Yeni proje",
     "creating": "Oluşturuluyor…",
     "createFailed": "Proje oluşturulamadı."
+  },
+  "languages": {
+    "label": "İçerik dili",
+    "tr": "Türkçe",
+    "en": "English",
+    "missingFields": "eksik alan var"
+  },
+  "form": {
+    "general": "Genel",
+    "texts": "Metinler",
+    "year": "Yıl",
+    "notANumber": "Bir sayı yazın.",
+    "visual": "Görsel",
+    "visualNone": "Seçilmedi",
+    "visuals": {
+      "dashboard": "Gösterge paneli",
+      "list": "Liste",
+      "grid": "Izgara",
+      "code": "Kod ekranı",
+      "chart": "Grafik"
+    },
+    "technologies": "Teknolojiler",
+    "technologiesHint": "Bir ad yazıp Enter'a ya da virgüle basın.",
+    "technologiesFull": "En çok 20 teknoloji eklenebilir.",
+    "removeTechnology": "{name} kaldır",
+    "featured": "Öne çıkan proje",
+    "featuredHint": "Ana sayfadaki projeler bölümünde gösterilir.",
+    "metrics": "Sonuç metrikleri",
+    "metricNumber": "Metrik {number}",
+    "metricValue": "Değer",
+    "metricFormat": "Biçim",
+    "metricFormats": {
+      "number": "Sayı",
+      "percent": "Yüzde",
+      "multiplier": "Kat"
+    },
+    "metricDecimals": "Ondalık",
+    "metricDecimalsAuto": "Otomatik",
+    "metricLabel": {
+      "tr": "Etiket (Türkçe)",
+      "en": "Etiket (English)"
+    },
+    "moveMetricUp": "Yukarı taşı",
+    "moveMetricDown": "Aşağı taşı",
+    "removeMetric": "Metriği sil",
+    "addMetric": "Metrik ekle",
+    "metricsFull": "En çok 6 metrik eklenebilir.",
+    "fields": {
+      "title": "Başlık",
+      "slug": "Adres",
+      "category": "Kategori",
+      "headline": "Ana cümle",
+      "summary": "Özet",
+      "platform": "Platform",
+      "role": "Rol",
+      "problem": "Problem",
+      "solution": "Çözüm",
+      "result": "Sonuç"
+    },
+    "slugHint": "Başlıktan önerilir. Elle değiştirirsen öneri durur."
   }
 }

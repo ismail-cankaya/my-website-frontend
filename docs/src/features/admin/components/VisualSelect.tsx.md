@@ -1,0 +1,11 @@
+# `src/features/admin/components/VisualSelect.tsx`
+
+> **Özet:** Projenin görseli: gerçek resim yüklenene kadar (Phase 7b) 5 hazır çizimden (`ProductMock`) biri ya da "Seçilmedi". Seçimin yanında küçük bir önizleme.
+
+## Nasıl çalışır?
+- Yerel `<select>`: klavye ve ekran okuyucu desteği tarayıcıdan gelir.
+- `""` seçeneği `null` demektir (taslakta çizim yok; yayınlamak için gerekli).
+- Önizleme `ProductMock size="small"`; çizim süs olduğu için ekran okuyucudan gizlidir.
+
+## Bağlantılı dosyalar
+- `VisualSelect.module.css`, `src/components/ui/ProductMock.tsx`, `../types.ts` (`MOCK_VISUALS`)

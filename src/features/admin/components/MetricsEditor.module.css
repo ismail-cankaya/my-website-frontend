@@ -1,0 +1,96 @@
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.legend {
+  padding: 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+  font-weight: 500;
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.labels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.selectField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+.select {
+  width: 100%;
+  padding: 14px var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-card);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-body);
+  font-weight: 400;
+}
+
+.rowActions {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.textButton,
+.addButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+
+.textButton:hover:not(:disabled),
+.addButton:hover:not(:disabled) {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.textButton:disabled,
+.addButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.danger:hover:not(:disabled) {
+  color: var(--color-error);
+}
+
+.addButton {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.hint {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+}

@@ -9,6 +9,7 @@
 4. Başarı → `router.refresh()` (sayfa sunucudan taze veriyle yeniden çizilir).
 5. Hata → eski sıraya dönülür ve listenin üstünde "Sıra kaydedilemedi." (`role="alert"`).
 6. İlk satırda ↑, son satırda ↓ devre dışı.
+7. Son düzenleyen bilinmiyorsa (örnek/seed içerik) yalnızca zaman yazılır.
 
 ## Kod üzerinden açıklama
 ```tsx

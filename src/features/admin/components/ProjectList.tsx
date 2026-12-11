@@ -88,7 +88,11 @@ export function ProjectList({ projects, now }: ProjectListProps) {
       <ul className={styles.list} aria-label={t("listLabel")}>
         {items.map((project, index) => {
           const title = getDisplayTitle(project.titles, t("untitled"));
-          const editor = project.updatedBy?.name ?? t("unknownEditor");
+          const time = formatUpdatedAt(project.updatedAt, nowDate);
+          // Sample (seed) content has no editor: then only the time is shown.
+          const updated = project.updatedBy
+            ? t("updatedBy", { name: project.updatedBy.name, time })
+            : time;
 
           return (
             <li key={project.id} className={styles.row}>
@@ -118,12 +122,7 @@ export function ProjectList({ projects, now }: ProjectListProps) {
                 {title}
               </Link>
               <StatusBadge kind={getStatusKind(project)} />
-              <span className={styles.meta}>
-                {t("updatedBy", {
-                  name: editor,
-                  time: formatUpdatedAt(project.updatedAt, nowDate),
-                })}
-              </span>
+              <span className={styles.meta}>{updated}</span>
             </li>
           );
         })}

@@ -1,0 +1,19 @@
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 880px;
+}
+
+.title {
+  overflow-wrap: anywhere;
+  font-size: var(--text-h3);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
