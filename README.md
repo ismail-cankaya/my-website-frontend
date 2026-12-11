@@ -19,19 +19,40 @@ npx playwright install chromium   # yalnızca uçtan uca testler için
 
 ## Komutlar
 
-| Komut                | Ne yapar                                         |
-| -------------------- | ------------------------------------------------ |
-| `npm run dev`        | Geliştirme sunucusu: http://localhost:3000       |
-| `npm run build`      | Production derlemesi                             |
-| `npm start`          | Derlenmiş siteyi çalıştırır                      |
-| `npm run lint`       | ESLint                                           |
-| `npm run typecheck`  | TypeScript tip kontrolü                          |
-| `npm run format`     | Prettier ile biçimlendirme                       |
-| `npm test`           | Birim testleri (Vitest)                          |
-| `npm run test:e2e`   | Uçtan uca testler (Playwright, masaüstü + mobil) |
-| `npm run docs:check` | Her kod dosyasının rehberi var mı                |
+| Komut                    | Ne yapar                                                        |
+| ------------------------ | --------------------------------------------------------------- |
+| `npm run dev`            | Geliştirme sunucusu: http://localhost:3000                      |
+| `npm run build`          | Production derlemesi                                            |
+| `npm start`              | Derlenmiş siteyi çalıştırır                                     |
+| `npm run lint`           | ESLint                                                          |
+| `npm run typecheck`      | TypeScript tip kontrolü                                         |
+| `npm run format`         | Prettier ile biçimlendirme                                      |
+| `npm test`               | Birim testleri (Vitest)                                         |
+| `npm run test:e2e`       | Uçtan uca testler (Playwright, masaüstü + mobil)                |
+| `npm run test:e2e:admin` | Admin paneli uçtan uca testleri, gerçek API ile (aşağıya bakın) |
+| `npm run docs:check`     | Her kod dosyasının rehberi var mı                               |
 
 Commit öncesi otomatik çalışanlar (Husky): değişen dosyalarda ESLint + Prettier, ardından `docs:check`.
+
+## Admin paneli
+
+Panel `/admin`'de (Türkçe, kum zemin). Giriş için backend'de bir hesap: `npm run admin:create -- --email … --name "…"` (backend reposunda).
+
+API'ye **sitenin kendi adresinden** ulaşılır: tarayıcı `/api/v1/...` ister, Next.js bunu `API_URL`'e (varsayılan `http://localhost:4000`) iletir (`next.config.ts` → `rewrites`). Oturum çerezi bu yüzden sitenin çerezi gibi çalışır.
+
+- Backend'in `.env`'indeki `FRONTEND_URL` siteyi açtığınız adresle **birebir** aynı olmalı (`http://localhost:3000`). Başka bir port ya da `127.0.0.1` kullanırsanız API panelden gelen yazma isteklerini `403 FORBIDDEN_ORIGIN` ile reddeder.
+- `API_URL` derleme sırasında yazılır: değiştirince `npm run build`'i yeniden çalıştırın.
+
+### Panel uçtan uca testleri (`npm run test:e2e:admin`)
+
+Gerçek API ve ayrı bir veritabanıyla (`my_website_e2e`) çalışır; her koşu veritabanını boşaltıp örnek içerikle doldurur. Önkoşullar:
+
+1. Backend reposu bu reponun yanında: `../my-website-backend`.
+2. Orada `.env.e2e` hazır: `cp .env.e2e.example .env.e2e`.
+3. PostgreSQL açık: backend'de `npm run db:up`. (Docker volume'u Phase 6'dan eskiyse veritabanını bir kez oluşturun: `docker compose exec postgres createdb -U my_website my_website_e2e`.)
+4. 3200 ve 4100 portları boş.
+
+Komut iki sunucuyu kendisi açar: API (4100, `npm run e2e:serve`) ve sitenin derlenmiş hâli (3200). Ayrıntı: `docs/playwright.admin.config.ts.md`.
 
 ## Klasör yapısı
 
@@ -53,6 +74,6 @@ src/
 ├─ styles/                  tokens, themes, typography, globals, fonts
 ├─ config/site.ts           Marka bilgileri (tek yer)
 └─ proxy.ts                 Dil yönlendirmesi
-e2e/                        Playwright testleri
+e2e/                        Playwright testleri (admin/: panel, gerçek API ile)
 docs/                       Kod rehberleri
 ```
