@@ -113,29 +113,39 @@ test("a blog post goes from empty draft to the site and away again", async ({ pa
   await page.getByRole("button", { name: "Sil" }).click();
   const dialog = page.getByRole("dialog", { name: "Yazı silinsin mi?" });
   await dialog.getByRole("button", { name: "Sil" }).click();
-  await expect(page).toHaveURL("/admin/posts");
+  await expect(page).toHaveURL("/admin/blog");
   await expect(page.getByRole("link", { name: "E2E Yazısı" })).toHaveCount(0);
 });
 
-test("lists posts and filters them by type", async ({ page }) => {
+test("lists blog posts and news in their own sections and filters them by status", async ({
+  page,
+}) => {
   await signIn(page);
-  await page
-    .getByRole("navigation", { name: "Yönetim menüsü" })
-    .getByRole("link", {
-      name: "Blog ve haberler",
-    })
-    .click();
-  await expect(page).toHaveURL("/admin/posts");
+  const menu = page.getByRole("navigation", { name: "Yönetim menüsü" });
   const list = page.getByRole("list", { name: "Yazılar, son değişen en üstte" });
-  await expect(list.getByText("Blog", { exact: true }).first()).toBeVisible();
 
-  await page
-    .getByRole("navigation", { name: "Türe göre" })
-    .getByRole("link", { name: "Haberler" })
-    .click();
-  await expect(page).toHaveURL("/admin/posts?type=news");
-  await expect(list.getByText("Haber", { exact: true }).first()).toBeVisible();
-  await expect(list.getByText("Blog", { exact: true })).toHaveCount(0);
+  await menu.getByRole("link", { name: "Haberler" }).click();
+  await expect(page).toHaveURL("/admin/news");
+  await expect(page.getByRole("heading", { level: 1, name: "Haberler" })).toBeVisible();
+  await expect(
+    list.getByRole("link", { name: "Saha Ekibi'nin yeni sürümü yayında" }),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Yeni haber" })).toBeVisible();
+
+  // A new, empty blog draft shows under "Taslak" on the blog list, not under "Yayında".
+  await createPost(page, "Yeni blog yazısı");
+  await menu.getByRole("link", { name: "Blog", exact: true }).click();
+  await expect(page).toHaveURL("/admin/blog");
+  const filters = page.getByRole("navigation", { name: "Duruma göre" });
+
+  await filters.getByRole("link", { name: "Taslak", exact: true }).click();
+  await expect(page).toHaveURL("/admin/blog?status=draft");
+  await expect(list.getByRole("link", { name: "Adsız yazı" }).first()).toBeVisible();
+
+  await filters.getByRole("link", { name: "Yayında", exact: true }).click();
+  await expect(page).toHaveURL("/admin/blog?status=published");
+  await expect(list.getByRole("link", { name: "Adsız yazı" })).toHaveCount(0);
+  await expect(list.getByRole("listitem").first()).toBeVisible();
 });
 
 test("previews a news draft on the sand page, in both languages", async ({ page, context }) => {

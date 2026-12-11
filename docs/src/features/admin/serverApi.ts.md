@@ -12,7 +12,7 @@ Admin sayfaları **Server Component**'tir: liste ve formun ilk hâli sunucuda, s
 4. Diğer hatalar `ApiError` olarak atılır (ör. API kapalı).
 
 ## Yazılar (Phase 6b)
-- `getAdminPosts({ type, page })`: bir sayfa yazı (`POSTS_PAGE_SIZE` = 20), son değişen en üstte. `type` verilmezse blog ve haberler birlikte gelir. Sayfa bilgisi (`meta`: toplam) de döner: liste sayfalamayı buradan çizer. Bunun için `requestJson` yerine `requestPage` kullanılır (`src/lib/api-client.ts`).
+- `getAdminPosts({ type, status, page })`: bir türün (blog ya da haberler) bir sayfa yazısı (`POSTS_PAGE_SIZE` = 20), son değişen en üstte. `status` verilirse yalnızca o durumdakiler (taslak, yayında, yayından kaldırılmış). Sayfa bilgisi (`meta`: toplam) de döner: liste sayfalamayı buradan çizer. Bunun için `requestJson` yerine `requestPage` kullanılır (`src/lib/api-client.ts`).
 - `getAdminPost(id)`: bir yazının taslağı; yoksa (`404`) ya da id bozuksa (`400`) `null`.
 - `sessionHeaders()`: çerez başlığını kuran ortak yardımcı; iki istek türü de kullanır.
 

@@ -6,7 +6,7 @@ import { cache, Suspense } from "react";
 import { getLoginPath } from "@/features/admin/adminGate";
 import { PreviewBanner } from "@/features/admin/components/PreviewBanner";
 import { toPreviewPost } from "@/features/admin/draftToSite";
-import { POSTS_PATH } from "@/features/admin/postList";
+import { getPostFormPath } from "@/features/admin/postList";
 import { getAdminPost } from "@/features/admin/serverApi";
 import type { AdminPost } from "@/features/admin/types";
 import { ArticleBody } from "@/features/posts/components/ArticleBody";
@@ -63,7 +63,7 @@ async function PreviewContent({ params }: PostPreviewPageProps) {
 
   return (
     <>
-      <PreviewBanner editorPath={`${POSTS_PATH}/${id}`} panel="navy" />
+      <PreviewBanner editorPath={getPostFormPath(id)} panel="navy" />
       <article>
         <ArticleHeader post={post} />
         <ArticleCover post={post} />

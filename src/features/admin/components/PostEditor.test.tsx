@@ -71,6 +71,20 @@ describe("PostEditor", () => {
     expect(screen.getByLabelText("postFields.excerpt")).toBeInTheDocument();
     expect(screen.getByLabelText("postFields.tags")).toBeInTheDocument();
     expect(await screen.findByRole("textbox", { name: "postFields.body" })).toBeInTheDocument();
+    expect(screen.getByText("form.notPublishedYet")).toBeInTheDocument();
+  });
+
+  it("shows the publication date read only, and the list of the post's type", async () => {
+    renderEditor(
+      post({ status: "published", publishedAt: "2026-12-04", content: emptyPostContent("news") }),
+    );
+
+    expect(screen.getByText("4 Aralık 2026")).toHaveAttribute("datetime", "2026-12-04");
+    expect(screen.getByRole("link", { name: "posts.title.news" })).toHaveAttribute(
+      "href",
+      "/admin/news",
+    );
+    expect(await screen.findByRole("textbox", { name: "postFields.body" })).toBeInTheDocument();
   });
 
   it("suggests the address from the title and saves the whole form", async () => {
@@ -135,7 +149,7 @@ describe("PostEditor", () => {
     await userEvent.click(within(dialog).getByRole("button", { name: "deletePost.confirm" }));
 
     expect(deleteMock).toHaveBeenCalledWith("b1");
-    expect(router.push).toHaveBeenCalledWith("/admin/posts");
+    expect(router.push).toHaveBeenCalledWith("/admin/blog");
   });
 
   it("points the preview tab at the post preview", async () => {

@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 
 import { formatUpdatedAt, getDisplayTitle, getStatusKind } from "../display";
-import { POSTS_PATH } from "../postList";
+import { getPostFormPath } from "../postList";
 import type { AdminPostSummary } from "../types";
 import styles from "./PostList.module.css";
 import { StatusBadge } from "./StatusBadge";
@@ -13,7 +13,7 @@ type PostListProps = {
   now: string;
 };
 
-// One page of posts and news, last changed first: title, type, state, who saved it and when.
+// One page of a list (blog posts or news), last changed first: title, state, who saved it and when.
 export function PostList({ posts, now }: PostListProps) {
   const t = useTranslations("admin.posts");
   const nowDate = new Date(now);
@@ -28,10 +28,9 @@ export function PostList({ posts, now }: PostListProps) {
 
         return (
           <li key={post.id} className={styles.row}>
-            <Link href={`${POSTS_PATH}/${post.id}`} className={styles.title}>
+            <Link href={getPostFormPath(post.id)} className={styles.title}>
               {title}
             </Link>
-            <span className={styles.type}>{t(`types.${post.type}`)}</span>
             <StatusBadge kind={getStatusKind(post)} />
             <span className={styles.meta}>{updated}</span>
           </li>

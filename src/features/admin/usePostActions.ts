@@ -1,7 +1,7 @@
 "use client";
 
 import { deletePost, discardPostChanges, publishPost, savePost, unpublishPost } from "./browserApi";
-import { POSTS_PATH } from "./postList";
+import { getPostListPath } from "./postList";
 import type { AdminPost, PostDraftContent } from "./types";
 import { useDraftActions, type DraftApi, type DraftPaths } from "./useDraftActions";
 
@@ -18,9 +18,14 @@ const POST_API: DraftApi<PostDraftContent, AdminPost> = {
   remove: deletePost,
 };
 
-const POST_PATHS: DraftPaths = { list: POSTS_PATH, preview: getPostPreviewPath };
-
-/** The post form's state and actions: useDraftActions with the post requests. */
+/**
+ * The post form's state and actions: useDraftActions with the post requests.
+ * After "Sil" the admin goes back to the list of the post's type (blog or news).
+ */
 export function usePostActions(post: AdminPost) {
-  return useDraftActions(post, POST_API, POST_PATHS);
+  const paths: DraftPaths = {
+    list: getPostListPath(post.content.type),
+    preview: getPostPreviewPath,
+  };
+  return useDraftActions(post, POST_API, paths);
 }

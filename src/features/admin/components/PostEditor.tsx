@@ -9,7 +9,7 @@ import type { AppLocale } from "@/lib/i18n/routing";
 import { getDisplayTitle } from "../display";
 import { fieldError } from "../formErrors";
 import { updatePostTranslation } from "../postForm";
-import { POSTS_PATH } from "../postList";
+import { getPostFormPath, getPostListPath } from "../postList";
 import type { AdminPost, PostDraftContent, PostDraftTranslation } from "../types";
 import { usePostActions } from "../usePostActions";
 import { DraftEditorFrame } from "./DraftEditorFrame";
@@ -51,20 +51,29 @@ function PostForm({ post, now }: PostEditorProps) {
     return key ? tErrors(key) : undefined;
   }
 
+  // The breadcrumb follows the saved type: the post is in that list until the change is saved.
+  const savedType = actions.saved.content.type;
   const titles = { tr: content.translations.tr.title, en: content.translations.en.title };
   const title = getDisplayTitle(titles, t("posts.untitled"));
 
   return (
     <DraftEditorFrame
       actions={actions}
-      section={{ label: t("actions.posts"), href: POSTS_PATH }}
-      editorPath={`${POSTS_PATH}/${post.id}`}
+      section={{ label: t(`posts.title.${savedType}`), href: getPostListPath(savedType) }}
+      editorPath={getPostFormPath(post.id)}
       title={title}
       now={now}
       deleteDialog="deletePost"
       locale={locale}
       onLocaleChange={setLocale}
-      general={<PostGeneralFields content={content} onChange={changeGeneral} errorFor={errorFor} />}
+      general={
+        <PostGeneralFields
+          content={content}
+          publishedAt={actions.saved.publishedAt}
+          onChange={changeGeneral}
+          errorFor={errorFor}
+        />
+      }
     >
       {/* key: each language gets its own fields and its own editor (and undo history). */}
       <PostTranslationFields

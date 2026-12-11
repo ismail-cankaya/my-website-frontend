@@ -3,12 +3,16 @@
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 
+import { formatDate } from "@/lib/format/formatDate";
+
 import { POST_TYPES, type PostDraftContent, type PostType } from "../types";
 import styles from "./PostGeneralFields.module.css";
 import { VisualSelect } from "./VisualSelect";
 
 type PostGeneralFieldsProps = {
   content: PostDraftContent;
+  // "2026-12-04", or null if the post has never been published. Set by the API, not the form.
+  publishedAt: string | null;
   onChange: (changes: Partial<Pick<PostDraftContent, "type" | "cover">>) => void;
   errorFor?: (path: string) => string | undefined;
 };
@@ -18,8 +22,13 @@ function toPostType(value: string): PostType {
 }
 
 // The "Genel" panel of a post: what is the same in both languages
-// (blog post or news, and the cover drawing).
-export function PostGeneralFields({ content, onChange, errorFor }: PostGeneralFieldsProps) {
+// (blog post or news, the cover drawing) and, read only, the publication date.
+export function PostGeneralFields({
+  content,
+  publishedAt,
+  onChange,
+  errorFor,
+}: PostGeneralFieldsProps) {
   const t = useTranslations("admin");
   const typeId = useId();
   const typeError = errorFor?.("type");
@@ -56,6 +65,16 @@ export function PostGeneralFields({ content, onChange, errorFor }: PostGeneralFi
           error={errorFor?.("cover")}
         />
       </div>
+      <dl className={styles.facts}>
+        <dt className={styles.label}>{t("form.publishedAt")}</dt>
+        <dd className={styles.fact}>
+          {publishedAt ? (
+            <time dateTime={publishedAt}>{formatDate(publishedAt, "tr")}</time>
+          ) : (
+            t("form.notPublishedYet")
+          )}
+        </dd>
+      </dl>
     </section>
   );
 }
