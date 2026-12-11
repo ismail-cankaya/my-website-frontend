@@ -23,3 +23,9 @@ declare module "next-intl" {
 
 ## Bağlantılı dosyalar
 - `src/messages/tr.json`, `src/lib/i18n/routing.ts`
+
+## `admin` metinleri (Phase 6)
+```ts
+Messages: typeof messages & { admin: typeof adminMessages };
+```
+Panel metinleri `messages/admin.tr.json`'dadır ve yalnızca `/admin` ağacında yüklenir (`request.ts`). Tipe eklenmesi, panelde `t("admin.login.submit")` gibi anahtarların yazım hatasını derleme anında yakalar. Site sayfalarında `admin.*` anahtarı tipte görünür ama çalışma anında yüklenmez; site kodunda kullanılmaz.

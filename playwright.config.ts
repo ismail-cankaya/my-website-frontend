@@ -5,6 +5,8 @@ const BASE_URL = `http://127.0.0.1:${PORT}`;
 
 export default defineConfig({
   testDir: "./e2e",
+  // The admin panel needs the real API: playwright.admin.config.ts.
+  testIgnore: "admin/**",
   fullyParallel: true,
   retries: process.env.CI ? 2 : 0,
   reporter: "list",

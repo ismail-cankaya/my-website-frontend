@@ -19,9 +19,10 @@ transition:
 Yalnızca renk ve `transform` canlandırılır. `transform` ve `opacity` tarayıcının ekran kartında hesaplanır, sayfa düzenini yeniden hesaplatmaz; bu yüzden akıcıdır (60 fps).
 
 ```css
-.button:disabled { opacity: 0.4; pointer-events: none; }
+.button:disabled,
+.button[aria-disabled="true"] { opacity: 0.4; pointer-events: none; }
 ```
-Devre dışı buton soluk görünür ve tıklanamaz.
+Devre dışı buton soluk görünür ve tıklanamaz. `aria-disabled="true"` da aynı görünür: odağı bırakmaması gereken butonlar (panelin işlem çubuğu) `disabled` yerine bunu kullanır; tıklamayı yok saymak bileşenin işidir.
 
 ```css
 .ghost:hover { background-color: var(--color-card); }

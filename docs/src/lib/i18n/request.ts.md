@@ -30,3 +30,11 @@ Dinamik import, yalnızca gereken dilin dosyasını yükler. Türkçe sayfa üre
 
 ## Bağlantılı dosyalar
 - `next.config.ts`, `src/lib/i18n/routing.ts`, `src/messages/*.json`
+
+## Admin paneli (Phase 6)
+```ts
+if (requestedLocale === undefined) {
+  return { locale: DEFAULT_LOCALE, messages: await loadAdminMessages() };
+}
+```
+`/admin` sayfaları `[locale]` klasörünün dışında, kendi kök layout'larıyla durur; adreslerinde dil yoktur, bu yüzden `next/root-params`'ın `locale()`'i orada `undefined` döner. Panel yalnızca Türkçedir: sitenin Türkçe metinlerine panelin kendi metinleri (`messages/admin.tr.json`) `admin` anahtarıyla eklenir. Site sayfaları bu dala hiç girmez, yani panel metinleri sitenin tarayıcıya giden mesajlarına karışmaz.

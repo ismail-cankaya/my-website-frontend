@@ -39,3 +39,10 @@ CI'da ağ gecikmesi gibi geçici sebeplerle düşen test iki kez daha denenir. Y
 
 ## Dikkat
 - Testler production derlemesiyle çalıştığı için ilk çalıştırma derleme süresi kadar (~30 sn) uzun sürer.
+
+## Admin testleri hariç (Phase 6)
+```ts
+testIgnore: "admin/**",
+```
+`e2e/admin/` altındaki panel testleri gerçek API ister; bu ayar (sahte veriyle site) onları çalıştırmaz. Onların ayarı `playwright.admin.config.ts`, komutu `npm run test:e2e:admin`.
+

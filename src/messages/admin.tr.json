@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "title": "Yönetim"
+  },
+  "nav": {
+    "label": "Yönetim menüsü",
+    "brand": "Yönetim",
+    "skipToContent": "İçeriğe geç",
+    "projects": "Projeler",
+    "signOut": "Çıkış yap"
+  },
+  "login": {
+    "title": "Giriş yap",
+    "lead": "E-posta adresiniz ve şifrenizle yönetim paneline girin.",
+    "email": "E-posta",
+    "password": "Şifre",
+    "submit": "Giriş yap",
+    "submitting": "Giriş yapılıyor…",
+    "errors": {
+      "invalidCredentials": "E-posta ya da şifre yanlış.",
+      "tooManyAttempts": "Çok fazla deneme. Biraz sonra tekrar deneyin.",
+      "missingFields": "E-posta ve şifreyi girin.",
+      "generic": "Giriş yapılamadı. Bağlantınızı kontrol edip tekrar deneyin."
+    }
+  },
+  "status": {
+    "draft": "Taslak",
+    "published": "Yayında",
+    "changed": "Yayında · değişiklik var",
+    "unpublished": "Yayından kaldırıldı"
+  },
+  "projects": {
+    "title": "Projeler",
+    "listLabel": "Projeler, sitedeki sırayla",
+    "empty": "Henüz proje yok.",
+    "untitled": "Adsız proje",
+    "updatedBy": "{name} · {time}",
+    "moveUp": "{title} yukarı taşı",
+    "moveDown": "{title} aşağı taşı",
+    "orderFailed": "Sıra kaydedilemedi. Tekrar deneyin.",
+    "newProject": "Yeni proje",
+    "creating": "Oluşturuluyor…",
+    "createFailed": "Proje oluşturulamadı."
+  },
+  "languages": {
+    "label": "İçerik dili",
+    "tr": "Türkçe",
+    "en": "English",
+    "missingFields": "eksik alan var"
+  },
+  "form": {
+    "general": "Genel",
+    "texts": "Metinler",
+    "year": "Yıl",
+    "notANumber": "Bir sayı yazın.",
+    "visual": "Görsel",
+    "visualNone": "Seçilmedi",
+    "visuals": {
+      "dashboard": "Gösterge paneli",
+      "list": "Liste",
+      "grid": "Izgara",
+      "code": "Kod ekranı",
+      "chart": "Grafik"
+    },
+    "technologies": "Teknolojiler",
+    "technologiesHint": "Bir ad yazıp Enter'a ya da virgüle basın.",
+    "technologiesFull": "En çok 20 teknoloji eklenebilir.",
+    "removeTechnology": "{name} kaldır",
+    "featured": "Öne çıkan proje",
+    "featuredHint": "Ana sayfadaki projeler bölümünde gösterilir.",
+    "metrics": "Sonuç metrikleri",
+    "metricNumber": "Metrik {number}",
+    "metricValue": "Değer",
+    "metricFormat": "Biçim",
+    "metricFormats": {
+      "number": "Sayı",
+      "percent": "Yüzde",
+      "multiplier": "Kat"
+    },
+    "metricDecimals": "Ondalık",
+    "metricDecimalsAuto": "Otomatik",
+    "metricLabel": {
+      "tr": "Etiket (Türkçe)",
+      "en": "Etiket (English)"
+    },
+    "moveMetricUp": "Yukarı taşı",
+    "moveMetricDown": "Aşağı taşı",
+    "removeMetric": "Metriği sil",
+    "addMetric": "Metrik ekle",
+    "metricsFull": "En çok 6 metrik eklenebilir.",
+    "fields": {
+      "title": "Başlık",
+      "slug": "Adres",
+      "category": "Kategori",
+      "headline": "Ana cümle",
+      "summary": "Özet",
+      "platform": "Platform",
+      "role": "Rol",
+      "problem": "Problem",
+      "solution": "Çözüm",
+      "result": "Sonuç"
+    },
+    "slugHint": "Başlıktan önerilir. Elle değiştirirseniz öneri durur."
+  },
+  "errors": {
+    "required": "Yayınlamak için gerekli.",
+    "slugFormat": "Yalnızca küçük harf, rakam ve tek tire.",
+    "invalid": "Geçersiz değer.",
+    "slugTaken": "Bu adres başka bir içerikte kullanılıyor.",
+    "messages": {
+      "notReady": "Yayınlamak için eksikleri tamamlayın. Eksik alanlar işaretlendi.",
+      "slugTaken": "Adres başka bir içerikte kullanılıyor. Farklı bir adres yazın.",
+      "generic": "İşlem tamamlanamadı. Tekrar deneyin."
+    }
+  },
+  "actions": {
+    "breadcrumb": "Konum",
+    "projects": "Projeler",
+    "unsaved": "Kaydedilmemiş değişiklik",
+    "preview": "Önizle ↗",
+    "previewing": "Önizleme hazırlanıyor…",
+    "discard": "Değişiklikleri at",
+    "discarding": "Geri alınıyor…",
+    "unpublish": "Yayından kaldır",
+    "unpublishing": "Kaldırılıyor…",
+    "delete": "Sil",
+    "deleting": "Siliniyor…",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor…",
+    "publish": "Yayınla",
+    "publishing": "Yayınlanıyor…",
+    "done": {
+      "save": "Kaydedildi.",
+      "publish": "Yayınlandı.",
+      "unpublish": "Yayından kaldırıldı.",
+      "discard": "Yayındaki hâle dönüldü.",
+      "remove": "Silindi.",
+      "preview": "Önizleme açıldı."
+    }
+  },
+  "dialogs": {
+    "cancel": "Vazgeç",
+    "delete": {
+      "title": "Proje silinsin mi?",
+      "body": "{title} silinecek. Taslak ve yayındaki hâli birlikte silinir. Geri alınamaz.",
+      "confirm": "Sil"
+    },
+    "unpublish": {
+      "title": "Yayından kaldırılsın mı?",
+      "body": "{title} sitede artık görünmeyecek. Taslak durur; istediğinizde tekrar yayınlayabilirsiniz.",
+      "confirm": "Yayından kaldır"
+    },
+    "discard": {
+      "title": "Değişiklikler atılsın mı?",
+      "body": "Yayındaki hâle dönülecek; kaydedilmemiş ve kaydedilmiş değişiklikler kaybolacak.",
+      "confirm": "Değişiklikleri at"
+    },
+    "leave": {
+      "title": "Kaydetmeden çıkılsın mı?",
+      "body": "Bu sayfada kaydedilmemiş değişiklikler var. Çıkarsanız kaybolacak.",
+      "confirm": "Kaydetmeden çık"
+    },
+    "conflict": {
+      "title": "Bu içerik başka biri tarafından değiştirildi",
+      "body": "Bu içerik siz açtıktan sonra başka biri tarafından kaydedildi. Güncel hâli yüklerseniz sizin kaydedilmemiş değişiklikleriniz kaybolur. Önce bir metni kopyalamak isterseniz Kapat'a basın.",
+      "reload": "Güncel hâli yükle",
+      "close": "Kapat"
+    }
+  },
+  "session": {
+    "message": "Oturumunuz sona erdi. Yazdıklarınız bu sayfada duruyor; giriş yaptıktan sonra bu sekmeye dönüp tekrar deneyin.",
+    "signIn": "Yeni sekmede giriş yap"
+  }
+}

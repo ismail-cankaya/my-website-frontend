@@ -242,5 +242,10 @@
     "title": "Aradığınız sayfa bulunamadı.",
     "description": "Adres değişmiş veya sayfa kaldırılmış olabilir.",
     "action": "Ana sayfaya dön"
+  },
+  "preview": {
+    "banner": "Önizleme — yayında değil",
+    "backToEditor": "Düzenlemeye dön",
+    "untitled": "Adsız proje"
   }
 }
