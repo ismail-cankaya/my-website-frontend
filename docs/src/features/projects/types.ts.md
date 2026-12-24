@@ -24,6 +24,9 @@ export type LocalizedProject = ProjectSharedFields &
 
 **Slug neden çeviride?** Karar B: her dilin kendi adresi var (`gorev-takibi` / `task-tracker`). Backend'de bu, `project_translations` tablosunda `(locale, slug)` benzersiz alanı olarak tutulur (`my-website-docs/architecture.md`).
 
+## Phase 7b: yüklenen görseller
+`image`, `imageAlt` ve `links` alanları eklendi (backend sözleşmesiyle aynı).
+
 ## Kullanılan kavramlar
 - **Contract-first design**
 - **Utility types:** `Record`; **Intersection types**

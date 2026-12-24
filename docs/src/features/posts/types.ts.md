@@ -42,6 +42,9 @@ export type LocalizedPost = PostSummary & { body: PostBody; readingMinutes: numb
 - `LocalizedPost`: yazının kendi sayfası. Gövde ve ondan hesaplanan okuma süresi yalnızca burada vardır; bir liste bileşenine yanlışlıkla gövde gerekirse derleme hata verir.
 - `slugs`: her dilin adresi (dil değiştirme, hreflang).
 
+## Phase 7b: yüklenen görseller
+`image`, `imageAlt` eklendi; `figure` düğümü isteğe bağlı `image` ve `alt` taşır.
+
 ## Kullanılan kavramlar
 - **Contract-first development**, **Discriminated union**, **Tree (ağaç) veri yapısı**
 - **Translation Table Pattern**, **Intersection types**, **Utility types (`Record`)**

@@ -1,7 +1,7 @@
 import { PanelGrow } from "@/components/motion/PanelGrow";
 import { ScaleOnScroll } from "@/components/motion/ScaleOnScroll";
 import { Panel } from "@/components/ui/Panel";
-import { ProductMock } from "@/components/ui/ProductMock";
+import { ContentVisual } from "@/components/ui/ContentVisual";
 
 import type { LocalizedProject } from "../types";
 import styles from "./ProjectVisual.module.css";
@@ -17,7 +17,7 @@ export function ProjectVisual({ project }: ProjectVisualProps) {
     <PanelGrow>
       <Panel tone="raised" className={styles.panel}>
         <ScaleOnScroll className={styles.frame}>
-          <ProductMock variant={project.visual} />
+          <ContentVisual image={project.image} alt={project.imageAlt} drawing={project.visual} />
         </ScaleOnScroll>
       </Panel>
     </PanelGrow>

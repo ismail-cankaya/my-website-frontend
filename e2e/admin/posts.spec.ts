@@ -67,7 +67,7 @@ test("a blog post goes from empty draft to the site and away again", async ({ pa
   await expect(bodyEditor(page)).toHaveAccessibleDescription("Yayınlamak için gerekli.");
 
   // Write it in both languages.
-  await page.getByLabel("Kapak").selectOption({ label: "Kod ekranı" });
+  await page.getByLabel("Kapak çizimi").selectOption({ label: "Kod ekranı" });
   await fillTexts(page, TURKISH);
   await expect(page.getByLabel("Adres", { exact: true })).toHaveValue("e2e-yazisi");
   await writeBody(page, { heading: "Giriş", text: "İlk paragraf", note: "Bir not." });
@@ -210,7 +210,7 @@ test("refuses a link that could run code", async ({ page }) => {
 test("keeps two posts from sharing an address", async ({ page }) => {
   await signIn(page);
   await createPost(page, "Yeni haber");
-  await page.getByLabel("Kapak").selectOption({ label: "Grafik" });
+  await page.getByLabel("Kapak çizimi").selectOption({ label: "Grafik" });
   await fillTexts(page, TURKISH);
   // The address of a sample news item (backend seed data).
   await page.getByLabel("Adres", { exact: true }).fill("saha-ekibi-yeni-surum");

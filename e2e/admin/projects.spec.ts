@@ -66,7 +66,7 @@ test("a project goes from empty draft to the site and away again", async ({ page
 
   // Complete it and publish.
   await page.getByLabel("Yıl").fill("2026");
-  await page.getByLabel("Görsel").selectOption({ label: "Liste" });
+  await page.getByLabel("Çizim").selectOption({ label: "Liste" });
   await fillTexts(page, TURKISH);
   await page.getByRole("tab", { name: /English/ }).click();
   await fillTexts(page, ENGLISH);
@@ -110,4 +110,39 @@ test("a project goes from empty draft to the site and away again", async ({ page
   await page.getByRole("dialog").getByRole("button", { name: "Sil" }).click();
   await expect(page).toHaveURL("/admin/projects");
   await expect(rowTitles(page).filter({ hasText: "E2E Projesi" })).toHaveCount(0);
+});
+
+// The smallest real PNG: one pixel.
+const PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "base64",
+);
+
+test("a picture is uploaded, saved with the draft and shown", async ({ page }) => {
+  await signIn(page);
+  await createProject(page);
+  await page.getByLabel("Başlık").fill("Görselli Proje");
+
+  await page
+    .getByLabel("Görsel yükle")
+    .setInputFiles({ name: "ekran.png", mimeType: "image/png", buffer: PNG });
+  await expect(page.getByRole("img", { name: "Yüklenen görsel" })).toBeVisible();
+  await page.getByLabel("Kaynak kod (GitHub)").fill("https://github.com/example/project");
+  await page.getByRole("button", { name: "Kaydet" }).click();
+  await expect(page.getByRole("status")).toHaveText("Kaydedildi.");
+
+  await page.reload();
+  const picture = page.getByRole("img", { name: "Yüklenen görsel" });
+  await expect(picture).toBeVisible();
+  // The file really came back from the API, through the site's own address.
+  await expect
+    .poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBe(1);
+  await expect(page.getByLabel("Kaynak kod (GitHub)")).toHaveValue(
+    "https://github.com/example/project",
+  );
+
+  await page.getByRole("button", { name: "Sil" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Sil" }).click();
+  await expect(page).toHaveURL("/admin/projects");
 });

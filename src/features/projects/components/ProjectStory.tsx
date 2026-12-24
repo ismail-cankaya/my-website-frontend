@@ -2,7 +2,8 @@ import { useTranslations } from "next-intl";
 
 import { StickyStory, type StoryStep } from "@/components/motion/StickyStory";
 import { Panel } from "@/components/ui/Panel";
-import { ProductMock } from "@/components/ui/ProductMock";
+import { ContentVisual } from "@/components/ui/ContentVisual";
+import type { ProductMockVariant } from "@/components/ui/ProductMock";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 import type { LocalizedProject } from "../types";
@@ -16,24 +17,29 @@ type ProjectStoryProps = {
 export function ProjectStory({ project }: ProjectStoryProps) {
   const t = useTranslations("projects.story");
 
+  // A real picture stays in place while the text scrolls; drawings change with the step.
+  const stepVisual = (drawing: ProductMockVariant) => (
+    <ContentVisual image={project.image} drawing={drawing} size="fill" />
+  );
+
   const steps: StoryStep[] = [
     {
       id: "problem",
       eyebrow: t("problem"),
       body: project.problem,
-      visual: <ProductMock variant="list" size="fill" />,
+      visual: stepVisual("list"),
     },
     {
       id: "solution",
       eyebrow: t("solution"),
       body: project.solution,
-      visual: <ProductMock variant={project.visual} size="fill" />,
+      visual: stepVisual(project.visual),
     },
     {
       id: "result",
       eyebrow: t("result"),
       body: project.result,
-      visual: <ProductMock variant="chart" size="fill" />,
+      visual: stepVisual("chart"),
     },
   ];
 

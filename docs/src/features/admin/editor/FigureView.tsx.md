@@ -9,6 +9,9 @@
 - Alt yazı en çok 300 karakter (`POST_LIMITS.figureCaption`).
 - Çizim adları projelerdeki seçimle aynı metinlerden gelir (`admin.form.visuals`).
 
+## Phase 7b: yüklenen görseller
+Görsel yükleme düğmesi, alternatif metin ve görseli kaldırıp çizime dönme eklendi.
+
 ## Kullanılan kavramlar
 - **NodeView**, **controlled input**, **portal** (Tiptap React bileşeni editörün içine yerleştirir; çeviri bağlamı yine çalışır).
 

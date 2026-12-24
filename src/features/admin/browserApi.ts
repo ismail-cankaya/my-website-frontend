@@ -5,6 +5,7 @@ import type {
   AdminPost,
   AdminProject,
   AdminUser,
+  MediaItem,
   PostDraftContent,
   ProjectDraftContent,
 } from "./types";
@@ -16,6 +17,7 @@ import type {
 const AUTH = "/api/v1/auth";
 const PROJECTS = "/api/v1/admin/projects";
 const POSTS = "/api/v1/admin/posts";
+const MEDIA = "/api/v1/admin/media";
 
 function post<T>(url: string, body?: unknown): Promise<T> {
   return requestJson<T>(url, {
@@ -102,6 +104,15 @@ export function discardPostChanges(id: string): Promise<AdminPost> {
 
 export function deletePost(id: string): Promise<void> {
   return requestJson<void>(`${POSTS}/${id}`, { method: "DELETE" });
+}
+
+/** Uploads one picture or PDF. The body is the file itself, not a form. */
+export function uploadFile(file: File): Promise<MediaItem> {
+  return requestJson<MediaItem>(`${MEDIA}?name=${encodeURIComponent(file.name)}`, {
+    method: "POST",
+    headers: { "Content-Type": file.type },
+    body: file,
+  });
 }
 
 /**

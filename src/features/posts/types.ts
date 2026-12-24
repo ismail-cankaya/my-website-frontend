@@ -1,5 +1,6 @@
 import type { ProductMockVariant } from "@/components/ui/ProductMock";
 import type { AppLocale } from "@/lib/i18n/routing";
+import type { ContentImage } from "@/lib/media";
 
 // The contract between the site and the API (my-website-docs/architecture.md).
 // Blog posts and news share one model; `type` tells them apart.
@@ -38,12 +39,12 @@ export type BulletListNode = { type: "bulletList"; content: ListItemNode[] };
 export type OrderedListNode = { type: "orderedList"; content: ListItemNode[] };
 
 // Our own Tiptap extensions (Phase 6): a note box, and a picture with a caption.
-// Until images can be uploaded (Phase 6–7), the picture is a product drawing.
+// The picture is a product drawing, or an uploaded image when there is one.
 export type CalloutNode = { type: "callout"; content: ParagraphNode[] };
 
 export type FigureNode = {
   type: "figure";
-  attrs: { visual: ProductMockVariant; caption: string };
+  attrs: { visual: ProductMockVariant; caption: string; image?: ContentImage; alt?: string };
 };
 
 // Nodes that can stand directly in the body.
@@ -66,7 +67,6 @@ export type PostBody = { type: "doc"; content: BlockNode[] };
 // The post itself
 // ---------------------------------------------------------------------------
 
-// Everything that is written differently in each language, including the address.
 // What is written differently in each language, including the address.
 export type PostTranslation = {
   slug: string;
@@ -74,6 +74,8 @@ export type PostTranslation = {
   excerpt: string;
   author: string;
   tags: string[];
+  // What the uploaded cover shows; empty when it is decoration only.
+  imageAlt: string;
 };
 
 // What every language of a post shares.
@@ -83,6 +85,8 @@ export type PostSharedFields = {
   // ISO date: "2026-12-04"
   publishedAt: string;
   cover: ProductMockVariant;
+  // Shown instead of the drawing.
+  image: ContentImage | null;
 };
 
 // A post in a list (cards, rows, "other posts"): one language, no body.

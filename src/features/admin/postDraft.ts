@@ -2,7 +2,15 @@ import { emptyPostBody } from "./postBody";
 import type { PostDraftContent, PostDraftTranslation, PostType } from "./types";
 
 function emptyTranslation(): PostDraftTranslation {
-  return { slug: "", title: "", excerpt: "", author: "", tags: [], body: emptyPostBody() };
+  return {
+    slug: "",
+    title: "",
+    excerpt: "",
+    author: "",
+    tags: [],
+    imageAlt: "",
+    body: emptyPostBody(),
+  };
 }
 
 /**
@@ -13,6 +21,7 @@ export function emptyPostContent(type: PostType): PostDraftContent {
   return {
     type,
     cover: null,
+    image: null,
     translations: { tr: emptyTranslation(), en: emptyTranslation() },
   };
 }

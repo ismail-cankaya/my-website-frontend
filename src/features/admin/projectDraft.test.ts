@@ -8,7 +8,7 @@ describe("emptyProjectContent", () => {
 
     for (const locale of ["tr", "en"] as const) {
       const translation = content.translations[locale];
-      expect(Object.keys(translation)).toHaveLength(10);
+      expect(Object.keys(translation)).toHaveLength(11);
       expect(Object.values(translation).every((text) => text === "")).toBe(true);
     }
   });

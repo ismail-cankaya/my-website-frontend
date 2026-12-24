@@ -9,5 +9,8 @@
 - Hata yolu `translations.<dil>.<alan>` (ör. `translations.en.title`).
 - Kapsayıcıda `lang={locale}`: İngilizce alanlarda tarayıcının yazım denetimi ve ekran okuyucu telaffuzu İngilizceye geçer.
 
+## Phase 7b: yüklenen görseller
+Her dilde "Alternatif metin" alanı eklendi.
+
 ## Bağlantılı dosyalar
 - `src/components/ui/TextField.tsx`, `ProjectEditor.tsx`

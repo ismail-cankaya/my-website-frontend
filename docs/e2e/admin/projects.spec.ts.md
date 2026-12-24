@@ -16,5 +16,8 @@ Herkese açık API `request` ile doğrudan sorulur: panelin "yayınlandı" demes
 ## Sitede (Phase 7a)
 Yayından sonra yeni bir sekmede `/tr/projeler` listesinde proje ve `/tr/projeler/e2e-projesi` sayfası görünür; yayından kaldırınca listeden çıkar. Panel yayından sonra sitenin önbelleğini boşalttığı (`refreshSiteContent`) için beklemeye gerek yoktur.
 
+## Phase 7b: yüklenen görseller
+Görsel yükleme akışı: yükle, kaydet, yenile, dosyanın API’den gerçekten geldiğini denetle.
+
 ## Bağlantılı dosyalar
 - `signIn.ts`, `src/features/admin/useProjectActions.ts`, `src/features/admin/components/ProjectList.tsx`

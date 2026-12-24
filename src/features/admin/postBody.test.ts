@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import { isSameContent } from "./draftForm";
 import { emptyPostBody, toPostBody } from "./postBody";
 
+const IMAGE = { id: "a1", width: 1600, height: 900 };
+
 describe("toPostBody", () => {
   it("leaves out the attributes Tiptap adds and the site does not use", () => {
     const body = toPostBody({
@@ -66,12 +68,14 @@ describe("toPostBody", () => {
       type: "doc",
       content: [
         { type: "horizontalRule" },
-        { type: "figure", attrs: { visual: "photo", caption: "Ekran" } },
+        { type: "figure", attrs: { visual: "photo", caption: "Ekran", image: null, alt: "" } },
+        { type: "figure", attrs: { visual: "list", caption: "", image: IMAGE, alt: "Panel" } },
       ],
     });
 
     expect(body.content).toEqual([
       { type: "figure", attrs: { visual: "dashboard", caption: "Ekran" } },
+      { type: "figure", attrs: { visual: "list", caption: "", image: IMAGE, alt: "Panel" } },
     ]);
   });
 

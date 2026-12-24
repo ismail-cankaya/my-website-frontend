@@ -42,6 +42,9 @@ Not kutusu için `role="note"`: ekran okuyuculara bu bölümün ana metne eklenm
 ```
 Dar sütun (~720px): satır başına en fazla ~68 karakter, rahat okuma için (prototip kuralı).
 
+## Phase 7b: yüklenen görseller
+Gövdedeki `figure` yüklenen görseli açıklamasıyla gösterir, yoksa çizimi.
+
 ## Kullanılan kavramlar
 - **Renderer pattern**, **Discriminated union + exhaustive switch**, **Semantic HTML (`figure`, `blockquote`, `role="note"`)**
 - **Escaping (kaçış) ile XSS'ten korunma**

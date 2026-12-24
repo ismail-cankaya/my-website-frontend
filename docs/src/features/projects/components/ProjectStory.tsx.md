@@ -18,6 +18,9 @@ const steps: StoryStep[] = [
 ```
 Adım tipi (`StoryStep`) hareket bileşeninden dışa verilir; adım listesi bu sözleşmeye uyar. Etiketler ("01 · Sorun") çeviriden, metinler projeden gelir.
 
+## Phase 7b: yüklenen görseller
+Gerçek görsel varsa üç adımda da aynı görsel durur, metin kayar. Çizimler ise adıma göre değişir.
+
 ## Kullanılan kavramlar
 - **Problem → Solution → Result:** Vaka çalışması (case study) anlatım kalıbı.
 - **Typed props contract**

@@ -13,5 +13,8 @@ Tür taslağın içindedir ve sonradan formdan değiştirilebilir (backend: "it 
 
 Her çağrı **yeni** nesneler üretir: iki yeni yazı aynı nesneyi paylaşmaz (`projectDraft.ts` ile aynı kural).
 
+## Phase 7b: yüklenen görseller
+Yeni taslakta kapak görseli yok.
+
 ## Bağlantılı dosyalar
 - `types.ts` (`PostDraftContent`), `postBody.ts` (`emptyPostBody`), `components/NewPostButton.tsx`

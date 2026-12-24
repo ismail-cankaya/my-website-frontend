@@ -21,6 +21,9 @@ Ana sayfada kartlar "Projeler" başlığının altında olduğu için `h3`, list
 
 **Neden kartın tamamı bağlantı?** Tıklanabilir alan büyür (mobilde önemli) ve kart içinde tek bir bağlantı olur. Ekran okuyucu bağlantıyı kartın bütün metniyle okur.
 
+## Phase 7b: yüklenen görseller
+Yüklenen görsel varsa çizimin yerine o gösterilir. Başlık yanında yazdığı için `alt` boştur.
+
 ## Kullanılan kavramlar
 - **Typed routes:** Adreslerin derlemede doğrulanması
 - **Block link pattern:** Bütün kartın tek bağlantı olması

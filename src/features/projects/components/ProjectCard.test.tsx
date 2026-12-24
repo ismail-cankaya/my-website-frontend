@@ -25,6 +25,8 @@ const project: LocalizedProject = {
   isFeatured: true,
   order: 1,
   visual: "list",
+  image: null,
+  links: { repository: "", live: "", download: "" },
   slug: "gorev-takibi",
   slugs: { tr: "gorev-takibi", en: "task-tracker" },
   title: "Görev Takibi",
@@ -36,6 +38,7 @@ const project: LocalizedProject = {
   problem: "",
   solution: "",
   result: "",
+  imageAlt: "",
   metrics: [],
 };
 

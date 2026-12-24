@@ -12,6 +12,7 @@ function emptyTranslation(): ProjectDraftTranslation {
     problem: "",
     solution: "",
     result: "",
+    imageAlt: "",
   };
 }
 
@@ -25,6 +26,8 @@ export function emptyProjectContent(): ProjectDraftContent {
     technologies: [],
     isFeatured: false,
     visual: null,
+    image: null,
+    links: { repository: "", live: "", download: "" },
     translations: { tr: emptyTranslation(), en: emptyTranslation() },
     metrics: [],
   };

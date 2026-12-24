@@ -11,5 +11,8 @@ translations: { tr: emptyTranslation(), en: emptyTranslation() },
 ```
 Her çağrı **yeni** nesneler üretir (sabit bir nesne paylaşılmaz). Paylaşılsaydı bir formda yapılan değişiklik öteki yeni projeye sızabilirdi; testi bunu sınar.
 
+## Phase 7b: yüklenen görseller
+Yeni taslakta görsel yok, bağlantılar boş.
+
 ## Bağlantılı dosyalar
 - `types.ts` (`ProjectDraftContent`), `components/NewProjectButton.tsx`, `projectDraft.test.ts`

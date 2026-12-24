@@ -18,6 +18,9 @@ Liste sayfası düz bir satır dizisi olsa monoton görünürdü ("sade ama mono
 - Bağlantı panelin içindedir; panel kenar boşlukları tıklanabilir alana dahil değildir.
 - Başlık `h2`: sayfanın `h1`'i liste başlığıdır.
 
+## Phase 7b: yüklenen görseller
+Kapak: yüklenen görsel, yoksa çizim.
+
 ## Kullanılan kavramlar
 - **Visual hierarchy (görsel hiyerarşi)**, **Block link pattern**, **Composition**
 

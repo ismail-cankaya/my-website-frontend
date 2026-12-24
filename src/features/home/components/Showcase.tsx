@@ -5,7 +5,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ScaleOnScroll } from "@/components/motion/ScaleOnScroll";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Panel } from "@/components/ui/Panel";
-import { ProductMock } from "@/components/ui/ProductMock";
+import { ContentVisual } from "@/components/ui/ContentVisual";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getFeaturedProjects } from "@/features/projects/api";
 
@@ -34,7 +34,7 @@ export async function Showcase() {
             />
           </Reveal>
           <ScaleOnScroll className={styles.frame}>
-            <ProductMock variant={project.visual} />
+            <ContentVisual image={project.image} drawing={project.visual} />
           </ScaleOnScroll>
         </Panel>
       </PanelGrow>

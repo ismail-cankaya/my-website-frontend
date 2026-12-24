@@ -8,5 +8,8 @@
 - `onChange({ type })` / `onChange({ cover })` yalnızca değişen kısmı bildirir.
 - Yayın tarihi formun içeriği değildir: API ilk yayında yazar, `publishedAt` prop'u kaydedilmiş taslaktan gelir. Bir tanım listesiyle (`<dl>`, `<dt>`, `<dd>`) gösterilir, değer `<time dateTime>` içindedir (`formatDate`, Türkçe).
 
+## Phase 7b: yüklenen görseller
+Kapak görseli alanı eklendi.
+
 ## Bağlantılı dosyalar
 - `PostGeneralFields.module.css`, `VisualSelect.tsx`, `PostEditor.tsx`

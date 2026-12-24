@@ -9,15 +9,15 @@ import { MOCK_VISUALS, type MockVisual } from "../types";
 import styles from "./VisualSelect.module.css";
 
 type VisualSelectProps = {
-  // Already translated; "Görsel" when not given (a post calls it "Kapak").
+  // Already translated; "Çizim" when not given (a post calls it "Kapak çizimi").
   label?: string;
   value: MockVisual | null;
   onChange: (visual: MockVisual | null) => void;
   error?: string;
 };
 
-// Picks one of the ready-made drawings (ProductMock) shown in place of a real
-// image (a project's visual, a post's cover) until image upload arrives (Phase 7b). A small preview shows the choice.
+// Picks one of the ready-made drawings (ProductMock), shown when a project or
+// post has no uploaded picture. A small preview shows the choice.
 export function VisualSelect({ label, value, onChange, error }: VisualSelectProps) {
   const t = useTranslations("admin.form");
   const id = useId();

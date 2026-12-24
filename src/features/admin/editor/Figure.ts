@@ -6,16 +6,24 @@ import { FigureView } from "./FigureView";
 declare module "@tiptap/core" {
   interface Commands<ReturnType> {
     figure: {
-      /** Adds a picture (a ready-made drawing) with an empty caption below the current block. */
+      /** Adds a picture (a drawing until one is uploaded) with an empty caption below the current block. */
       insertFigure: () => ReturnType;
     };
   }
 }
 
 // A picture with a caption inside a post (features/posts/types.ts → FigureNode).
-// Until images can be uploaded (Phase 7b) the picture is one of the product
-// drawings. An atom: the editor treats it as one piece; its drawing and caption
-// are changed in FigureView, not typed into the document.
+// The picture is a product drawing, or an uploaded image. An atom: the editor
+// treats it as one piece; its picture and caption are changed in FigureView,
+// not typed into the document.
+function readImage(element: HTMLElement): unknown {
+  try {
+    return JSON.parse(element.getAttribute("data-image") ?? "null");
+  } catch {
+    return null;
+  }
+}
+
 export const Figure = Node.create({
   name: "figure",
   group: "block",
@@ -34,6 +42,18 @@ export const Figure = Node.create({
         parseHTML: (element) => element.querySelector("figcaption")?.textContent ?? "",
         // Written as the <figcaption> below, not as an attribute.
         renderHTML: () => ({}),
+      },
+      // The uploaded picture { id, width, height }, kept when a figure is copied.
+      image: {
+        default: null,
+        parseHTML: readImage,
+        renderHTML: (attributes) =>
+          attributes.image ? { "data-image": JSON.stringify(attributes.image) } : {},
+      },
+      alt: {
+        default: "",
+        parseHTML: (element) => element.getAttribute("data-alt") ?? "",
+        renderHTML: (attributes) => (attributes.alt ? { "data-alt": attributes.alt } : {}),
       },
     };
   },

@@ -40,6 +40,9 @@ export type PostDraftContent = {
 
 `POST_LIMITS` (10 etiket, etiket başına 40 karakter, görsel alt yazısı 300, bağlantı adresi 2000) ve `POST_TEXT_LIMITS` backend'deki `MAX` ve `richText.schema.ts` sınırlarıdır.
 
+## Phase 7b: yüklenen görseller
+`MediaItem`, yükleme sınırları ve dosya türleri eklendi; proje ve yazı taslaklarına `image`, `imageAlt`, projeye `links` geldi.
+
 ## Kullanılan kavramlar
 - **Contract types** (sözleşme tipleri): iki uygulamanın konuştuğu verinin şekli.
 - **Intersection type** (`DraftState & { … }`): iki tipin alanlarını birleştirmek.

@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 
-import { ProductMock } from "@/components/ui/ProductMock";
+import { ContentVisual } from "@/components/ui/ContentVisual";
 import { Link } from "@/lib/i18n/navigation";
 
 import type { LocalizedProject } from "../types";
@@ -23,7 +23,12 @@ export function ProjectCard({ project, headingLevel = "h3" }: ProjectCardProps) 
       className={styles.card}
     >
       <div className={styles.visual}>
-        <ProductMock variant={project.visual} size="small" className={styles.mock} />
+        <ContentVisual
+          image={project.image}
+          drawing={project.visual}
+          size="small"
+          className={styles.mock}
+        />
       </div>
       <div className={styles.body}>
         <p className="eyebrow muted">{project.category}</p>

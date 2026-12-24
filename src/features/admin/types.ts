@@ -1,15 +1,17 @@
 import type { ProductMockVariant } from "@/components/ui/ProductMock";
 import type { PostBody, PostType } from "@/features/posts/types";
+import type { ProjectLinks } from "@/features/projects/types";
 import type { MetricFormat } from "@/lib/format/formatMetric";
 import type { AppLocale } from "@/lib/i18n/routing";
+import type { ContentImage } from "@/lib/media";
 
 // The admin API's contract (my-website-docs/phases/phase-5b-admin-api.md).
 // Mirrors the backend: projects.admin.types.ts, projects.draft.schema.ts, shared/drafts.ts
 // and, further down, the post equivalents.
 
-export type { MetricFormat };
+export type { ContentImage, MetricFormat, ProjectLinks };
 
-// The ready-made drawings a project can use instead of a real image (Phase 7b).
+// The ready-made drawings a project can use instead of an uploaded picture.
 export type MockVisual = ProductMockVariant;
 
 export const MOCK_VISUALS: readonly MockVisual[] = ["dashboard", "list", "grid", "code", "chart"];
@@ -48,6 +50,7 @@ export type ProjectDraftTranslation = {
   problem: string;
   solution: string;
   result: string;
+  imageAlt: string;
 };
 
 export type ProjectTextField = keyof ProjectDraftTranslation;
@@ -66,6 +69,8 @@ export type ProjectDraftContent = {
   technologies: string[];
   isFeatured: boolean;
   visual: MockVisual | null;
+  image: ContentImage | null;
+  links: ProjectLinks;
   translations: Record<AppLocale, ProjectDraftTranslation>;
   metrics: ProjectDraftMetric[];
 };
@@ -86,6 +91,7 @@ export const PROJECT_LIMITS = {
   metrics: 6,
   technology: 50,
   metricLabel: 100,
+  link: 2000,
 } as const;
 
 export const PROJECT_TEXT_LIMITS: Record<ProjectTextField, number> = {
@@ -99,6 +105,7 @@ export const PROJECT_TEXT_LIMITS: Record<ProjectTextField, number> = {
   problem: 5000,
   solution: 5000,
   result: 5000,
+  imageAlt: 300,
 };
 
 // ---------------------------------------------------------------------------
@@ -117,16 +124,18 @@ export type PostDraftTranslation = {
   excerpt: string;
   author: string;
   tags: string[];
+  imageAlt: string;
   body: PostBody;
 };
 
 // The fields the form shows as plain text boxes.
-export type PostTextField = "title" | "slug" | "excerpt" | "author";
+export type PostTextField = "title" | "slug" | "excerpt" | "author" | "imageAlt";
 
 // A draft may be half written: empty texts, an empty body, no cover.
 export type PostDraftContent = {
   type: PostType;
   cover: MockVisual | null;
+  image: ContentImage | null;
   translations: Record<AppLocale, PostDraftTranslation>;
 };
 
@@ -144,6 +153,7 @@ export const POST_LIMITS = {
   tags: 10,
   tag: 40,
   figureCaption: 300,
+  imageAlt: 300,
   link: 2000,
 } as const;
 
@@ -152,4 +162,24 @@ export const POST_TEXT_LIMITS: Record<PostTextField, number> = {
   title: 200,
   excerpt: 500,
   author: 100,
+  imageAlt: 300,
 };
+
+// ---------------------------------------------------------------------------
+// Uploaded files (Phase 7b). Mirrors the backend: media.types.ts, media.schema.ts.
+// ---------------------------------------------------------------------------
+
+export type MediaItem = {
+  id: string;
+  kind: "IMAGE" | "DOCUMENT";
+  name: string;
+  // Pictures have a size; documents do not.
+  width: number | null;
+  height: number | null;
+  byteSize: number;
+  createdAt: string;
+};
+
+export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"] as const;
+export const DOCUMENT_TYPE = "application/pdf";

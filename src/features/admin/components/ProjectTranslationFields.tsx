@@ -20,6 +20,7 @@ const FIELDS: { name: ProjectTextField; multiline?: boolean }[] = [
   { name: "problem", multiline: true },
   { name: "solution", multiline: true },
   { name: "result", multiline: true },
+  { name: "imageAlt" },
 ];
 
 type ProjectTranslationFieldsProps = {
@@ -38,6 +39,11 @@ export function ProjectTranslationFields({
 }: ProjectTranslationFieldsProps) {
   const t = useTranslations("admin.form");
 
+  function getHint(name: ProjectTextField): string | undefined {
+    if (name === "slug") return t("slugHint");
+    return name === "imageAlt" ? t("imageAltHint") : undefined;
+  }
+
   return (
     <div className={styles.fields} lang={locale}>
       {FIELDS.map(({ name, multiline }) => {
@@ -46,7 +52,7 @@ export function ProjectTranslationFields({
           value: translation[name],
           maxLength: PROJECT_TEXT_LIMITS[name],
           error: errorFor?.(`translations.${locale}.${name}`),
-          hint: name === "slug" ? t("slugHint") : undefined,
+          hint: getHint(name),
         };
 
         return multiline ? (

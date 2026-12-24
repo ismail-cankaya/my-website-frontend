@@ -2,6 +2,7 @@ import type { JSONContent } from "@tiptap/core";
 
 import type {
   BlockNode,
+  FigureNode,
   ListItemNode,
   ParagraphNode,
   PostBody,
@@ -9,7 +10,7 @@ import type {
   TextNode,
 } from "@/features/posts/types";
 
-import { MOCK_VISUALS, type MockVisual } from "./types";
+import { MOCK_VISUALS, type ContentImage, type MockVisual } from "./types";
 
 // The editor's document (Tiptap's getJSON()) in exactly the shape the site
 // draws and the API stores (features/posts/types.ts → PostBody, backend
@@ -77,6 +78,22 @@ function toVisual(attrs: JSONContent["attrs"]): MockVisual {
   return MOCK_VISUALS.find((visual) => visual === value) ?? "dashboard";
 }
 
+function isImage(value: unknown): value is ContentImage {
+  if (typeof value !== "object" || value === null) return false;
+  return "id" in value && "width" in value && "height" in value;
+}
+
+// Like the API: `image` and `alt` are written only when there is an uploaded picture.
+function toFigure(attrs: JSONContent["attrs"]): FigureNode {
+  const figure = { visual: toVisual(attrs), caption: readString(attrs, "caption") };
+  const image: unknown = attrs?.image;
+  if (!isImage(image)) return { type: "figure", attrs: figure };
+
+  const { id, width, height } = image;
+  const picture = { image: { id, width, height }, alt: readString(attrs, "alt") };
+  return { type: "figure", attrs: { ...figure, ...picture } };
+}
+
 function toHeadingLevel(attrs: JSONContent["attrs"]): 2 | 3 {
   return attrs?.level === 3 ? 3 : 2;
 }
@@ -112,10 +129,7 @@ function toBlock(node: JSONContent): BlockNode | null {
     case "orderedList":
       return { type: "orderedList", content: toListItems(node.content) };
     case "figure":
-      return {
-        type: "figure",
-        attrs: { visual: toVisual(node.attrs), caption: readString(node.attrs, "caption") },
-      };
+      return toFigure(node.attrs);
     default:
       return null;
   }
