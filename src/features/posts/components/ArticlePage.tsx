@@ -41,7 +41,7 @@ export async function ArticlePage({ type, slug }: ArticlePageProps) {
         <ArticleHeader post={post} />
         <ArticleCover post={post} />
         <ArticleBody body={post.body} />
-        <ArticleTags tags={post.tags} />
+        <ArticleTags tags={post.tags} type={post.type} />
       </article>
       <RelatedPosts posts={relatedPosts} />
     </>

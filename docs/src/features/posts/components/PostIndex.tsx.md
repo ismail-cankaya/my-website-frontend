@@ -24,6 +24,9 @@ Bileşen **async**'tir: veriyi kendisi ister (`getLocale`, `getPosts`). Sayfa do
 ## Phase 7d–7e: kişisel site
 Yazı yoksa kısa bir cümle gösterilir.
 
+## Phase 7g: arama, etiketler, RSS
+Blog listesi `PostExplorer` ile sarılır; haberler sarılmaz.
+
 ## Kullanılan kavramlar
 - **Array destructuring, rest element**, **Async Server Component**, **Conditional rendering**
 

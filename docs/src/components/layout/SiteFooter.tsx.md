@@ -33,6 +33,9 @@ Gizlilik bağlantısı eklendi.
 ## Phase 7d–7e: kişisel site
 Konum ve hesaplar `children` olarak gelir.
 
+## Phase 7g: arama, etiketler, RSS
+RSS bağlantısı eklendi.
+
 ## Kullanılan kavramlar
 - **`"use cache"` directive**, **Cache lifetime**, **Deterministic rendering**
 - **Async Server Component**, **Type narrowing**

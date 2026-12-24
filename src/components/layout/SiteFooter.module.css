@@ -12,6 +12,11 @@
   padding-block: var(--space-6);
 }
 
+.links {
+  display: flex;
+  gap: var(--space-5);
+}
+
 .link {
   color: inherit;
   text-underline-offset: 3px;

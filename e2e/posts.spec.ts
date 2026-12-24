@@ -71,4 +71,29 @@ test.describe("blog and news", () => {
     await expect(page.locator("[data-theme='sand']")).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
   });
+
+  test("the blog can be searched and filtered by tag", async ({ page }) => {
+    await page.goto("/tr/blog");
+    const list = page.getByRole("list", { name: "Bulunan yazılar" });
+
+    await page.getByRole("searchbox", { name: "Yazılarda ara" }).fill("MONOLİT");
+    await expect(list.getByRole("heading")).toHaveText([/Monolitten servislere/]);
+    await page.getByRole("searchbox").fill("olmayan bir şey");
+    await expect(page.getByText("Eşleşen yazı yok.")).toBeVisible();
+
+    await page.goto("/tr/blog/monolitten-servislere-gecis");
+    await page.getByRole("list", { name: "Etiketler" }).getByRole("link").first().click();
+    await expect(page).toHaveURL(/\/tr\/blog\?tag=/);
+    await expect(list.getByRole("link", { name: /Monolitten servislere/ })).toBeVisible();
+  });
+
+  test("feed readers get the blog posts of each language", async ({ request }) => {
+    const feed = await request.get("/en/rss.xml");
+
+    expect(feed.headers()["content-type"]).toContain("application/rss+xml");
+    const xml = await feed.text();
+    expect(xml.match(/<item>/g)).toHaveLength(4);
+    expect(xml).toContain("/en/blog/from-monolith-to-modules</link>");
+    expect((await request.get("/de/rss.xml")).status()).toBe(404);
+  });
 });

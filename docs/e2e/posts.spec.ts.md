@@ -11,6 +11,9 @@
 6. `hreflang="en"` bağlantısı İngilizce slug'ı gösterir.
 7. Olmayan bir yazı kum temalı 404 sayfasını ve `noindex` etiketini gösterir (Cache Components'te durum kodu 200'dür; Phase 3a notu).
 
+## Phase 7g: arama, etiketler, RSS
+Arama, etiket ve RSS testleri eklendi.
+
 ## Kullanılan kavramlar
 - **End-to-end testing (Playwright)**, **API request testing (`request` fixture)**, **Rol tabanlı seçiciler**
 

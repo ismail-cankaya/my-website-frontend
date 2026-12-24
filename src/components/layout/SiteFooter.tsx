@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { cacheLife } from "next/cache";
 import type { ReactNode } from "react";
 
@@ -21,6 +21,7 @@ type SiteFooterProps = {
 };
 
 export async function SiteFooter({ children }: SiteFooterProps) {
+  const locale = await getLocale();
   const t = await getTranslations("footer");
   const year = await getCurrentYear();
 
@@ -31,9 +32,15 @@ export async function SiteFooter({ children }: SiteFooterProps) {
           © {year} {siteConfig.name}. {t("rights")}
         </p>
         {children}
-        <Link href="/privacy" className={styles.link}>
-          {t("privacy")}
-        </Link>
+        <div className={styles.links}>
+          {/* A file, not a page: a plain link */}
+          <a href={`/${locale}/rss.xml`} className={styles.link}>
+            {t("rss")}
+          </a>
+          <Link href="/privacy" className={styles.link}>
+            {t("privacy")}
+          </Link>
+        </div>
       </Container>
     </footer>
   );

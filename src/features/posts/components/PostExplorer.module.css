@@ -1,0 +1,16 @@
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.search {
+  max-width: 420px;
+}
+
+.results {
+  /* Keeps the footer from jumping up while the list gets shorter. */
+  min-height: 60vh;
+  padding-bottom: var(--space-section);
+}

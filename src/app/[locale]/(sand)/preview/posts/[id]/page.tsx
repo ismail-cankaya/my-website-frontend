@@ -68,7 +68,7 @@ async function PreviewContent({ params }: PostPreviewPageProps) {
         <ArticleHeader post={post} />
         <ArticleCover post={post} />
         <ArticleBody body={post.body} />
-        <ArticleTags tags={post.tags} />
+        <ArticleTags type={post.type} tags={post.tags} />
       </article>
     </>
   );

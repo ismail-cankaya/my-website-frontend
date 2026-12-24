@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 
 import { getPosts } from "../api";
 import type { PostType } from "../types";
+import { PostExplorer } from "./PostExplorer";
 import { PostHighlight } from "./PostHighlight";
 import { PostList } from "./PostList";
 import styles from "./PostIndex.module.css";
@@ -18,11 +19,12 @@ type PostIndexProps = {
 export async function PostIndex({ type }: PostIndexProps) {
   const locale = await getLocale();
   const t = await getTranslations(`posts.${type}`);
-  const [newestPost, ...olderPosts] = await getPosts(locale, type);
+  const posts = await getPosts(locale, type);
+  const [newestPost, ...olderPosts] = posts;
 
   if (!newestPost) return <EmptyState text={t("empty")} />;
 
-  return (
+  const list = (
     <section className={styles.section}>
       <Reveal>
         <PostHighlight post={newestPost} />
@@ -34,4 +36,7 @@ export async function PostIndex({ type }: PostIndexProps) {
       )}
     </section>
   );
+
+  // Few news items: only the blog is searched.
+  return type === "blog" ? <PostExplorer posts={posts}>{list}</PostExplorer> : list;
 }
