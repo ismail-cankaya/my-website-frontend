@@ -17,6 +17,9 @@ async function SignedInShell({ children }: { children: ReactNode }) {
 ```
 Oturum bilgisi her istekte çerezden okunduğu için bu parça dinamiktir ve `<Suspense>` içinde durur (`cacheComponents`).
 
+## Phase 7c
+Okunmamış mesaj sayısını menüye verir.
+
 ## Kullanılan kavramlar
 - **Route group**, **Server Component**, **Suspense**.
 

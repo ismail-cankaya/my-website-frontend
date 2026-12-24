@@ -31,6 +31,9 @@ return SUCCESS_STATE;
 ```
 Hata varsa yazılanlar ve hatalar geri döner; geçerliyse **temizlenmiş** veri (`validation.data`, boşlukları alınmış) gönderilir ve form boşaltılır.
 
+## Phase 7c
+Teslim sonucu artık denetlenir: başarısızsa yazılanlar formda kalır ve ziyaretçi uyarılır.
+
 ## Kullanılan kavramlar
 - **Server Actions**, **Progressive enhancement**, **`useActionState` sözleşmesi**, **Never trust the client**
 

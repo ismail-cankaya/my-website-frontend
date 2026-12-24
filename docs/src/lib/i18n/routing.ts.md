@@ -52,6 +52,9 @@ export function isAppLocale(value: string | undefined): value is AppLocale {
 ```
 Bu bir **type guard** (tip koruyucu). `true` dönerse TypeScript `value`'nun artık `AppLocale` olduğunu bilir. Adresten gelen ve her şey olabilecek bir metni güvenli bir dil koduna çevirmek için kullanılır.
 
+## Phase 7c
+`/privacy` adresi eklendi: `/tr/gizlilik`, `/en/privacy`.
+
 ## Kullanılan kavramlar
 - **Single Source of Truth**
 - **Localized pathnames:** Aynı sayfanın her dilde kendi kelimeleriyle adreslenmesi. Arama motorlarında o dilde aranan kelimeyle eşleşir.

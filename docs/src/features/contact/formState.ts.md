@@ -33,6 +33,9 @@ function readText(formData: FormData, name: string): string {
 ```
 `formData.get` alan yoksa `null`, dosya alanıysa `File` döndürür. Form yalnızca metinle çalışır; diğer her şey boş metin sayılır (**type narrowing** ile).
 
+## Phase 7c
+Durumlara `tooMany` ve `failed` eklendi. `LOCALE_FIELD` gizli alanı sayfanın dilini taşır; tanınmayan değer varsayılan dile düşer.
+
 ## Kullanılan kavramlar
 - **Form state**, **Honeypot spam koruması**, **FormData API**, **Type narrowing (`typeof`)**
 

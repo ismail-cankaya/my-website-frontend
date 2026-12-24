@@ -20,7 +20,8 @@
     "en": "English"
   },
   "footer": {
-    "rights": "Tüm hakları saklıdır."
+    "rights": "Tüm hakları saklıdır.",
+    "privacy": "Gizlilik"
   },
   "home": {
     "eyebrow": "Yazılım ve ürün geliştirme",
@@ -40,10 +41,10 @@
       "action": "Tüm projeler"
     },
     "stats": {
-      "label": "Rakamlarla biz",
+      "label": "Rakamlarla",
       "projects": "Yayındaki proje",
-      "articles": "Teknik yazı",
-      "uptime": "Çalışma süresi"
+      "technologies": "Kullanılan teknoloji",
+      "articles": "Blog yazısı"
     },
     "showcase": {
       "eyebrow": "Öne çıkan ürün",
@@ -196,12 +197,6 @@
         "title": "Yayından sonra da buradayız.",
         "body": "İzleme, güncelleme ve yeni özellikler. Ürün büyüdükçe aynı ekip yanında kalır."
       }
-    },
-    "stats": {
-      "label": "Rakamlarla biz",
-      "projects": "Yayındaki proje",
-      "years": "Ortalama iş birliği (yıl)",
-      "releases": "Yılda yayınlanan sürüm"
     }
   },
   "contact": {
@@ -231,7 +226,10 @@
       "submit": "Gönder",
       "pending": "Gönderiliyor…",
       "success": "Teşekkürler, mesajınız bize ulaştı. En kısa sürede dönüş yapacağız.",
-      "error": "Lütfen işaretli alanları düzeltin."
+      "error": "Lütfen işaretli alanları düzeltin.",
+      "tooMany": "Kısa sürede çok fazla mesaj gönderildi. Lütfen bir süre sonra tekrar deneyin.",
+      "failed": "Mesajınız gönderilemedi. Yazdıklarınız duruyor; lütfen biraz sonra tekrar deneyin.",
+      "privacy": "Yazdıklarınız yalnızca size yanıt vermek için kullanılır. <link>Gizlilik</link>"
     },
     "errors": {
       "nameRequired": "Lütfen adınızı yazın.",
@@ -253,5 +251,32 @@
     "backToEditor": "Düzenlemeye dön",
     "untitled": "Adsız proje",
     "untitledPost": "Adsız yazı"
+  },
+  "privacy": {
+    "title": "Gizlilik",
+    "lead": "Bu sitenin sizinle ilgili ne sakladığı, neden sakladığı ve haklarınız.",
+    "action": "İletişim formuna git",
+    "sections": {
+      "contact": {
+        "title": "İletişim formu",
+        "body": "Formu gönderdiğinizde adınız, e-posta adresiniz, konu, mesajınız ve sayfanın dili bu sitenin veritabanına kaydedilir. Bu bilgileri yalnızca size yanıt vermek için kullanırım. Artık gerekli olmayan mesajları silerim."
+      },
+      "logs": {
+        "title": "Sunucu kayıtları",
+        "body": "Sunucu, güvenlik ve hata ayıklama için her isteğin zamanını, adresini ve IP adresini teknik kayıtlara yazar. IP adresi, formun ve girişin kötüye kullanılmasını sınırlamak için de kısa süre bellekte tutulur."
+      },
+      "cookies": {
+        "title": "Çerezler",
+        "body": "Site yalnızca dil tercihinizi hatırlayan bir çerez kullanır. Reklam, izleme ya da ziyaret ölçümü yoktur."
+      },
+      "sharing": {
+        "title": "Paylaşım",
+        "body": "Bilgileriniz satılmaz ve reklam amacıyla kimseyle paylaşılmaz. Yalnızca sitenin çalıştığı sunucuda ve kullanılıyorsa e-posta hizmetinde işlenir."
+      },
+      "rights": {
+        "title": "Haklarınız",
+        "body": "6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 11. maddesine göre hakkınızda hangi bilgilerin tutulduğunu öğrenebilir, düzeltilmesini ya da silinmesini isteyebilirsiniz. İletişim formundan yazmanız yeterlidir."
+      }
+    }
   }
 }

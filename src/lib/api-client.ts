@@ -113,11 +113,11 @@ export async function requestJson<T>(url: string, init: RequestInit = {}): Promi
 export type PageMeta = { page: number; pageSize: number; total: number };
 
 /** Like requestJson, for a list that comes in pages: the items and where this page is. */
-export async function requestPage<T>(
+export async function requestPage<T, Meta extends PageMeta = PageMeta>(
   url: string,
   init: RequestInit = {},
-): Promise<{ data: T[]; meta: PageMeta }> {
-  const body = await requestBody<T[], PageMeta>(url, init);
+): Promise<{ data: T[]; meta: Meta }> {
+  const body = await requestBody<T[], Meta>(url, init);
   if (!body) throw new ApiError({ status: 204, code: "UNKNOWN", message: "No content" });
   return { data: body.data, meta: body.meta };
 }

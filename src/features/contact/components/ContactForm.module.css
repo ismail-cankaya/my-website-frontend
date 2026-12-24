@@ -34,8 +34,14 @@
   color: var(--color-success);
 }
 
-.status[data-status="error"] {
+.status[data-status="error"],
+.status[data-status="tooMany"],
+.status[data-status="failed"] {
   color: var(--color-error);
+}
+
+.privacyLink {
+  color: var(--color-accent);
 }
 
 @media (max-width: 640px) {

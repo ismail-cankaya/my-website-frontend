@@ -1,6 +1,7 @@
 import type { ProductMockVariant } from "@/components/ui/ProductMock";
 import type { PostBody, PostType } from "@/features/posts/types";
 import type { ProjectLinks } from "@/features/projects/types";
+import type { PageMeta } from "@/lib/api-client";
 import type { MetricFormat } from "@/lib/format/formatMetric";
 import type { AppLocale } from "@/lib/i18n/routing";
 import type { ContentImage } from "@/lib/media";
@@ -91,7 +92,7 @@ export const PROJECT_LIMITS = {
   metrics: 6,
   technology: 50,
   metricLabel: 100,
-  link: 2000,
+  link: 500,
 } as const;
 
 export const PROJECT_TEXT_LIMITS: Record<ProjectTextField, number> = {
@@ -183,3 +184,21 @@ export type MediaItem = {
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"] as const;
 export const DOCUMENT_TYPE = "application/pdf";
+
+// ---------------------------------------------------------------------------
+// Contact messages (Phase 7c). Mirrors the backend: ContactMessage in schema.prisma.
+// ---------------------------------------------------------------------------
+
+export type AdminMessage = {
+  id: string;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  // The language of the page it was written on.
+  locale: AppLocale;
+  isRead: boolean;
+  createdAt: string;
+};
+
+export type MessagesMeta = PageMeta & { unread: number };

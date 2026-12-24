@@ -101,10 +101,10 @@ test.describe("home page", () => {
   test("numbers end on their final value", async ({ page }) => {
     await page.goto("/tr");
 
-    const stats = page.getByRole("region", { name: "Rakamlarla biz" });
+    const stats = page.getByRole("region", { name: "Rakamlarla" });
     await stats.scrollIntoViewIfNeeded();
 
-    await expect(stats.locator("[aria-hidden='true']").last()).toHaveText("%99,9");
+    await expect(stats.locator("[aria-hidden='true']").last()).toHaveText("4");
   });
 
   test("nothing sticks out sideways on a phone", async ({ page, isMobile }) => {

@@ -17,6 +17,7 @@ const SECTIONS = [
   { key: "projects", href: "/admin/projects" },
   { key: "blog", href: "/admin/blog" },
   { key: "news", href: "/admin/news" },
+  { key: "messages", href: "/admin/messages" },
 ] as const;
 
 function isCurrentSection(pathname: string, href: string): boolean {
@@ -25,6 +26,7 @@ function isCurrentSection(pathname: string, href: string): boolean {
 
 type AdminShellProps = {
   admin: AdminUser;
+  unreadMessages: number;
   children: ReactNode;
 };
 
@@ -39,7 +41,7 @@ export function AdminShell(props: AdminShellProps) {
 }
 
 // Plain next/link: the panel has no language in its address.
-function Shell({ admin, children }: AdminShellProps) {
+function Shell({ admin, unreadMessages, children }: AdminShellProps) {
   const t = useTranslations("admin.nav");
   const pathname = usePathname();
   const navigate = useConfirmNavigation();
@@ -73,6 +75,12 @@ function Shell({ admin, children }: AdminShellProps) {
                     onClick={(event) => handleLinkClick(event, section.href)}
                   >
                     {t(section.key)}
+                    {section.key === "messages" && unreadMessages > 0 && (
+                      <span className={styles.badge}>
+                        {unreadMessages}
+                        <span className="visually-hidden"> {t("unread")}</span>
+                      </span>
+                    )}
                   </Link>
                 </li>
               );

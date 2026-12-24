@@ -11,6 +11,9 @@ import { ClosingCta } from "@/features/home/components/ClosingCta";
 ```
 Kapanış çağrısı ana sayfadakiyle aynıdır ("Birlikte bir şey inşa edelim" → iletişim). Özellikler birbirini içe aktarmaz; ama **sayfalar** farklı özelliklerin bileşenlerini bir araya getirebilir (ana sayfa da projeler ve yazılar özelliklerini kullanır).
 
+## Phase 7c
+Uydurma rakamlar bölümü (`AboutStats`) kaldırıldı.
+
 ## Kullanılan kavramlar
 - **Thin pages**, **Page-level composition**, **Metadata API**
 

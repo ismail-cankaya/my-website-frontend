@@ -18,6 +18,9 @@ Panelde sitenin `@/lib/i18n/navigation`'ı **kullanılmaz**: o, adrese dil ekler
 
 `"use client"`: `usePathname` tarayıcıda çalışan bir kancadır (hook).
 
+## Phase 7c
+"Mesajlar" bölümü ve okunmamış sayısı eklendi.
+
 ## Kullanılan kavramlar
 - **Skip link** (erişilebilirlik), **`aria-current`**, **Client Component**.
 

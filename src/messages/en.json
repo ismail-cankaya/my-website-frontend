@@ -20,7 +20,8 @@
     "en": "English"
   },
   "footer": {
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "privacy": "Privacy"
   },
   "home": {
     "eyebrow": "Software and product engineering",
@@ -40,10 +41,10 @@
       "action": "All projects"
     },
     "stats": {
-      "label": "Our numbers",
-      "projects": "Projects in production",
-      "articles": "Technical articles",
-      "uptime": "Uptime"
+      "label": "In numbers",
+      "projects": "Published projects",
+      "technologies": "Technologies used",
+      "articles": "Blog posts"
     },
     "showcase": {
       "eyebrow": "Featured product",
@@ -196,12 +197,6 @@
         "title": "We stay after launch.",
         "body": "Monitoring, updates and new features. As the product grows, the same team stays with it."
       }
-    },
-    "stats": {
-      "label": "Our numbers",
-      "projects": "Products live",
-      "years": "Average partnership (years)",
-      "releases": "Releases per year"
     }
   },
   "contact": {
@@ -231,7 +226,10 @@
       "submit": "Send",
       "pending": "Sending…",
       "success": "Thank you, your message has reached us. We will get back to you soon.",
-      "error": "Please correct the marked fields."
+      "error": "Please correct the marked fields.",
+      "tooMany": "Too many messages in a short time. Please try again later.",
+      "failed": "Your message could not be sent. What you wrote is still here; please try again shortly.",
+      "privacy": "What you write is used only to answer you. <link>Privacy</link>"
     },
     "errors": {
       "nameRequired": "Please enter your name.",
@@ -253,5 +251,32 @@
     "backToEditor": "Back to editing",
     "untitled": "Untitled project",
     "untitledPost": "Untitled post"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "lead": "What this site stores about you, why, and your rights.",
+    "action": "Go to the contact form",
+    "sections": {
+      "contact": {
+        "title": "Contact form",
+        "body": "When you send the form, your name, email address, subject, message and the language of the page are stored in this site’s database. I use them only to answer you, and delete messages that are no longer needed."
+      },
+      "logs": {
+        "title": "Server logs",
+        "body": "For security and troubleshooting, the server writes the time, address and IP address of each request to its technical logs. The IP address is also kept in memory for a short time to limit abuse of the form and the sign-in page."
+      },
+      "cookies": {
+        "title": "Cookies",
+        "body": "The site uses a single cookie, which remembers your language. There is no advertising, tracking or visitor measurement."
+      },
+      "sharing": {
+        "title": "Sharing",
+        "body": "Your information is never sold or shared for advertising. It is processed only on the server that runs the site and, if used, by its email service."
+      },
+      "rights": {
+        "title": "Your rights",
+        "body": "Under Article 11 of the Turkish Personal Data Protection Law (No. 6698) you can ask what is stored about you and have it corrected or deleted. Writing through the contact form is enough."
+      }
+    }
   }
 }

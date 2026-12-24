@@ -18,6 +18,9 @@ Tarayıcının göndereceği form verisini testte kurar. Server Action sıradan 
 2. Hatalı e-posta → `error`, yazılanlar aynen döner, yalnızca e-posta hatası var, gönderim **yapılmaz**.
 3. Bal küpü dolu → `success` görünür ama gönderim **yapılmaz**.
 
+## Phase 7c
+Teslim edilemeyen mesajın formda kaldığı test edilir.
+
 ## Kullanılan kavramlar
 - **Mocking / spy (`vi.fn`)**, **Unit test**, **Test helper**
 

@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/config/site";
+import { Link } from "@/lib/i18n/navigation";
 import { isAppLocale } from "@/lib/i18n/routing";
 
 import styles from "./SiteFooter.module.css";
@@ -27,6 +28,9 @@ export async function SiteFooter() {
           © {year} {siteConfig.name}. {t("rights")}
         </p>
         <p>{location}</p>
+        <Link href="/privacy" className={styles.link}>
+          {t("privacy")}
+        </Link>
       </Container>
     </footer>
   );

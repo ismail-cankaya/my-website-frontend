@@ -20,6 +20,9 @@ Alan ekranın çok dışına taşınır. `display: none` kullanılmaz: bazı bot
 - Mesaj yokken paragraf yer kaplamaz ama sayfada kalır; canlı bölgenin baştan var olması gerekir, yoksa ilk duyuru kaçabilir.
 - Renk `data-status` niteliğinden gelir: başarı yeşil, hata kırmızı (tema token'ları).
 
+## Phase 7c
+Teslim hataları da hata renginde; `.privacyLink` eklendi.
+
 ## Kullanılan kavramlar
 - **Visually hidden teknikleri**, **`:empty` seçicisi**, **Data attribute ile stil**
 

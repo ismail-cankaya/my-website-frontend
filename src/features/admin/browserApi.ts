@@ -17,6 +17,7 @@ import type {
 const AUTH = "/api/v1/auth";
 const PROJECTS = "/api/v1/admin/projects";
 const POSTS = "/api/v1/admin/posts";
+const MESSAGES = "/api/v1/admin/messages";
 const MEDIA = "/api/v1/admin/media";
 
 function post<T>(url: string, body?: unknown): Promise<T> {
@@ -104,6 +105,16 @@ export function discardPostChanges(id: string): Promise<AdminPost> {
 
 export function deletePost(id: string): Promise<void> {
   return requestJson<void>(`${POSTS}/${id}`, { method: "DELETE" });
+}
+
+// Contact messages (Phase 7c).
+
+export function markMessage(id: string, isRead: boolean): Promise<void> {
+  return put<void>(`${MESSAGES}/${id}`, { isRead });
+}
+
+export function deleteMessage(id: string): Promise<void> {
+  return requestJson<void>(`${MESSAGES}/${id}`, { method: "DELETE" });
 }
 
 /** Uploads one picture or PDF. The body is the file itself, not a form. */
