@@ -34,6 +34,9 @@ API slug'ı her dilde ve her türde tanır; yazı bu sayfanın dilinde, kendi t�
 ```
 `<article>`: kendi başına anlamı olan içerik (paylaşılabilir bir yazı). "Diğer yazılar" yazının parçası değildir, bu yüzden dışındadır.
 
+## Phase 7g: arama, etiketler, RSS
+Etiketlere yazı türü verilir.
+
 ## Kullanılan kavramlar
 - **Async Server Component**, **Control flow by throwing (redirect/notFound)**, **Semantic HTML: `<article>`**, **DRY**
 

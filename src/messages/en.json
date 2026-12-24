@@ -21,7 +21,8 @@
   },
   "footer": {
     "rights": "All rights reserved.",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "rss": "RSS"
   },
   "home": {
     "eyebrow": "İsmail Çankaya · Software developer",
@@ -156,6 +157,11 @@
     "related": {
       "title": "More posts",
       "action": "All posts"
+    },
+    "explorer": {
+      "search": "Search posts",
+      "results": "{count, plural, =0 {No matching posts.} one {# post found.} other {# posts found.}}",
+      "resultsLabel": "Matching posts"
     }
   },
   "about": {

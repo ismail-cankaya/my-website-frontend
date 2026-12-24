@@ -20,6 +20,9 @@ Sekme başlığı ("Blog · İsmail Çankaya"), arama motoru açıklaması, `can
 ```
 Haber sayfası aynı bileşenleri `type="news"` ile çizer.
 
+## Phase 7g: arama, etiketler, RSS
+Tarayıcılar beslemeyi `<head>` içindeki bağlantıdan bulur.
+
 ## Kullanılan kavramlar
 - **Thin pages**, **Metadata API**, **Route groups**
 

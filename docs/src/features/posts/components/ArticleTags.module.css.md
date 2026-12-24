@@ -9,6 +9,9 @@
 - `flex-wrap: wrap`: etiketler sığmazsa alt satıra geçer.
 - `border-top`: yazının bittiğini gösteren ince çizgi (prototip). Renk temadan gelir; kum sayfada açık ton.
 
+## Phase 7g: arama, etiketler, RSS
+Etiket bağlantısının görünümü eklendi.
+
 ## Kullanılan kavramlar
 - **Flexbox, `gap`**, **Theme tokens**
 

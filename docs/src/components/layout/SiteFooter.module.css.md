@@ -16,5 +16,8 @@ Renkler temadan gelir: lacivert sayfada koyu, kum sayfada açık bir çizgi.
 ## Phase 7c
 `.link`: alt bilgi bağlantısı.
 
+## Phase 7g: arama, etiketler, RSS
+Bağlantılar yan yana durur.
+
 ## Bağlantılı dosyalar
 - `SiteFooter.tsx`

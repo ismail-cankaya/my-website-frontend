@@ -15,6 +15,9 @@ Etiketi olmayan yazıda boş bir çizgi ve boş liste çizilmez (**early return*
 ```
 Etiketler bir **listedir**; ekran okuyucu "Etiketler, 3 öğe" diye duyurur. Etiket adı aynı yazıda tekrar etmediği için `key` olarak kullanılabilir. Etiketler şimdilik bağlantı değil; etikete göre filtreleme kapsam dışı (plan).
 
+## Phase 7g: arama, etiketler, RSS
+Blog etiketi, o etiketli yazıların listesine götürür.
+
 ## Kullanılan kavramlar
 - **Early return**, **Accessible name (`aria-label`)**, **Semantic list**
 

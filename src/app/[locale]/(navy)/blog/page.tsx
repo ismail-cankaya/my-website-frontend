@@ -12,7 +12,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t("metaTitle"),
     description: t("metaDescription"),
-    alternates: buildAlternates(locale, () => "/blog"),
+    alternates: {
+      ...buildAlternates(locale, () => "/blog"),
+      types: { "application/rss+xml": `/${locale}/rss.xml` },
+    },
   };
 }
 
