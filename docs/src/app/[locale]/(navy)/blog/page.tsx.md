@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("metaTitle"), description: t("metaDescription"), alternates: buildAlternates(locale, () => "/blog") };
 }
 ```
-Sekme başlığı ("Blog · Şirket Adı"), arama motoru açıklaması, `canonical` ve iki dilin `hreflang` bağlantıları.
+Sekme başlığı ("Blog · İsmail Çankaya"), arama motoru açıklaması, `canonical` ve iki dilin `hreflang` bağlantıları.
 
 ```tsx
 <PostsIntro type="blog" />

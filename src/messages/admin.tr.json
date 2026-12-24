@@ -11,7 +11,8 @@
     "news": "Haberler",
     "signOut": "Çıkış yap",
     "messages": "Mesajlar",
-    "unread": "okunmamış"
+    "unread": "okunmamış",
+    "profile": "Hakkımda"
   },
   "login": {
     "title": "Giriş yap",
@@ -311,5 +312,77 @@
     "deleteTitle": "Mesaj silinsin mi?",
     "deleteBody": "{name} adlı kişinin mesajı silinecek. Geri alınamaz.",
     "failed": "İşlem tamamlanamadı. Tekrar deneyin."
+  },
+  "profile": {
+    "title": "Hakkımda",
+    "liveHint": "Kaydettiğiniz değişiklik hemen sitede görünür. Boş alanlar gösterilmez.",
+    "saved": "Kaydedildi, sitede yayında.",
+    "required": "Bu alan gerekli.",
+    "notReady": "Kaydedilemedi. İşaretli alanları düzeltin.",
+    "general": "Genel",
+    "photo": "Fotoğraf",
+    "email": "E-posta",
+    "emailHint": "Sitede herkese açık gösterilir. Yalnızca formdan ulaşılsın isterseniz boş bırakın.",
+    "accounts": {
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "skills": "Yetkinlikler",
+    "skillGroup": "Grup {number}",
+    "skillTitle": {
+      "tr": "Grup adı (Türkçe)",
+      "en": "Grup adı (English)"
+    },
+    "skillItems": "Yetkinlikler",
+    "skillsFull": "Bir grupta en çok 30 yetkinlik olabilir.",
+    "addSkillGroup": "Grup ekle",
+    "removeSkillGroup": "Grubu sil",
+    "timeline": "Zaman çizelgesi",
+    "entry": "Kayıt {number}",
+    "addEntry": "Kayıt ekle",
+    "removeEntry": "Kaydı sil",
+    "kinds": {
+      "work": "Deneyim",
+      "education": "Eğitim",
+      "competition": "Yarışma",
+      "certificate": "Sertifika"
+    },
+    "entryFields": {
+      "kind": "Tür",
+      "startYear": "Başlangıç yılı",
+      "endYear": "Bitiş yılı",
+      "endYearHint": "Devam ediyorsa boş bırakın.",
+      "title": {
+        "tr": "Başlık (Türkçe)",
+        "en": "Başlık (English)"
+      },
+      "place": {
+        "tr": "Kurum (Türkçe)",
+        "en": "Kurum (English)"
+      },
+      "description": {
+        "tr": "Açıklama (Türkçe)",
+        "en": "Açıklama (English)"
+      },
+      "url": "Bağlantı (isteğe bağlı)"
+    },
+    "fields": {
+      "headline": "Unvan",
+      "location": "Konum",
+      "bio": "Tanıtım",
+      "photoAlt": "Fotoğrafın alternatif metni"
+    },
+    "hints": {
+      "headline": "Adınızın altında görünür: \"Yazılım geliştirici\" gibi.",
+      "location": "\"İstanbul, Türkiye\" gibi.",
+      "bio": "Paragrafları boş satırla ayırın."
+    },
+    "cv": "Özgeçmiş (PDF)",
+    "cvHint": "Her dilin kendi dosyası vardır. En çok 10 MB.",
+    "chooseCv": "PDF yükle",
+    "replaceCv": "PDF’i değiştir",
+    "removeCv": "PDF’i kaldır",
+    "openCv": "Yüklenen PDF’i aç"
   }
 }

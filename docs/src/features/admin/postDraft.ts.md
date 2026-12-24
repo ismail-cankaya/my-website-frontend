@@ -16,5 +16,8 @@ Her çağrı **yeni** nesneler üretir: iki yeni yazı aynı nesneyi paylaşmaz 
 ## Phase 7b: yüklenen görseller
 Yeni taslakta kapak görseli yok.
 
+## Phase 7d–7e: kişisel site
+Yeni yazının yazarı sitenin sahibi olarak gelir.
+
 ## Bağlantılı dosyalar
 - `types.ts` (`PostDraftContent`), `postBody.ts` (`emptyPostBody`), `components/NewPostButton.tsx`

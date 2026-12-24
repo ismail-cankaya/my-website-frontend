@@ -29,7 +29,7 @@ test.describe("contact form", () => {
     await fillValidMessage(page);
     await page.getByRole("button", { name: "Gönder" }).click();
 
-    await expect(page.getByRole("status")).toHaveText(/mesajınız bize ulaştı/);
+    await expect(page.getByRole("status")).toHaveText(/mesajınız bana ulaştı/);
     await expect(page.getByLabel("Adınız")).toHaveValue("");
   });
 
@@ -42,7 +42,7 @@ test.describe("contact form", () => {
       await fillValidMessage(page);
       await page.getByRole("button", { name: "Gönder" }).click();
 
-      await expect(page.getByRole("status")).toHaveText(/mesajınız bize ulaştı/);
+      await expect(page.getByRole("status")).toHaveText(/mesajınız bana ulaştı/);
     });
   });
 });
@@ -52,9 +52,8 @@ test.describe("about page", () => {
     await page.goto("/en/about");
 
     await expect(page.getByRole("heading", { level: 2 })).toHaveText([
-      "Our principles",
-      "How we work",
-      "Let's build something together.",
+      "My principles",
+      "Let’s build something together.",
     ]);
     // Checked through its address, not a click: the button sits at the very bottom, and a
     // click there races with smooth scrolling and the reveal animation (flaky test).

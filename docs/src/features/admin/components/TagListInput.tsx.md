@@ -17,6 +17,9 @@
 
 Phase 6a'da adı `TechnologiesInput`'tu ve metinleri kendisi çeviriyordu. 6b'de yazı etiketleri de aynı davranışı isteyince metinler ve sınırlar prop oldu; bileşen ne listesi olduğunu bilmez.
 
+## Phase 7d
+Virgülle ayrılmış birden çok ad birlikte yapıştırılabilir. Etiket satırının yeri baştan ayrılır: alandan çıkınca etiket eklenir ve sayfa kayarsa tıklanan düğme farenin altından kaçıyordu.
+
 ## Kullanılan kavramlar
 - **Controlled input**, **keyboard handling** (`onKeyDown`, `preventDefault`), **presentational component**.
 

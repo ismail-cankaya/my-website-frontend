@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 ```
-- `title`: kök layout'taki şablonla `Projeler · Şirket Adı` olur.
+- `title`: kök layout'taki şablonla `Projeler · İsmail Çankaya` olur.
 - `description`: arama sonuçlarında başlığın altında görünen metin.
 - `alternates`: canonical ve hreflang bağlantıları.
 

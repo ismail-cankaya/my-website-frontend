@@ -1,5 +1,6 @@
 import type { ProductMockVariant } from "@/components/ui/ProductMock";
 import type { PostBody, PostType } from "@/features/posts/types";
+import type { SocialName, TimelineKind } from "@/features/profile/types";
 import type { ProjectLinks } from "@/features/projects/types";
 import type { PageMeta } from "@/lib/api-client";
 import type { MetricFormat } from "@/lib/format/formatMetric";
@@ -202,3 +203,69 @@ export type AdminMessage = {
 };
 
 export type MessagesMeta = PageMeta & { unread: number };
+
+// ---------------------------------------------------------------------------
+// The profile (Phase 7e). Mirrors the backend: profile.content.schema.ts.
+// ---------------------------------------------------------------------------
+
+export const TIMELINE_KINDS: readonly TimelineKind[] = [
+  "work",
+  "education",
+  "competition",
+  "certificate",
+];
+
+type InEachLanguage<T> = Record<AppLocale, T>;
+
+export type ProfileSkillGroup = { title: InEachLanguage<string>; items: string[] };
+
+export type ProfileTimelineEntry = {
+  kind: TimelineKind;
+  // null only while the form is being filled in: the API asks for it.
+  startYear: number | null;
+  // null: still going on.
+  endYear: number | null;
+  url: string;
+  title: InEachLanguage<string>;
+  place: InEachLanguage<string>;
+  description: InEachLanguage<string>;
+};
+
+export type AdminProfileContent = {
+  photo: ContentImage | null;
+  email: string;
+  links: Record<SocialName, string>;
+  skills: ProfileSkillGroup[];
+  timeline: ProfileTimelineEntry[];
+  translations: InEachLanguage<{
+    headline: string;
+    location: string;
+    bio: string;
+    photoAlt: string;
+    // The id of an uploaded PDF.
+    cv: string | null;
+  }>;
+};
+
+export type AdminProfile = {
+  version: number;
+  content: AdminProfileContent;
+  updatedAt: string | null;
+};
+
+export const PROFILE_LIMITS = {
+  email: 200,
+  link: 500,
+  headline: 200,
+  location: 100,
+  bio: 5000,
+  photoAlt: 300,
+  skillGroups: 10,
+  skillsInGroup: 30,
+  skillTitle: 100,
+  skill: 50,
+  timeline: 50,
+  title: 200,
+  place: 200,
+  description: 2000,
+} as const;

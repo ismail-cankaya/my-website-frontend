@@ -22,6 +22,9 @@ visual: <ProductMock variant={step.visual} size="fill" />,
 ```
 Görsel sunucuda hazırlanıp istemci bileşeni `StickyStory`'ye **ReactNode** olarak geçirilir. Çizimin kodu tarayıcıya JavaScript olarak gitmez.
 
+## Phase 7d–7e: kişisel site
+Adımlar artık hayali bir ürünü değil, nasıl çalıştığımı anlatır.
+
 ## Kullanılan kavramlar
 - **Data-driven rendering, Template literals**
 - **Server Component → Client Component'e children/ReactNode geçirmek**

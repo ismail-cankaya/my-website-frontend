@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/Container";
 
 import styles from "./AboutStatement.module.css";
 
-// One large paragraph about what we value. Its words light up while scrolling.
+// One large paragraph about what I value. Its words light up while scrolling.
 export function AboutStatement() {
   const t = useTranslations("about");
 

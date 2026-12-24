@@ -19,6 +19,9 @@ Türe bakmadan en yeni üç yazı. Satırdaki "Blog / Haber" etiketi türü gös
 ```
 Kum panel: lacivert sayfada açık bir yüzey (Karar 005). Panelin içindeki her şey `panel-sand` sınıfı sayesinde koyu metin ve kobalt bağlantı rengine kendiliğinden döner.
 
+## Phase 7d–7e: kişisel site
+Yazı yoksa bölüm görünmez.
+
 ## Kullanılan kavramlar
 - **Async Server Component**, **Composition**, **Theme tokens (panel tonu)**
 

@@ -53,6 +53,9 @@ Sabitlenmiş kutu `data-pin` ile bulunur (CSS Modules sınıf adları derlemede 
 ## Phase 7c
 Rakamlar artık yayındaki içerikten sayılır; test son rakamın (örnek içerikteki blog yazısı sayısı) doğru yazıldığını denetler.
 
+## Phase 7d–7e: kişisel site
+Bölüm başlıkları kişisel metinlere göre güncellendi.
+
 ## Kullanılan kavramlar
 - **End-to-end (E2E) test**, **Web-first assertions** (Playwright koşul sağlanana kadar bekler)
 - **Polling assertion (`expect.poll`)**, **DOMMatrix**, **Regression test** (düzeltilen bir hatanın geri gelmesini yakalar)

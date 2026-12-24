@@ -32,6 +32,9 @@ Profil fotoğrafı gelene kadar (Phase 6) yazarın baş harfleri gösterilir. `t
 ```
 Yazar şirketin kendisiyse (haberler) alt satırdaki şirket adı tekrar edilmez.
 
+## Phase 7d–7e: kişisel site
+Yazar adının altındaki şirket adı kaldırıldı.
+
 ## Kullanılan kavramlar
 - **Semantic HTML: `<time>`**, **ICU message format**, **Locale-aware string işlemleri**, **Progressive enhancement (CSS animasyonu)**
 

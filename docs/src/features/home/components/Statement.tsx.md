@@ -30,6 +30,9 @@ tile: <ProjectTile project={project} />,
 ```
 Kutular sunucuda çizilip `FilmStrip`'e (istemci bileşeni) hazır olarak verilir. Proje verisi ve çeviriler tarayıcıya JavaScript olarak gönderilmez, yalnızca çizilmiş HTML gider.
 
+## Phase 7d–7e: kişisel site
+Proje yoksa bölüm görünmez; tek yıl varsa aralık yerine o yıl yazılır.
+
 ## Kullanılan kavramlar
 - **Separation of concerns:** İçerik burada, hareket `FilmStrip`'te.
 - **Server Component + Client Component birlikteliği:** Sunucu içeriği hazırlar, istemci yalnızca hareketi yönetir.

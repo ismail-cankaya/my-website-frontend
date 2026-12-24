@@ -7,12 +7,3 @@
   margin-top: var(--space-1);
   font-size: var(--text-lead);
 }
-
-.link {
-  color: var(--color-accent);
-}
-
-.link:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}

@@ -21,7 +21,7 @@ export const routing = defineRouting({
     "/blog/[slug]": "/blog/[slug]",
     "/news": { tr: "/haberler", en: "/news" },
     "/news/[slug]": { tr: "/haberler/[slug]", en: "/news/[slug]" },
-    "/about": { tr: "/hakkimizda", en: "/about" },
+    "/about": { tr: "/hakkimda", en: "/about" },
     "/contact": { tr: "/iletisim", en: "/contact" },
     "/privacy": { tr: "/gizlilik", en: "/privacy" },
     // Draft previews for signed-in admins (Phase 6): the same address in both languages.

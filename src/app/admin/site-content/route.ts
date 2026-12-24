@@ -3,9 +3,9 @@ import { revalidateTag } from "next/cache";
 import { getCurrentAdmin } from "@/features/admin/serverApi";
 import { CONTENT_TAGS, isContentKind, type ContentKind } from "@/lib/content-cache";
 
-// POST /admin/site-content  { "kind": "projects" | "posts" }
+// POST /admin/site-content  { "kind": "projects" | "posts" | "profile" }
 // After a change in the panel that the site shows (publish, unpublish, delete,
-// reorder), the site's cached content of that kind is dropped: the next visitor
+// reorder, saving the profile), the site's cached content of that kind is dropped: the next visitor
 // gets it fresh from the API.
 // A Route Handler, not a Server Action: there the revalidation would also re-render
 // the open editor page, and its form (key={version}) would start over.

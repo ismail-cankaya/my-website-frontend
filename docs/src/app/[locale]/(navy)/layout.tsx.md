@@ -15,6 +15,9 @@ export default function NavyLayout({ children }: { children: ReactNode }) {
 ```
 Layout yalnızca bir satır: çerçeve ve tema `PageShell`'de. Layout sayfalar arasında korunur; header, sayfa değişince yeniden oluşturulmaz (menü durumu ve kaydırma dinleyicisi korunur).
 
+## Phase 7d–7e: kişisel site
+`PageShell` yerine `SiteFrame` kullanılır.
+
 ## Kullanılan kavramlar
 - **Route Groups**, **Nested layouts**, **Convention over configuration**
 

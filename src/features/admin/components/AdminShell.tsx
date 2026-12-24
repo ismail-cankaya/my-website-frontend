@@ -17,6 +17,7 @@ const SECTIONS = [
   { key: "projects", href: "/admin/projects" },
   { key: "blog", href: "/admin/blog" },
   { key: "news", href: "/admin/news" },
+  { key: "profile", href: "/admin/profile" },
   { key: "messages", href: "/admin/messages" },
 ] as const;
 

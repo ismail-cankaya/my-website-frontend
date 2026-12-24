@@ -18,6 +18,9 @@ Her testten sonra render edilen bileşenleri DOM'dan kaldırır. Böylece bir te
 ## Phase 7b: yüklenen görseller
 jsdom metnin ekrandaki yerini ölçemez; yazı editörü tıklamadan sonra bunu sorar. Boş yanıt veren üç yedek eklendi. Önceden testler geçtiği hâlde `npm test` hata koduyla bitiyordu.
 
+## Phase 7d–7e: kişisel site
+`IntersectionObserver` için boş bir yedek eklendi: Motion ekrana girme animasyonlarında onu arar.
+
 ## Kullanılan kavramlar
 - **Test lifecycle hooks:** `beforeEach`, `afterEach` gibi testlerin öncesinde/sonrasında çalışan fonksiyonlar.
 - **Test isolation:** Her testin temiz bir ortamda başlaması.

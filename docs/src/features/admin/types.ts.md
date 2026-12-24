@@ -46,6 +46,9 @@ export type PostDraftContent = {
 ## Phase 7c
 `AdminMessage` ve `MessagesMeta` eklendi.
 
+## Phase 7d–7e: kişisel site
+Profil türleri ve sınırları eklendi.
+
 ## Kullanılan kavramlar
 - **Contract types** (sözleşme tipleri): iki uygulamanın konuştuğu verinin şekli.
 - **Intersection type** (`DraftState & { … }`): iki tipin alanlarını birleştirmek.

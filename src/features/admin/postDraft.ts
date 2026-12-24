@@ -1,3 +1,5 @@
+import { siteConfig } from "@/config/site";
+
 import { emptyPostBody } from "./postBody";
 import type { PostDraftContent, PostDraftTranslation, PostType } from "./types";
 
@@ -6,7 +8,7 @@ function emptyTranslation(): PostDraftTranslation {
     slug: "",
     title: "",
     excerpt: "",
-    author: "",
+    author: siteConfig.name,
     tags: [],
     imageAlt: "",
     body: emptyPostBody(),
@@ -14,7 +16,7 @@ function emptyTranslation(): PostDraftTranslation {
 }
 
 /**
- * A brand-new blog post or news item: every key is there, nothing is filled in.
+ * A brand-new blog post or news item: every key is there, only the author is filled in.
  * The type comes from the button ("Yeni blog yazısı" / "Yeni haber").
  */
 export function emptyPostContent(type: PostType): PostDraftContent {

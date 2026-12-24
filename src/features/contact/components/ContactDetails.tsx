@@ -1,36 +1,37 @@
-import { useLocale, useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 
-import { siteConfig } from "@/config/site";
-import { isAppLocale } from "@/lib/i18n/routing";
+import { getProfile } from "@/features/profile/api";
+import { ProfileLinks } from "@/features/profile/components/ProfileLinks";
+import { getSocialLinks } from "@/features/profile/profileView";
 
 import styles from "./ContactDetails.module.css";
 
-// Other ways to reach us, next to the form: email, city and how fast we reply.
-// Values come from the brand config, so they change in one place.
-export function ContactDetails() {
-  const t = useTranslations("contact.details");
-  const locale = useLocale();
-  const location = isAppLocale(locale) ? siteConfig.location[locale] : siteConfig.location.tr;
+// Other ways to reach me, next to the form: location, e-mail and accounts.
+// They come from the profile in the panel; what is not filled in is not shown.
+export async function ContactDetails() {
+  const t = await getTranslations("contact.details");
+  const profile = await getProfile(await getLocale());
+  const hasLinks = profile.email !== "" || getSocialLinks(profile).length > 0;
+
+  if (!profile.location && !hasLinks) return null;
 
   return (
     <section aria-label={t("label")}>
       <dl className={styles.details}>
-        <div>
-          <dt className="caption muted">{t("email")}</dt>
-          <dd>
-            <a href={`mailto:${siteConfig.email}`} className={styles.link}>
-              {siteConfig.email}
-            </a>
-          </dd>
-        </div>
-        <div>
-          <dt className="caption muted">{t("location")}</dt>
-          <dd>{location}</dd>
-        </div>
-        <div>
-          <dt className="caption muted">{t("response")}</dt>
-          <dd>{t("responseValue")}</dd>
-        </div>
+        {hasLinks && (
+          <div>
+            <dt className="caption muted">{t("links")}</dt>
+            <dd>
+              <ProfileLinks profile={profile} />
+            </dd>
+          </div>
+        )}
+        {profile.location && (
+          <div>
+            <dt className="caption muted">{t("location")}</dt>
+            <dd>{profile.location}</dd>
+          </div>
+        )}
       </dl>
     </section>
   );

@@ -9,7 +9,10 @@ Header'ın solunda durur. Ad `siteConfig.name`'den gelir. Logo SVG olarak geldi�
 ```tsx
 <Link href="/" className={styles.logo} aria-label={`${siteConfig.name}, ${homeLabel}`}>
 ```
-Ekran okuyucu bu bağlantıyı "Şirket Adı, Ana sayfa" diye okur. Kullanıcı bağlantının nereye gittiğini anlar. `homeLabel` dışarıdan gelir, çünkü metin dile göre değişir ("Home" / "Ana sayfa") ve metinler bileşene gömülmez.
+Ekran okuyucu bu bağlantıyı "İsmail Çankaya, Ana sayfa" diye okur. Kullanıcı bağlantının nereye gittiğini anlar. `homeLabel` dışarıdan gelir, çünkü metin dile göre değişir ("Home" / "Ana sayfa") ve metinler bileşene gömülmez.
+
+## Phase 7d–7e: kişisel site
+Logo, sahibinin adıdır.
 
 ## Kullanılan kavramlar
 - **Encapsulation**, **Accessible name (`aria-label`)**

@@ -21,6 +21,9 @@ Tek bir yazı varsa boş bir liste ve çizgi çizilmez. Satır başlıkları `h2
 
 Bileşen **async**'tir: veriyi kendisi ister (`getLocale`, `getPosts`). Sayfa dosyası yalnızca `<PostIndex type="blog" />` yazar.
 
+## Phase 7d–7e: kişisel site
+Yazı yoksa kısa bir cümle gösterilir.
+
 ## Kullanılan kavramlar
 - **Array destructuring, rest element**, **Async Server Component**, **Conditional rendering**
 

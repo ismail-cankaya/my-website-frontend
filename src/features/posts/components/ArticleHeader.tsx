@@ -5,14 +5,13 @@ import { LineReveal } from "@/components/motion/LineReveal";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Container } from "@/components/ui/Container";
 import { Tag } from "@/components/ui/Tag";
-import { siteConfig } from "@/config/site";
 import { formatDate } from "@/lib/format/formatDate";
 
 import { POST_LIST_PATHNAMES } from "../paths";
 import type { LocalizedPost } from "../types";
 import styles from "./ArticleHeader.module.css";
 
-// "Mühendislik Ekibi" -> "ME". Turkish rules for capitals (i -> İ) come from the locale.
+// "İsmail Çankaya" -> "İÇ". Turkish rules for capitals (i -> İ) come from the locale.
 function getInitials(name: string, locale: string): string {
   const words = name.split(/\s+/).filter(Boolean).slice(0, 2);
 
@@ -28,7 +27,6 @@ type ArticleHeaderProps = {
 export function ArticleHeader({ post }: ArticleHeaderProps) {
   const t = useTranslations("posts");
   const locale = useLocale();
-  const isCompanyAuthor = post.author === siteConfig.name;
 
   return (
     <header className={styles.header}>
@@ -51,10 +49,7 @@ export function ArticleHeader({ post }: ArticleHeaderProps) {
             <span className={styles.avatar} aria-hidden="true">
               {getInitials(post.author, locale)}
             </span>
-            <div>
-              <p className={styles.authorName}>{post.author}</p>
-              {!isCompanyAuthor && <p className="small muted">{siteConfig.name}</p>}
-            </div>
+            <p className={styles.authorName}>{post.author}</p>
           </div>
         </FadeIn>
       </Container>

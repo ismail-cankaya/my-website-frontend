@@ -18,6 +18,9 @@ Blog **listesi** ise tanıtım sayfası olduğu için `(navy)` grubundadır. Ayn
 return <PageShell theme="sand">{children}</PageShell>;
 ```
 
+## Phase 7d–7e: kişisel site
+`PageShell` yerine `SiteFrame` kullanılır.
+
 ## Bağlantılı dosyalar
 - `src/components/layout/PageShell.tsx`, `(navy)/layout.tsx`, `template.tsx`
 

@@ -42,6 +42,9 @@ const nextIndex = (currentIndex + 1) % projects.length;
 ```
 `%` (mod) işlemi sondan sonra başa döndürür.
 
+## Phase 7d–7e: kişisel site
+`getNextProject` tek proje varken `null` döner.
+
 ## Kullanılan kavramlar
 - **Facade Pattern**, **Cache Components** (`use cache`, `cacheLife`, `cacheTag`), **on-demand revalidation** (etiketle anında tazeleme), **stale-while-revalidate**.
 - **Null yerine istisna değil:** "Bulunamadı" beklenen bir durumdur, açıkça `null` döner.

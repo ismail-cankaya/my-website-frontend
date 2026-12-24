@@ -9,6 +9,9 @@
 ```
 Etiketler küçük ve soluk, değerler büyük: göz önce değeri görür. E-posta bir bağlantı olduğu için kobalt (Karar 002).
 
+## Phase 7d–7e: kişisel site
+Bağlantı stili `ProfileLinks`e taşındı.
+
 ## Kullanılan kavramlar
 - **Typographic hierarchy**, **Accent color kuralı**
 

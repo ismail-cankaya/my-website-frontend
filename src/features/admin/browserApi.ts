@@ -3,6 +3,8 @@ import type { ContentKind } from "@/lib/content-cache";
 
 import type {
   AdminPost,
+  AdminProfile,
+  AdminProfileContent,
   AdminProject,
   AdminUser,
   MediaItem,
@@ -117,6 +119,13 @@ export function deleteMessage(id: string): Promise<void> {
   return requestJson<void>(`${MESSAGES}/${id}`, { method: "DELETE" });
 }
 
+// The profile (Phase 7e): saved is live, there is no publish step.
+type SaveProfileInput = { version: number; content: AdminProfileContent };
+
+export function saveProfile(input: SaveProfileInput): Promise<AdminProfile> {
+  return put<AdminProfile>("/api/v1/admin/profile", input);
+}
+
 /** Uploads one picture or PDF. The body is the file itself, not a form. */
 export function uploadFile(file: File): Promise<MediaItem> {
   return requestJson<MediaItem>(`${MEDIA}?name=${encodeURIComponent(file.name)}`, {
@@ -127,7 +136,7 @@ export function uploadFile(file: File): Promise<MediaItem> {
 }
 
 /**
- * Asks the site to drop its cached projects or posts after a change it shows
+ * Asks the site to drop its cached projects, posts or profile after a change it shows
  * (src/app/admin/site-content/route.ts). The site's own address, not the API's.
  */
 export function refreshSiteContent(kind: ContentKind): Promise<void> {

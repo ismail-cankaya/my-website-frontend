@@ -53,6 +53,9 @@ HTML `hidden` özniteliği menüyü hem görsel olarak hem ekran okuyuculardan g
 ```
 Mobilde "İletişim" de menünün içine alınır. Spread (`...`) ile iki liste birleştirilir.
 
+## Phase 7d–7e: kişisel site
+"Haberler" yalnızca yayında haber varken menüdedir.
+
 ## Kullanılan kavramlar
 - **Client Component**, **Custom hook**, **Controlled state**
 - **ARIA (`aria-expanded`, `aria-controls`, `aria-current`)**, **Disclosure pattern**

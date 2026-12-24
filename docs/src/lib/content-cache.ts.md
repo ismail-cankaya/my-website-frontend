@@ -10,5 +10,8 @@ Etiket adı iki yerde geçer: önbelleğe alan (`features/projects/api.ts`, `fea
 ## Neden `lib/`?
 Hem site özellikleri (`features/projects`, `features/posts`) hem panel (`features/admin`) kullanır. Kural: bir özellik başka bir özelliğin iç dosyasını import etmez, ortak olan `lib/`'e konur (`architecture.md`).
 
+## Phase 7d–7e: kişisel site
+`profile` etiketi eklendi.
+
 ## Bağlantılı dosyalar
 - `src/features/projects/api.ts`, `src/features/posts/api.ts`, `src/app/admin/site-content/route.ts`, `src/features/admin/browserApi.ts`

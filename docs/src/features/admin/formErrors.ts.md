@@ -30,6 +30,9 @@ return path.startsWith("content.") ? path.slice("content.".length) : path;
 ```
 API yolu istek gövdesine göre yazabilir (`content.translations.en.title`); form yolları içeriğe göredir (`translations.en.title`).
 
+## Phase 7d–7e: kişisel site
+Yetkinlik listesindeki (`items`) hata bütün alanda gösterilir.
+
 ## Kullanılan kavramlar
 - **Error mapping**, **mesaj anahtarı / i18n ayrımı**, **type narrowing** (`instanceof ApiError`).
 

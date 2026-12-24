@@ -21,6 +21,9 @@ Panelde sitenin `@/lib/i18n/navigation`'ı **kullanılmaz**: o, adrese dil ekler
 ## Phase 7c
 "Mesajlar" bölümü ve okunmamış sayısı eklendi.
 
+## Phase 7d–7e: kişisel site
+"Hakkımda" bölümü eklendi.
+
 ## Kullanılan kavramlar
 - **Skip link** (erişilebilirlik), **`aria-current`**, **Client Component**.
 

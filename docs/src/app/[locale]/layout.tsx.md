@@ -23,7 +23,7 @@ export function generateStaticParams() {
 ```tsx
 title: { default: siteConfig.name, template: `%s · ${siteConfig.name}` },
 ```
-Alt sayfalar yalnızca kendi başlığını verir ("Projeler"); tarayıcı sekmesinde "Projeler · Şirket Adı" görünür. `%s` alt sayfanın başlığıyla değiştirilir.
+Alt sayfalar yalnızca kendi başlığını verir ("Projeler"); tarayıcı sekmesinde "Projeler · İsmail Çankaya" görünür. `%s` alt sayfanın başlığıyla değiştirilir.
 
 ```tsx
 const locale = await getRootLocale();

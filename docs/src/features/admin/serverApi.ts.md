@@ -25,6 +25,9 @@ return session ? { Cookie: `${SESSION_COOKIE}=${session}` } : undefined;
 ## Phase 7c
 `getAdminMessages` ve menü için `getUnreadMessageCount` eklendi.
 
+## Phase 7d–7e: kişisel site
+`getAdminProfile` eklendi.
+
 ## Kullanılan kavramlar
 - **Server Component:** sunucuda çalışan React bileşeni; veri çekebilir, çerez okuyabilir, tarayıcıya JavaScript göndermez.
 - **Dinamik render:** `cookies()` okuyan sayfa her istekte yeniden çizilir, önbelleğe alınmaz (her admin güncel taslağı görmeli).

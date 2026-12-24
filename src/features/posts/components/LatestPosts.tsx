@@ -15,6 +15,8 @@ export async function LatestPosts() {
   const t = await getTranslations("posts.latest");
   const posts = await getLatestPosts(locale);
 
+  if (posts.length === 0) return null;
+
   return (
     <section className={styles.section}>
       <Panel tone="sand">

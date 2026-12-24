@@ -14,7 +14,7 @@ Phase 3a'da adresler de dile göre değişir oldu (Karar B, `my-website-docs/pha
 | `/blog/[slug]` (Phase 3b) | `/tr/blog/monolitten-servislere-gecis` | `/en/blog/from-monolith-to-modules` |
 | `/news` | `/tr/haberler` | `/en/news` |
 | `/news/[slug]` (Phase 3b) | `/tr/haberler/saha-ekibi-yeni-surum` | `/en/news/field-crew-new-release` |
-| `/about` | `/tr/hakkimizda` | `/en/about` |
+| `/about` | `/tr/hakkimda` | `/en/about` |
 | `/contact` | `/tr/iletisim` | `/en/contact` |
 | `/preview/projects/[id]` | `/tr/preview/projects/…` | `/en/preview/projects/…` |
 | `/preview/posts/[id]` | `/tr/preview/posts/…` | `/en/preview/posts/…` |
@@ -55,6 +55,9 @@ Bu bir **type guard** (tip koruyucu). `true` dönerse TypeScript `value`'nun art
 ## Phase 7c
 `/privacy` adresi eklendi: `/tr/gizlilik`, `/en/privacy`.
 
+## Phase 7d–7e: kişisel site
+Türkçe hakkımda adresi `/hakkimda` oldu.
+
 ## Kullanılan kavramlar
 - **Single Source of Truth**
 - **Localized pathnames:** Aynı sayfanın her dilde kendi kelimeleriyle adreslenmesi. Arama motorlarında o dilde aranan kelimeyle eşleşir.
@@ -70,7 +73,7 @@ Bu bir **type guard** (tip koruyucu). `true` dönerse TypeScript `value`'nun art
 ## Dikkat
 - Yeni bir sayfa eklenince önce buraya iç adı ve iki dildeki adresi yazılır; yoksa `Link` o adresi kabul etmez.
 - Yeni dil eklenirse `messages/<dil>.json`, `siteConfig.location` ve buradaki her adresin yeni dil karşılığı eklenmelidir.
-- Türkçe adreslerde ASCII harf kullanılır (`hakkimizda`, `iletisim`): `ı`, `ş` gibi harfler adreste `%C4%B1` şeklinde kodlanıp okunmaz hale gelir.
+- Türkçe adreslerde ASCII harf kullanılır (`hakkimda`, `iletisim`): `ı`, `ş` gibi harfler adreste `%C4%B1` şeklinde kodlanıp okunmaz hale gelir.
 
 ## Önizleme adresi (Phase 6)
 `/preview/projects/[id]` ve `/preview/posts/[id]` (Phase 6b) giriş yapmış admin'lerin taslak önizlemesidir. İki dilde aynı yazılır (`id` dilden bağımsız). Sitenin dil ağacında durduğu için sitenin çevirileri, teması ve dil düğmesi önizlemede de çalışır; `proxy.ts` çerezi olmayanı giriş sayfasına gönderir.

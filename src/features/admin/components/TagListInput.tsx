@@ -32,11 +32,14 @@ export function TagListInput(props: TagListInputProps) {
   const [text, setText] = useState("");
   const isFull = value.length >= max;
 
+  // Pasted text may hold several names: "Go, Python".
   function add() {
-    const name = text.trim();
+    const items = [...value];
+    for (const name of text.split(",").map((part) => part.trim())) {
+      if (name && items.length < max && !hasItem(items, name)) items.push(name);
+    }
     setText("");
-    if (!name || isFull || hasItem(value, name)) return;
-    onChange([...value, name]);
+    if (items.length > value.length) onChange(items);
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
@@ -50,23 +53,22 @@ export function TagListInput(props: TagListInputProps) {
       <label htmlFor={inputId} className={styles.label}>
         {label}
       </label>
-      {value.length > 0 && (
-        <ul className={styles.tags}>
-          {value.map((name) => (
-            <li key={name} className={styles.tag}>
-              {name}
-              <button
-                type="button"
-                className={styles.remove}
-                aria-label={props.removeLabel(name)}
-                onClick={() => onChange(value.filter((item) => item !== name))}
-              >
-                ×
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+      {/* Always there: leaving the field adds a tag, and the button being clicked must not move away. */}
+      <ul className={styles.tags}>
+        {value.map((name) => (
+          <li key={name} className={styles.tag}>
+            {name}
+            <button
+              type="button"
+              className={styles.remove}
+              aria-label={props.removeLabel(name)}
+              onClick={() => onChange(value.filter((item) => item !== name))}
+            >
+              ×
+            </button>
+          </li>
+        ))}
+      </ul>
       <input
         id={inputId}
         className={styles.input}
