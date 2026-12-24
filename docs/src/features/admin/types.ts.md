@@ -43,6 +43,9 @@ export type PostDraftContent = {
 ## Phase 7b: yüklenen görseller
 `MediaItem`, yükleme sınırları ve dosya türleri eklendi; proje ve yazı taslaklarına `image`, `imageAlt`, projeye `links` geldi.
 
+## Phase 7c
+`AdminMessage` ve `MessagesMeta` eklendi.
+
 ## Kullanılan kavramlar
 - **Contract types** (sözleşme tipleri): iki uygulamanın konuştuğu verinin şekli.
 - **Intersection type** (`DraftState & { … }`): iki tipin alanlarını birleştirmek.

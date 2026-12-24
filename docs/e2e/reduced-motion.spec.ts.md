@@ -38,6 +38,9 @@ expect(misplaced, path).toBe(0);
 ```
 Sayfadaki **bütün** hareketli elementler tek seferde kontrol edilir: hiçbiri saydam ya da kaymış kalmamalı. Bu test Phase 3a'da bulunan bir hatayı korur: sunucunun yazdığı `opacity: 0` hareketi azaltan kullanıcılarda kalıyor ve içerik görünmüyordu (`src/components/motion/Reveal.tsx.md`). Phase 3b'de kontrol edilen sayfalara makale ve hakkımızda eklendi. Makaledeki okuma çizgisi bilerek `data-motion` taşımaz (`ReadingProgress.tsx.md`), bu yüzden bu kontrole girmez. Not: Playwright'ın `toBeVisible()` kontrolü `opacity: 0` olan elementi **görünür** sayar; bu yüzden hesaplanmış stil doğrudan okunur.
 
+## Phase 7c
+Rakamlar artık yayındaki içerikten sayılır; test son rakamın (örnek içerikteki blog yazısı sayısı) doğru yazıldığını denetler.
+
 ## Kullanılan kavramlar
 - **Regression test**, **Media feature emulation**, **Computed style**
 

@@ -44,6 +44,9 @@ Küçük yardımcılar (`post`, `put`) tekrarı önler: her fonksiyon tek satır
 ## Phase 7b: yüklenen görseller
 `uploadFile`: dosyayı gövde olarak `POST /admin/media?name=…` adresine yollar.
 
+## Phase 7c
+`markMessage` ve `deleteMessage` eklendi.
+
 ## Kullanılan kavramlar
 - **Same-origin istek**, **optimistic locking**, **Facade** (bileşenler API'nin ayrıntısını bilmez).
 

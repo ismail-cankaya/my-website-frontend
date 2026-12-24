@@ -13,5 +13,8 @@ Geniş ekranda telif solda, konum sağda durur. Dar ekranda `flex-wrap` ile alt 
 ```
 Renkler temadan gelir: lacivert sayfada koyu, kum sayfada açık bir çizgi.
 
+## Phase 7c
+`.link`: alt bilgi bağlantısı.
+
 ## Bağlantılı dosyalar
 - `SiteFooter.tsx`

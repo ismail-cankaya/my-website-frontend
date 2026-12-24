@@ -3,7 +3,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { AboutIntro } from "@/features/about/components/AboutIntro";
 import { AboutStatement } from "@/features/about/components/AboutStatement";
-import { AboutStats } from "@/features/about/components/AboutStats";
 import { HowWeWork } from "@/features/about/components/HowWeWork";
 import { Principles } from "@/features/about/components/Principles";
 import { ClosingCta } from "@/features/home/components/ClosingCta";
@@ -27,7 +26,6 @@ export default function AboutPage() {
       <AboutIntro />
       <AboutStatement />
       <Principles />
-      <AboutStats />
       <HowWeWork />
       <ClosingCta />
     </>

@@ -50,6 +50,9 @@ Sabitlenmiş kutu `data-pin` ile bulunur (CSS Modules sınıf adları derlemede 
 
 **Phase 3b:** Sayfanın aşağısındaki bağlantılara `clickWhenSettled` ile tıklanır (`helpers.ts`). Doğrudan `click()` yumuşak kaydırmayla yarışıyor ve test ara sıra kalıyordu.
 
+## Phase 7c
+Rakamlar artık yayındaki içerikten sayılır; test son rakamın (örnek içerikteki blog yazısı sayısı) doğru yazıldığını denetler.
+
 ## Kullanılan kavramlar
 - **End-to-end (E2E) test**, **Web-first assertions** (Playwright koşul sağlanana kadar bekler)
 - **Polling assertion (`expect.poll`)**, **DOMMatrix**, **Regression test** (düzeltilen bir hatanın geri gelmesini yakalar)

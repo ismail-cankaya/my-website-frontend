@@ -5,6 +5,7 @@ import {
   EMPTY_CONTACT_VALUES,
   isLikelySpam,
   readContactValues,
+  readLocale,
   type ContactFormState,
 } from "./formState";
 import { validateContactForm } from "./schema";
@@ -32,7 +33,8 @@ export async function submitContactForm(
     return { status: "error", values, errors: validation.errors };
   }
 
-  await deliverContactMessage(validation.data);
+  const result = await deliverContactMessage(validation.data, readLocale(formData));
 
-  return SUCCESS_STATE;
+  // What was typed stays in the form, so the visitor can try again.
+  return result === "sent" ? SUCCESS_STATE : { status: result, values, errors: {} };
 }

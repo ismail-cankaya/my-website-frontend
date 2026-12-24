@@ -1,3 +1,5 @@
+import { DEFAULT_LOCALE, isAppLocale, type AppLocale } from "@/lib/i18n/routing";
+
 import type { ContactErrors, ContactField } from "./schema";
 import { CONTACT_FIELDS } from "./schema";
 
@@ -6,7 +8,8 @@ import { CONTACT_FIELDS } from "./schema";
 export type ContactFormValues = Record<ContactField, string>;
 
 export type ContactFormState = {
-  status: "idle" | "success" | "error";
+  // error: some fields are wrong · tooMany, failed: the message could not be delivered.
+  status: "idle" | "success" | "error" | "tooMany" | "failed";
   // What the visitor typed, so the form can show it again after an error.
   values: ContactFormValues;
   errors: ContactErrors;
@@ -29,6 +32,9 @@ export const INITIAL_CONTACT_STATE: ContactFormState = {
 // if this one has a value, the message is quietly dropped.
 export const HONEYPOT_FIELD = "website";
 
+// A hidden field: the language of the page, so the answer can be in that language.
+export const LOCALE_FIELD = "locale";
+
 // FormData values can be missing or files; the form only needs text.
 function readText(formData: FormData, name: string): string {
   const value = formData.get(name);
@@ -48,4 +54,9 @@ export function readContactValues(formData: FormData): ContactFormValues {
 
 export function isLikelySpam(formData: FormData): boolean {
   return readText(formData, HONEYPOT_FIELD).trim() !== "";
+}
+
+export function readLocale(formData: FormData): AppLocale {
+  const locale = readText(formData, LOCALE_FIELD);
+  return isAppLocale(locale) ? locale : DEFAULT_LOCALE;
 }

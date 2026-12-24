@@ -39,6 +39,9 @@ Next.js **sunucusunun** API'ye gideceği adres. Tarayıcı bunu hiç kullanmaz; 
 ## Phase 7b: yüklenen görseller
 İstek kendi `Content-Type` başlığını verirse korunur: dosya yüklemede gövde JSON değil, dosyanın kendisidir.
 
+## Phase 7c
+`requestPage` ek bilgi taşıyan sayfaları da okur (`Meta` türü): gelen kutusu okunmamış sayısını da döndürür.
+
 ## Kullanılan kavramlar
 - **Wrapper / Facade:** karmaşık bir şeyi (fetch + yanıt okuma) tek, basit bir fonksiyonun arkasına saklamak.
 - **Custom error class:** hatanın türünü ve ek bilgisini taşıyan kendi sınıfımız.

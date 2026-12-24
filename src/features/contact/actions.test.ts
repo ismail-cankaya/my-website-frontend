@@ -4,7 +4,7 @@ import { submitContactForm } from "./actions";
 import { deliverContactMessage } from "./deliver";
 import { INITIAL_CONTACT_STATE } from "./formState";
 
-vi.mock("./deliver", () => ({ deliverContactMessage: vi.fn() }));
+vi.mock("./deliver", () => ({ deliverContactMessage: vi.fn(async () => "sent") }));
 
 function createFormData(fields: Record<string, string>): FormData {
   const formData = new FormData();
@@ -29,7 +29,7 @@ describe("submitContactForm", () => {
 
     expect(state.status).toBe("success");
     expect(state.values.name).toBe("");
-    expect(deliverContactMessage).toHaveBeenCalledWith(validFields);
+    expect(deliverContactMessage).toHaveBeenCalledWith(validFields, "tr");
   });
 
   it("keeps what was typed and returns the errors", async () => {
@@ -38,6 +38,13 @@ describe("submitContactForm", () => {
 
     expect(state).toEqual({ status: "error", values: fields, errors: { email: "emailInvalid" } });
     expect(deliverContactMessage).not.toHaveBeenCalled();
+  });
+
+  it("keeps the message when it could not be delivered", async () => {
+    vi.mocked(deliverContactMessage).mockResolvedValueOnce("failed");
+    const state = await submitContactForm(INITIAL_CONTACT_STATE, createFormData(validFields));
+
+    expect(state).toEqual({ status: "failed", values: validFields, errors: {} });
   });
 
   it("pretends success for bots but delivers nothing", async () => {

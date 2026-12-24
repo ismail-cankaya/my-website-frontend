@@ -40,6 +40,9 @@ Bal küpü ekran dışına taşınır, ekran okuyucudan gizlenir (`aria-hidden`)
 - Gönderim sürerken buton kapanır: çift tıklamayla iki mesaj gitmez.
 - `role="status"`: **canlı bölge** (live region). İçeriği değişince ekran okuyucu odağı taşımadan duyurur ("Teşekkürler, mesajınız bize ulaştı").
 
+## Phase 7c
+Teslim hatası iletileri, gizli dil alanı ve gizlilik sayfasına bağlantı eklendi.
+
 ## Kullanılan kavramlar
 - **`useActionState`**, **Server Actions + progressive enhancement**, **Controlled vs uncontrolled inputs (`defaultValue`)**
 - **ARIA live region (`role="status"`)**, **Honeypot**

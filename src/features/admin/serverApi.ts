@@ -4,12 +4,14 @@ import { ApiError, getApiUrl, requestJson, requestPage, type PageMeta } from "@/
 
 import { SESSION_COOKIE } from "./session";
 import type {
+  AdminMessage,
   AdminPost,
   AdminPostSummary,
   AdminProject,
   AdminProjectSummary,
   AdminUser,
   DraftStatus,
+  MessagesMeta,
   PostType,
 } from "./types";
 
@@ -89,4 +91,21 @@ export async function getAdminPost(id: string): Promise<AdminPost | null> {
     if (isStatus(error, 400, 404)) return null;
     throw error;
   }
+}
+
+type MessagesPage = { messages: AdminMessage[]; meta: MessagesMeta };
+
+/** One page of contact messages, newest first, with the unread count. */
+export async function getAdminMessages(page: number, pageSize = 20): Promise<MessagesPage> {
+  const url = `${getApiUrl()}/api/v1/admin/messages?page=${page}&pageSize=${pageSize}`;
+  const { data, meta } = await requestPage<AdminMessage, MessagesMeta>(url, {
+    headers: await sessionHeaders(),
+  });
+  return { messages: data, meta };
+}
+
+/** How many messages wait to be read: the number next to "Mesajlar" in the menu. */
+export async function getUnreadMessageCount(): Promise<number> {
+  const { meta } = await getAdminMessages(1, 1);
+  return meta.unread;
 }

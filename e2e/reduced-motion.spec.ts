@@ -17,8 +17,8 @@ test.describe("reduced motion", () => {
   test("numbers and highlighted words are shown in full right away", async ({ page }) => {
     await page.goto("/tr");
 
-    const stats = page.getByRole("region", { name: "Rakamlarla biz" });
-    await expect(stats.locator("[aria-hidden='true']").last()).toHaveText("%99,9");
+    const stats = page.getByRole("region", { name: "Rakamlarla" });
+    await expect(stats.locator("[aria-hidden='true']").last()).toHaveText("4");
 
     const statement = page.getByText("Karmaşık problemleri sade ürünlere");
     await expect(statement).toHaveCSS("opacity", "1");

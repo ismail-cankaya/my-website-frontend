@@ -1,13 +1,14 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useActionState } from "react";
 
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
+import { Link } from "@/lib/i18n/navigation";
 
 import { submitContactForm } from "../actions";
-import { HONEYPOT_FIELD, INITIAL_CONTACT_STATE } from "../formState";
+import { HONEYPOT_FIELD, INITIAL_CONTACT_STATE, LOCALE_FIELD } from "../formState";
 import type { ContactField } from "../schema";
 import styles from "./ContactForm.module.css";
 
@@ -16,6 +17,7 @@ import styles from "./ContactForm.module.css";
 // Without JavaScript the same form is sent as a normal POST and still works.
 export function ContactForm() {
   const t = useTranslations("contact");
+  const locale = useLocale();
   const [state, formAction, isPending] = useActionState(submitContactForm, INITIAL_CONTACT_STATE);
 
   // After a send, React empties the form. defaultValue puts back what was typed
@@ -52,6 +54,8 @@ export function ContactForm() {
         {...fieldProps("message")}
       />
 
+      <input type="hidden" name={LOCALE_FIELD} value={locale} />
+
       {/* Honeypot: hidden from people and screen readers, filled in by bots */}
       <div className={styles.honeypot} aria-hidden="true">
         <label>
@@ -68,8 +72,19 @@ export function ContactForm() {
         <p role="status" className={styles.status} data-status={state.status}>
           {state.status === "success" && t("form.success")}
           {state.status === "error" && t("form.error")}
+          {state.status === "tooMany" && t("form.tooMany")}
+          {state.status === "failed" && t("form.failed")}
         </p>
       </div>
+      <p className="small muted">
+        {t.rich("form.privacy", {
+          link: (text) => (
+            <Link href="/privacy" className={styles.privacyLink}>
+              {text}
+            </Link>
+          ),
+        })}
+      </p>
     </form>
   );
 }

@@ -9,7 +9,9 @@
     "projects": "Projeler",
     "blog": "Blog",
     "news": "Haberler",
-    "signOut": "Çıkış yap"
+    "signOut": "Çıkış yap",
+    "messages": "Mesajlar",
+    "unread": "okunmamış"
   },
   "login": {
     "title": "Giriş yap",
@@ -291,5 +293,23 @@
       "sessionExpired": "Oturumunuz sona erdi. Yeni sekmede giriş yapıp tekrar deneyin.",
       "generic": "Dosya yüklenemedi. Tekrar deneyin."
     }
+  },
+  "messages": {
+    "title": "Mesajlar",
+    "listLabel": "İletişim formundan gelen mesajlar, en yeni en üstte",
+    "unread": "{count, plural, =0 {Okunmamış mesaj yok} other {# okunmamış mesaj}}",
+    "empty": "Henüz mesaj yok.",
+    "unreadPrefix": "Okunmadı:",
+    "locales": {
+      "tr": "Türkçe sayfadan",
+      "en": "İngilizce sayfadan"
+    },
+    "reply": "E-postayla yanıtla",
+    "markRead": "Okundu işaretle",
+    "markUnread": "Okunmadı işaretle",
+    "delete": "Sil",
+    "deleteTitle": "Mesaj silinsin mi?",
+    "deleteBody": "{name} adlı kişinin mesajı silinecek. Geri alınamaz.",
+    "failed": "İşlem tamamlanamadı. Tekrar deneyin."
   }
 }

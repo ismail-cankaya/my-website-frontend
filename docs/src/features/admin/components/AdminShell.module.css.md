@@ -27,5 +27,8 @@ Dikey flex düzeninde `margin-top: auto` hesabı menünün en altına iter.
 
 Panel en dar 1024px'lik ekran (tablet yatay) için düşünüldü: 232px menüden sonra içerik için ~790px kalır.
 
+## Phase 7c
+`.badge`: okunmamış mesaj sayısı.
+
 ## Bağlantılı dosyalar
 - `AdminShell.tsx`

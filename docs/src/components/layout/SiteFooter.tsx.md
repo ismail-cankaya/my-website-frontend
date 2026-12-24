@@ -27,6 +27,9 @@ const location = isAppLocale(locale) ? siteConfig.location[locale] : siteConfig.
 ```
 `getLocale()` `string` döner; `isAppLocale` tip koruyucusu bunu `"tr" | "en"` tipine daraltır. Daralmadan sonra `siteConfig.location[locale]` güvenle okunur.
 
+## Phase 7c
+Gizlilik bağlantısı eklendi.
+
 ## Kullanılan kavramlar
 - **`"use cache"` directive**, **Cache lifetime**, **Deterministic rendering**
 - **Async Server Component**, **Type narrowing**
