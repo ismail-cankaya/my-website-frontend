@@ -55,7 +55,7 @@
     "texts": "Metinler",
     "year": "Yıl",
     "notANumber": "Bir sayı yazın.",
-    "visual": "Görsel",
+    "visual": "Çizim",
     "visualNone": "Seçilmedi",
     "visuals": {
       "dashboard": "Gösterge paneli",
@@ -100,25 +100,38 @@
       "role": "Rol",
       "problem": "Problem",
       "solution": "Çözüm",
-      "result": "Sonuç"
+      "result": "Sonuç",
+      "imageAlt": "Alternatif metin"
     },
     "slugHint": "Başlıktan önerilir. Elle değiştirirseniz öneri durur.",
     "type": "Tür",
-    "cover": "Kapak",
+    "cover": "Kapak çizimi",
     "postFields": {
       "title": "Başlık",
       "slug": "Adres",
       "excerpt": "Özet",
       "author": "Yazar",
       "tags": "Etiketler",
-      "body": "Gövde"
+      "body": "Gövde",
+      "imageAlt": "Alternatif metin"
     },
     "excerptHint": "Listelerde ve paylaşımlarda başlığın altında görünür.",
     "tagsHint": "Bir etiket yazıp Enter'a ya da virgüle basın.",
     "tagsFull": "En çok 10 etiket eklenebilir.",
     "removeTag": "{name} etiketini kaldır",
     "publishedAt": "Yayın tarihi",
-    "notPublishedYet": "Henüz yayınlanmadı"
+    "notPublishedYet": "Henüz yayınlanmadı",
+    "image": "Görsel",
+    "coverImage": "Kapak görseli",
+    "imageHint": "JPEG, PNG, WebP ya da AVIF, en çok 10 MB. Yüklenirse çizimin yerine gösterilir.",
+    "imageAltHint": "Görselde ne olduğunu kısaca yazın; ekran okuyucular bunu okur. Süs görseliyse boş bırakın.",
+    "links": "Bağlantılar",
+    "linksHint": "İsteğe bağlı. Boş olan bağlantı sitede gösterilmez.",
+    "linkFields": {
+      "repository": "Kaynak kod (GitHub)",
+      "live": "Canlı site",
+      "download": "İndirme"
+    }
   },
   "errors": {
     "required": "Yayınlamak için gerekli.",
@@ -262,7 +275,21 @@
     "figure": {
       "visual": "Çizim",
       "caption": "Alt yazı",
-      "remove": "Görseli kaldır"
+      "remove": "Görseli kaldır",
+      "alt": "Alternatif metin"
+    }
+  },
+  "upload": {
+    "chooseImage": "Görsel yükle",
+    "replaceImage": "Görseli değiştir",
+    "removeImage": "Görseli kaldır",
+    "current": "Yüklenen görsel",
+    "uploading": "Yükleniyor…",
+    "errors": {
+      "tooLarge": "Dosya 10 MB’tan büyük.",
+      "unreadable": "Bu dosya okunamadı. Desteklenen türde başka bir dosya deneyin.",
+      "sessionExpired": "Oturumunuz sona erdi. Yeni sekmede giriş yapıp tekrar deneyin.",
+      "generic": "Dosya yüklenemedi. Tekrar deneyin."
     }
   }
 }

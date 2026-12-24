@@ -9,5 +9,8 @@
 - Her alan değişikliği `onChange({ alan: değer })` olarak bildirir; hata yolu `translations.<dil>.<alan>`.
 - Kapsayıcının `lang` özelliği: İngilizce sekmede ekran okuyucu metni İngilizce okur.
 
+## Phase 7b: yüklenen görseller
+Her dilde kapak için "Alternatif metin" alanı eklendi.
+
 ## Bağlantılı dosyalar
 - `PostTranslationFields.module.css`, `TagListInput.tsx`, `../editor/PostBodyEditor.tsx`, `PostEditor.tsx`

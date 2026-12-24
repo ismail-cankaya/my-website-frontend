@@ -8,5 +8,8 @@ accent-color: var(--color-text);
 ```
 Onay kutusunun rengi temanın metin rengi (koyu lacivert): tarayıcının varsayılan mavisi yerine. Kobalt yalnızca buton ve bağlantılarda kalır.
 
+## Phase 7b: yüklenen görseller
+`.group`: bağlantı alanları, metriklerle aynı aralıkta dizilir.
+
 ## Bağlantılı dosyalar
 - `ProjectGeneralFields.tsx`

@@ -15,6 +15,9 @@ afterEach(() => {
 ```
 Her testten sonra render edilen bileşenleri DOM'dan kaldırır. Böylece bir testin bıraktığı buton, sonraki testin `getByRole("button")` sorgusunu bozmaz. Bu, **test izolasyonu** ilkesidir: testler birbirinden bağımsız olmalı ve hangi sırayla çalışırlarsa çalışsınlar aynı sonucu vermelidir.
 
+## Phase 7b: yüklenen görseller
+jsdom metnin ekrandaki yerini ölçemez; yazı editörü tıklamadan sonra bunu sorar. Boş yanıt veren üç yedek eklendi. Önceden testler geçtiği hâlde `npm test` hata koduyla bitiyordu.
+
 ## Kullanılan kavramlar
 - **Test lifecycle hooks:** `beforeEach`, `afterEach` gibi testlerin öncesinde/sonrasında çalışan fonksiyonlar.
 - **Test isolation:** Her testin temiz bir ortamda başlaması.

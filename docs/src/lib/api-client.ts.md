@@ -36,6 +36,9 @@ export function getApiUrl(): string {
 ```
 Next.js **sunucusunun** API'ye gideceği adres. Tarayıcı bunu hiç kullanmaz; o, sitenin kendi `/api/v1`'ine gider (`next.config.ts` → `rewrites`). Sondaki `/` atılır ki `…:4000//api/v1` gibi çift eğik çizgi oluşmasın.
 
+## Phase 7b: yüklenen görseller
+İstek kendi `Content-Type` başlığını verirse korunur: dosya yüklemede gövde JSON değil, dosyanın kendisidir.
+
 ## Kullanılan kavramlar
 - **Wrapper / Facade:** karmaşık bir şeyi (fetch + yanıt okuma) tek, basit bir fonksiyonun arkasına saklamak.
 - **Custom error class:** hatanın türünü ve ek bilgisini taşıyan kendi sınıfımız.

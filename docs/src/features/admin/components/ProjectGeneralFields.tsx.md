@@ -7,5 +7,8 @@ Her alan `onChange({ alan: değer })` ile yalnızca değişen kısmı bildirir; 
 
 Onay kutusunun açıklaması ("Ana sayfadaki projeler bölümünde gösterilir.") `aria-describedby` ile bağlıdır: ekran okuyucu adı kısa ("Öne çıkan proje") okur, açıklamayı ayrıca söyler.
 
+## Phase 7b: yüklenen görseller
+Görsel alanı ve bağlantı alanları eklendi.
+
 ## Bağlantılı dosyalar
 - `NumberField.tsx`, `VisualSelect.tsx`, `TagListInput.tsx`, `MetricsEditor.tsx`, `ProjectEditor.tsx`

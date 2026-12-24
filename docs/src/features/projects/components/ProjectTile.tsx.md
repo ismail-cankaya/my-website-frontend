@@ -16,6 +16,9 @@ next-intl'in `Link`'i adresi dile göre çevirir: Türkçede `/tr/projeler/gorev
 ```
 Gerçek ekran görüntüleri gelene kadar (Phase 6–7) CSS ile çizilmiş ekranlar kullanılır. `fill`, çizimin çerçevenin yüksekliğini doldurmasını sağlar.
 
+## Phase 7b: yüklenen görseller
+Yüklenen görsel varsa çizimin yerine o gösterilir. Başlık altında yazdığı için `alt` boştur.
+
 ## Kullanılan kavramlar
 - **Presentational component:** Veri alır, gösterir; durum (state) tutmaz.
 

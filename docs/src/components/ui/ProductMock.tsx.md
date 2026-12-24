@@ -33,6 +33,9 @@ Her tür kendi `case`'inde. TypeScript, `switch` bütün türleri kapsamazsa fon
 ```
 Çizim tamamen süstür; ekran okuyucudan gizlenir. Anlamı çevresindeki metin taşır.
 
+## Phase 7b: yüklenen görseller
+Çizimler artık görsel yüklenmemiş içeriklerin yedeğidir. Projeler ve yazılar `ContentVisual` üzerinden çizer.
+
 ## Kullanılan kavramlar
 - **Placeholder / skeleton graphics**
 - **Exhaustive switch, CSS custom properties from JS**

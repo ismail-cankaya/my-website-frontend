@@ -7,6 +7,9 @@
 - `""` seçeneği `null` demektir (taslakta çizim yok; yayınlamak için gerekli).
 - Önizleme `ProductMock size="small"`; çizim süs olduğu için ekran okuyucudan gizlidir.
 
+## Phase 7b: yüklenen görseller
+Etiketi "Çizim" oldu; seçilen çizim yalnızca görsel yüklenmemişse görünür.
+
 ## Bağlantılı dosyalar
 - `VisualSelect.module.css`, `src/components/ui/ProductMock.tsx`, `../types.ts` (`MOCK_VISUALS`)
 

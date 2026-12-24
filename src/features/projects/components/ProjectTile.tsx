@@ -1,4 +1,4 @@
-import { ProductMock } from "@/components/ui/ProductMock";
+import { ContentVisual } from "@/components/ui/ContentVisual";
 import { Link } from "@/lib/i18n/navigation";
 
 import type { LocalizedProject } from "../types";
@@ -17,7 +17,7 @@ export function ProjectTile({ project }: ProjectTileProps) {
       className={styles.tile}
     >
       <div className={styles.visual}>
-        <ProductMock variant={project.visual} size="fill" />
+        <ContentVisual image={project.image} drawing={project.visual} size="fill" />
       </div>
       <p className={styles.caption}>
         <span className={styles.title}>{project.title}</span> · {project.category}

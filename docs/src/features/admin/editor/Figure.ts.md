@@ -17,6 +17,9 @@ return commands.insertContentAt(position, figure);
 
 `addNodeView() { return ReactNodeViewRenderer(FigureView); }`: düğüm editörde React bileşeniyle çizilir; sitedeki çizimle (`ProductMock`) aynı görünür.
 
+## Phase 7b: yüklenen görseller
+`image` ve `alt` nitelikleri eklendi. Kopyala-yapıştırda kaybolmamaları için `data-image` ve `data-alt` olarak yazılır.
+
 ## Kullanılan kavramlar
 - **Atom node**, **node attributes**, **NodeView**, **resolved position** (`$from`).
 

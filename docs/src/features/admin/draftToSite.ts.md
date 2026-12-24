@@ -31,5 +31,8 @@
 ```
 **Conditional spread**: alan yalnızca değeri varsa eklenir. Sitenin tipi `decimals?: number` (isteğe bağlı) olduğu için `null` yerine alanın hiç olmaması gerekir.
 
+## Phase 7b: yüklenen görseller
+Önizleme görseli ve bağlantıları da taşır.
+
 ## Bağlantılı dosyalar
 - `src/features/projects/types.ts` (`LocalizedProject`), `src/features/posts/types.ts` (`LocalizedPost`), `src/app/[locale]/(navy)/preview/projects/[id]/page.tsx`, `src/app/[locale]/(sand)/preview/posts/[id]/page.tsx`, `draftToSite.test.ts`

@@ -32,6 +32,9 @@ Olmayan alan `undefined` değeriyle **yazılmaz**, hiç yazılmaz: içerik karş
 
 `readString(attrs, name)`: Tiptap'in `attrs` alanı her şeyi tutabilir; değer önce `unknown` olarak okunur, metinse kullanılır. `any` kullanılmaz.
 
+## Phase 7b: yüklenen görseller
+`toFigure`: `image` ve `alt` yalnızca yüklenen görsel varsa yazılır; API de öyle saklar.
+
 ## Kullanılan kavramlar
 - **Normalization** (normalleştirme), **anti-corruption layer** (dış kütüphanenin şeklini kendi sözleşmemize çeviren katman), **discriminated union**, **pure function**.
 

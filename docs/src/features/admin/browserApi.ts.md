@@ -41,6 +41,9 @@ Küçük yardımcılar (`post`, `put`) tekrarı önler: her fonksiyon tek satır
 ## Sitenin önbelleği (Phase 7a)
 `refreshSiteContent(kind)`: `POST /admin/site-content` (`kind`: `"projects"` ya da `"posts"`). API'ye değil, **sitenin kendi** Route Handler'ına gider (`src/app/admin/site-content/route.ts`): yayınlanan bir değişikliğin sitede hemen görünmesi için.
 
+## Phase 7b: yüklenen görseller
+`uploadFile`: dosyayı gövde olarak `POST /admin/media?name=…` adresine yollar.
+
 ## Kullanılan kavramlar
 - **Same-origin istek**, **optimistic locking**, **Facade** (bileşenler API'nin ayrıntısını bilmez).
 

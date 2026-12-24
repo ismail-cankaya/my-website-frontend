@@ -6,6 +6,7 @@ import { useId } from "react";
 import { formatDate } from "@/lib/format/formatDate";
 
 import { POST_TYPES, type PostDraftContent, type PostType } from "../types";
+import { ImageField } from "./ImageField";
 import styles from "./PostGeneralFields.module.css";
 import { VisualSelect } from "./VisualSelect";
 
@@ -13,7 +14,7 @@ type PostGeneralFieldsProps = {
   content: PostDraftContent;
   // "2026-12-04", or null if the post has never been published. Set by the API, not the form.
   publishedAt: string | null;
-  onChange: (changes: Partial<Pick<PostDraftContent, "type" | "cover">>) => void;
+  onChange: (changes: Partial<Pick<PostDraftContent, "type" | "cover" | "image">>) => void;
   errorFor?: (path: string) => string | undefined;
 };
 
@@ -22,7 +23,7 @@ function toPostType(value: string): PostType {
 }
 
 // The "Genel" panel of a post: what is the same in both languages
-// (blog post or news, the cover drawing) and, read only, the publication date.
+// (blog post or news, the cover) and, read only, the publication date.
 export function PostGeneralFields({
   content,
   publishedAt,
@@ -65,6 +66,12 @@ export function PostGeneralFields({
           error={errorFor?.("cover")}
         />
       </div>
+      <ImageField
+        label={t("form.coverImage")}
+        hint={t("form.imageHint")}
+        value={content.image}
+        onChange={(image) => onChange({ image })}
+      />
       <dl className={styles.facts}>
         <dt className={styles.label}>{t("form.publishedAt")}</dt>
         <dd className={styles.fact}>

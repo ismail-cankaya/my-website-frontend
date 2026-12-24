@@ -15,7 +15,7 @@ import {
 import styles from "./PostTranslationFields.module.css";
 import { TagListInput } from "./TagListInput";
 
-const TEXT_FIELDS: PostTextField[] = ["title", "slug", "excerpt", "author"];
+const TEXT_FIELDS: PostTextField[] = ["title", "slug", "excerpt", "author", "imageAlt"];
 
 type PostTranslationFieldsProps = {
   locale: AppLocale;
@@ -27,6 +27,7 @@ type PostTranslationFieldsProps = {
 function hintKey(field: PostTextField) {
   if (field === "slug") return "slugHint";
   if (field === "excerpt") return "excerptHint";
+  if (field === "imageAlt") return "imageAltHint";
   return null;
 }
 

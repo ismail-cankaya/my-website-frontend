@@ -14,6 +14,7 @@ const blankTranslation: ProjectDraftTranslation = {
   problem: "",
   solution: "",
   result: "",
+  imageAlt: "",
 };
 
 const content: ProjectDraftContent = {
@@ -21,6 +22,8 @@ const content: ProjectDraftContent = {
   technologies: ["Next.js"],
   isFeatured: false,
   visual: "dashboard",
+  image: null,
+  links: { repository: "", live: "", download: "" },
   translations: { tr: blankTranslation, en: blankTranslation },
   metrics: [],
 };

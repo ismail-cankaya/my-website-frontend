@@ -5,6 +5,9 @@
 ## Nasıl çalışır?
 Ana sayfanın vitrin bölümüyle aynı hareket dili: `PanelGrow` (panel %94 → %100) + `ScaleOnScroll` (ekran %86 → %100). Görsel projenin kendi çizim türüdür (`project.visual`).
 
+## Phase 7b: yüklenen görseller
+Yüklenen görsel varsa çizimin yerine o gösterilir.
+
 ## Kullanılan kavramlar
 - **Composition:** Üç küçük bileşen (PanelGrow, Panel, ScaleOnScroll) yeni bir görünüm oluşturur; yeni hareket kodu yazılmaz.
 

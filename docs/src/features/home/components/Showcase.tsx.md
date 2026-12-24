@@ -24,6 +24,9 @@ Dinamik sayfaya bağlantı **nesne** olarak verilir: iç ad + parametre. `Link` 
 ```
 Hareket (PanelGrow) ve görünüm (Panel) iç içe: **Composition**.
 
+## Phase 7b: yüklenen görseller
+Öne çıkan projenin yüklenen görseli, yoksa çizimi.
+
 ## Kullanılan kavramlar
 - **Async Server Component:** Veriyi sunucuda bekleyip hazır HTML üreten bileşen.
 - **Guard clause:** Beklenmeyen durumda (`!project`) erken çıkış.

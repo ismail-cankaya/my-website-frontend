@@ -1,5 +1,5 @@
 import { Container } from "@/components/ui/Container";
-import { ProductMock } from "@/components/ui/ProductMock";
+import { ContentVisual } from "@/components/ui/ContentVisual";
 
 import type { BlockNode, ListItemNode, ParagraphNode, PostBody } from "../types";
 import styles from "./ArticleBody.module.css";
@@ -73,7 +73,11 @@ function Block({ node }: { node: BlockNode }) {
     case "figure":
       return (
         <figure className={styles.figure}>
-          <ProductMock variant={node.attrs.visual} />
+          <ContentVisual
+            image={node.attrs.image}
+            alt={node.attrs.alt}
+            drawing={node.attrs.visual}
+          />
           <figcaption>{node.attrs.caption}</figcaption>
         </figure>
       );

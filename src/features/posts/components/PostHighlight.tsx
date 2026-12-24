@@ -1,7 +1,7 @@
 import { useLocale, useTranslations } from "next-intl";
 
 import { Panel } from "@/components/ui/Panel";
-import { ProductMock } from "@/components/ui/ProductMock";
+import { ContentVisual } from "@/components/ui/ContentVisual";
 import { formatDate } from "@/lib/format/formatDate";
 import { Link } from "@/lib/i18n/navigation";
 
@@ -36,7 +36,7 @@ export function PostHighlight({ post }: PostHighlightProps) {
             </span>
           </span>
         </div>
-        <ProductMock variant={post.cover} className={styles.visual} />
+        <ContentVisual image={post.image} drawing={post.cover} className={styles.visual} />
       </Link>
     </Panel>
   );

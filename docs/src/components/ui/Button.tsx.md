@@ -33,6 +33,9 @@ export function Button({ variant, size, className, type = "button", ...rest }: B
 - `type = "button"`: HTML'de bir form içindeki butonun varsayılan tipi `submit`'tir. Bu, "menüyü aç" butonuna basınca formun gönderilmesi gibi sürpriz hatalara yol açar. Varsayılanı güvenli tarafa çekiyoruz; formu gönderen buton `type="submit"` diye açıkça yazılır.
 - `...rest` (**rest/spread**): tanımlamadığımız bütün özellikler olduğu gibi `<button>`'a geçer.
 
+## Phase 7b: yüklenen görseller
+`ButtonAnchor` eklendi: site dışındaki adresler ve dosyalar için düğme görünümlü düz bağlantı.
+
 ## Kullanılan kavramlar
 - **Semantic HTML**, **Composition**, **Variant pattern**
 - **DRY**, **Rest/spread props**, **Safe defaults**

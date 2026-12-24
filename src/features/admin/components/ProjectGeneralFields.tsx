@@ -4,9 +4,11 @@ import { useTranslations } from "next-intl";
 import { useId } from "react";
 
 import { PROJECT_LIMITS, type ProjectDraftContent } from "../types";
+import { ImageField } from "./ImageField";
 import { MetricsEditor } from "./MetricsEditor";
 import { NumberField } from "./NumberField";
 import styles from "./ProjectGeneralFields.module.css";
+import { ProjectLinksFields } from "./ProjectLinksFields";
 import { TagListInput } from "./TagListInput";
 import { VisualSelect } from "./VisualSelect";
 
@@ -17,7 +19,7 @@ type ProjectGeneralFieldsProps = {
 };
 
 // The "Genel" panel: what is the same in both languages
-// (year, drawing, technologies, featured, metrics).
+// (year, picture, technologies, featured, links, metrics).
 export function ProjectGeneralFields({ content, onChange, errorFor }: ProjectGeneralFieldsProps) {
   const t = useTranslations("admin.form");
   const featuredHintId = useId();
@@ -40,6 +42,12 @@ export function ProjectGeneralFields({ content, onChange, errorFor }: ProjectGen
           error={errorFor?.("visual")}
         />
       </div>
+      <ImageField
+        label={t("image")}
+        hint={t("imageHint")}
+        value={content.image}
+        onChange={(image) => onChange({ image })}
+      />
       <TagListInput
         label={t("technologies")}
         value={content.technologies}
@@ -66,6 +74,11 @@ export function ProjectGeneralFields({ content, onChange, errorFor }: ProjectGen
           </p>
         </div>
       </div>
+      <ProjectLinksFields
+        links={content.links}
+        onChange={(links) => onChange({ links })}
+        errorFor={errorFor}
+      />
       <div className={styles.metrics}>
         <h3 className={styles.subheading}>{t("metrics")}</h3>
         <MetricsEditor

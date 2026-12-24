@@ -13,6 +13,9 @@
 ```
 `LineReveal` satır dizisi bekler; proje adı tek satır olduğu için tek elemanlı dizi verilir. Uzun adlar ekranda alt satıra kendiliğinden geçer, ama tek parça olarak açılır.
 
+## Phase 7b: yüklenen görseller
+Özetin altına `ProjectLinks` düğmeleri geldi.
+
 ## Kullanılan kavramlar
 - **CSS-only first-screen animation:** İlk ekranda JavaScript'e bağlı `Reveal` kullanılmaz, yoksa içerik JavaScript yüklenene kadar görünmez kalırdı.
 

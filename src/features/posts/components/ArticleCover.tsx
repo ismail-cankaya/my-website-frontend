@@ -1,6 +1,6 @@
 import { PanelGrow } from "@/components/motion/PanelGrow";
 import { Panel } from "@/components/ui/Panel";
-import { ProductMock } from "@/components/ui/ProductMock";
+import { ContentVisual } from "@/components/ui/ContentVisual";
 
 import type { PostSummary } from "../types";
 import styles from "./ArticleCover.module.css";
@@ -15,7 +15,12 @@ export function ArticleCover({ post }: ArticleCoverProps) {
   return (
     <PanelGrow className={styles.wrapper}>
       <Panel tone="navy" className={styles.panel}>
-        <ProductMock variant={post.cover} className={styles.mock} />
+        <ContentVisual
+          image={post.image}
+          alt={post.imageAlt}
+          drawing={post.cover}
+          className={styles.mock}
+        />
       </Panel>
     </PanelGrow>
   );

@@ -69,7 +69,10 @@ async function toApiError(response: Response): Promise<ApiError> {
 
 function buildInit(init: RequestInit): RequestInit {
   const headers = new Headers(init.headers);
-  if (init.body !== undefined) headers.set("Content-Type", "application/json");
+  // An uploaded file names its own type; everything else is JSON.
+  if (init.body !== undefined && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
+  }
 
   return { ...init, headers, cache: "no-store" };
 }
