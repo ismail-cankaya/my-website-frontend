@@ -27,6 +27,9 @@ export default function ProjectsPage() {
 ```
 Sayfa yalnızca iki bölümü dizer (**thin page**). Veriyi `ProjectList` kendisi ister.
 
+## Phase 8: SEO ve erişilebilirlik
+`buildPageMetadata` kullanılır: bağlantı önizlemesi eklendi.
+
 ## Kullanılan kavramlar
 - **Route groups `(navy)`**: Adrese girmeyen, yalnızca layout paylaştıran klasör.
 - **Metadata API**, **Thin pages**

@@ -1,9 +1,13 @@
-import type { Metadata } from "next";
-
 import { getPathname } from "./navigation";
-import { LOCALES, type AppLocale } from "./routing";
+import { DEFAULT_LOCALE, LOCALES, type AppLocale } from "./routing";
 
 type Href = Parameters<typeof getPathname>[0]["href"];
+
+type Alternates = {
+  canonical: string;
+  // "tr", "en" and "x-default".
+  languages: Record<string, string>;
+};
 
 // Builds the <link rel="canonical"> and <link rel="alternate" hreflang="..."> tags.
 // They tell search engines that /tr/projeler and /en/projects are the same page in two languages.
@@ -11,12 +15,15 @@ type Href = Parameters<typeof getPathname>[0]["href"];
 export function buildAlternates(
   currentLocale: AppLocale,
   hrefFor: (locale: AppLocale) => Href,
-): Metadata["alternates"] {
+): Alternates {
+  const addressIn = (locale: AppLocale) => getPathname({ locale, href: hrefFor(locale) });
   const languages: Record<string, string> = {};
 
   for (const locale of LOCALES) {
-    languages[locale] = getPathname({ locale, href: hrefFor(locale) });
+    languages[locale] = addressIn(locale);
   }
+  // For visitors whose language is neither of the two.
+  languages["x-default"] = addressIn(DEFAULT_LOCALE);
 
-  return { canonical: languages[currentLocale], languages };
+  return { canonical: addressIn(currentLocale), languages };
 }

@@ -12,6 +12,9 @@ Sayfanın kendisi statik olarak üretilir; form gönderildiğinde Server Action 
 ```
 Sayfa yalnızca iki bölümü sıraya koyar; form mantığı `features/contact/`'tadır.
 
+## Phase 8: SEO ve erişilebilirlik
+`buildPageMetadata` kullanılır: bağlantı önizlemesi eklendi.
+
 ## Kullanılan kavramlar
 - **Thin pages**, **Server Actions**, **Static rendering + dynamic action**
 

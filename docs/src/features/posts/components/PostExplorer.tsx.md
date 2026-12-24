@@ -7,7 +7,7 @@ Süzme yokken sunucunun çizdiği sayfa (`children`) aynen durur; arama başlay�
 
 ## Nasıl çalışır? (adım adım)
 1. Etiket adrestedir (`?tag=`), böylece yazılardan bağlantı verilebilir.
-2. Adres yalnızca tarayıcıda bilinir; o ana kadar `Suspense` süzgeçsiz sayfayı gösterir.
+2. Adres yalnızca tarayıcıda bilinir; o ana kadar `Suspense` süzgeçsiz sayfayı gösterir. Arama kutusu `Suspense` dışındadır: yeniden çizilseydi yazılan kaybolurdu.
 
 ## Kullanılan kavramlar
 - **Progressive enhancement:** Sayfa JavaScript olmadan da okunur.

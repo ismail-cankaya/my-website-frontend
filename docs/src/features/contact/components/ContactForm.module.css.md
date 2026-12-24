@@ -23,6 +23,9 @@ Alan ekranın çok dışına taşınır. `display: none` kullanılmaz: bazı bot
 ## Phase 7c
 Teslim hataları da hata renginde; `.privacyLink` eklendi.
 
+## Phase 8: SEO ve erişilebilirlik
+Cümle içindeki gizlilik bağlantısının altı çizilidir.
+
 ## Kullanılan kavramlar
 - **Visually hidden teknikleri**, **`:empty` seçicisi**, **Data attribute ile stil**
 

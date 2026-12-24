@@ -1,6 +1,6 @@
 # my-website-frontend
 
-Kurumsal sitenin web arayüzü. Next.js 16 (App Router) + TypeScript, iki dil (TR/EN).
+İsmail Çankaya'nın kişisel sitesinin web arayüzü. Next.js 16 (App Router) + TypeScript, iki dil (TR/EN).
 
 Proje kuralları: `CLAUDE.md` · Mimari: `my-website-docs/architecture.md` · Kod rehberleri: [`docs/`](docs/README.md)
 
@@ -36,10 +36,12 @@ Commit öncesi otomatik çalışanlar (Husky): değişen dosyalarda ESLint + Pre
 
 ## Site içeriği ve API
 
-Site projeleri, blog yazılarını ve haberleri backend'in herkese açık API'sinden okur (Phase 7a); veri `features/projects/api.ts` ve `features/posts/api.ts`'te, en çok bir saat önbellekte kalır.
+Site projeleri, blog yazılarını, haberleri ve profili backend'in herkese açık API'sinden okur (Phase 7a); veri `features/{projects,posts,profile}/api.ts`'te, en çok bir saat önbellekte kalır.
 
 - **Derleme ve çalıştırma API'ye ulaşabilmelidir:** `npm run build` sayfaları API'den hazırlar. Önce backend'i açın (`npm run dev`, backend reposunda), sonra derleyin. `npm run dev` de içeriği API'den okur.
 - Panelde yayınlanan, kaldırılan, silinen ya da sırası değişen içerik sitede hemen görünür: panel sitenin önbelleğini boşaltır (`src/app/admin/site-content/route.ts`).
+- Canlı derlemeden önce `NEXT_PUBLIC_SITE_URL` sitenin gerçek adresi olmalı: site haritası, RSS ve paylaşım kartları onu kullanır.
+- Kişisel bilgiler (unvan, tanıtım, fotoğraf, CV, zaman çizelgesi, hesaplar) panelde **Hakkımda** bölümünden girilir.
 - Henüz yayında içerik yoksa site yine derlenir (detay sayfaları ilk ziyarette oluşur).
 
 ## Admin paneli

@@ -34,11 +34,11 @@ describe("LanguageSwitcher", () => {
   it("links to the same page in every language", () => {
     render(<LanguageSwitcher />);
 
-    expect(screen.getByRole("link", { name: "Türkçe" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "TR, Türkçe" })).toHaveAttribute(
       "href",
       "/tr/projects/gorev-takibi",
     );
-    expect(screen.getByRole("link", { name: "English" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "EN, English" })).toHaveAttribute(
       "href",
       "/en/projects/gorev-takibi",
     );
@@ -47,8 +47,11 @@ describe("LanguageSwitcher", () => {
   it("marks only the current language", () => {
     render(<LanguageSwitcher />);
 
-    expect(screen.getByRole("link", { name: "Türkçe" })).toHaveAttribute("aria-current", "true");
-    expect(screen.getByRole("link", { name: "English" })).not.toHaveAttribute("aria-current");
+    expect(screen.getByRole("link", { name: "TR, Türkçe" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    expect(screen.getByRole("link", { name: "EN, English" })).not.toHaveAttribute("aria-current");
   });
 
   it("is labelled for screen readers", () => {

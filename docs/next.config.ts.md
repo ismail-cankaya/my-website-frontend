@@ -33,6 +33,9 @@ export default withNextIntl(nextConfig);
 ```
 Bu, **Decorator / Higher-Order Function** fikridir: bir fonksiyon, ayar nesnesini alır ve üzerine kendi ayarlarını ekleyip geri verir.
 
+## Phase 8: SEO ve erişilebilirlik
+Güvenlik başlıkları eklendi, `X-Powered-By` kapatıldı.
+
 ## Kullanılan kavramlar
 - **Cache Components / Partial Prerendering (PPR):** Bir sayfanın statik ve dinamik parçalarını ayırıp statik kısmı önceden üretme.
 - **Plugin (eklenti):** Bir aracın davranışını, aracın koduna dokunmadan genişletmek.

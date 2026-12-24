@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
+import { SECURITY_HEADERS } from "./src/config/securityHeaders";
 import { getApiUrl } from "./src/lib/api-client";
 
 // Points next-intl to our request config (kept under lib/i18n by our architecture rules).
@@ -16,6 +17,12 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.56.1"],
   // The browser calls the API at the site's own address (/api/v1/...); the
   // Next.js server forwards it to Express (Phase 6, same-origin). Read at build time.
+  // Do not tell visitors which framework and version the site runs on.
+  poweredByHeader: false,
+  async headers() {
+    // Every page; the API answers under /api with its own headers.
+    return [{ source: "/((?!api/).*)", headers: SECURITY_HEADERS }];
+  },
   async rewrites() {
     return [{ source: "/api/v1/:path*", destination: `${getApiUrl()}/api/v1/:path*` }];
   },

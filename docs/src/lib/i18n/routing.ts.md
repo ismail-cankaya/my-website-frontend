@@ -58,6 +58,9 @@ Bu bir **type guard** (tip koruyucu). `true` dönerse TypeScript `value`'nun art
 ## Phase 7d–7e: kişisel site
 Türkçe hakkımda adresi `/hakkimda` oldu.
 
+## Phase 8: SEO ve erişilebilirlik
+`alternateLinks` kapatıldı: proxy, projelerin dile göre değişen adreslerini bilmediği için arama motorlarına yanlış bağlantı gönderiyordu.
+
 ## Kullanılan kavramlar
 - **Single Source of Truth**
 - **Localized pathnames:** Aynı sayfanın her dilde kendi kelimeleriyle adreslenmesi. Arama motorlarında o dilde aranan kelimeyle eşleşir.

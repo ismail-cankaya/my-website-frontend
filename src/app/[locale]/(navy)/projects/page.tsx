@@ -3,17 +3,18 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { ProjectList } from "@/features/projects/components/ProjectList";
 import { ProjectsIntro } from "@/features/projects/components/ProjectsIntro";
-import { buildAlternates } from "@/lib/i18n/alternates";
+import { buildPageMetadata } from "@/lib/seo/pageMetadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const t = await getTranslations("projects");
 
-  return {
+  return buildPageMetadata({
+    locale,
     title: t("metaTitle"),
     description: t("metaDescription"),
-    alternates: buildAlternates(locale, () => "/projects"),
-  };
+    hrefFor: () => "/projects",
+  });
 }
 
 // /tr/projeler and /en/projects

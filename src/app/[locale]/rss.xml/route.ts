@@ -4,6 +4,7 @@ import { getPostHref } from "@/features/posts/paths";
 import { buildRss } from "@/features/posts/rss";
 import { getPathname } from "@/lib/i18n/navigation";
 import { isAppLocale, LOCALES, type AppLocale } from "@/lib/i18n/routing";
+import { absoluteUrl } from "@/lib/seo/absoluteUrl";
 import en from "@/messages/en.json";
 import tr from "@/messages/tr.json";
 
@@ -13,10 +14,6 @@ export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
 
-function toFullAddress(path: string): string {
-  return new URL(path, siteConfig.url).toString();
-}
-
 async function buildFeed(locale: AppLocale): Promise<string> {
   const posts = await getPosts(locale, "blog");
 
@@ -24,11 +21,11 @@ async function buildFeed(locale: AppLocale): Promise<string> {
     title: siteConfig.name,
     description: MESSAGES[locale].posts.blog.metaDescription,
     locale,
-    link: toFullAddress(getPathname({ locale, href: "/blog" })),
-    feedLink: toFullAddress(`/${locale}/rss.xml`),
+    link: absoluteUrl(getPathname({ locale, href: "/blog" })),
+    feedLink: absoluteUrl(`/${locale}/rss.xml`),
     items: posts.map((post) => ({
       title: post.title,
-      link: toFullAddress(getPathname({ locale, href: getPostHref(post.type, post.slug) })),
+      link: absoluteUrl(getPathname({ locale, href: getPostHref(post.type, post.slug) })),
       description: post.excerpt,
       publishedAt: post.publishedAt,
       tags: post.tags,

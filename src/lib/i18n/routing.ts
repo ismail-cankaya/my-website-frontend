@@ -13,6 +13,9 @@ export const routing = defineRouting({
   locales: LOCALES,
   defaultLocale: DEFAULT_LOCALE,
   localePrefix: "always",
+  // The pages name their other languages themselves (alternates.ts). The proxy
+  // cannot: it does not know that a project has another slug in each language.
+  alternateLinks: false,
   pathnames: {
     "/": "/",
     "/projects": { tr: "/projeler", en: "/projects" },

@@ -40,12 +40,17 @@
   justify-content: center;
   gap: var(--space-4);
   min-height: 80vh;
-  transition: opacity var(--duration-slow) var(--ease-out);
 }
 
-/* Only once JavaScript runs: steps that are not active are dimmed */
-.story[data-enhanced] .step:not([data-active]) {
-  opacity: 0.25;
+.step > * {
+  transition: color var(--duration-slow) var(--ease-out);
+}
+
+/* Only once JavaScript runs: the active step stands out. The others turn to the
+   muted text color, not to a low opacity: they must stay readable. */
+.story[data-enhanced] .step:not([data-active]),
+.story[data-enhanced] .step:not([data-active]) > * {
+  color: var(--color-text-muted);
 }
 
 /* Phones: sticking would cover the text, so the visual sits above the steps */
@@ -65,9 +70,5 @@
   .step {
     min-height: auto;
     padding-block: var(--space-6);
-  }
-
-  .story[data-enhanced] .step:not([data-active]) {
-    opacity: 1;
   }
 }

@@ -37,6 +37,9 @@ API slug'ı her dilde ve her türde tanır; yazı bu sayfanın dilinde, kendi t�
 ## Phase 7g: arama, etiketler, RSS
 Etiketlere yazı türü verilir.
 
+## Phase 8: SEO ve erişilebilirlik
+`ArticleJsonLd` eklendi.
+
 ## Kullanılan kavramlar
 - **Async Server Component**, **Control flow by throwing (redirect/notFound)**, **Semantic HTML: `<article>`**, **DRY**
 
