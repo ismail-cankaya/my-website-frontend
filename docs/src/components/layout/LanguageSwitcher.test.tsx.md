@@ -24,6 +24,9 @@ expect(screen.getByRole("link", { name: "English" })).toHaveAttribute("href", "/
 ```
 Bağlantı erişilebilir adıyla bulunur (`aria-label="English"`). `aria-label` kaybolursa test kırılır.
 
+## Phase 8: SEO ve erişilebilirlik
+Yeni adlar beklenir.
+
 ## Kullanılan kavramlar
 - **Mocking**, **Test fixture**, **Accessible name queries**
 - **Test piramidi:** Birim test bileşenin kendi sorumluluğunu, uçtan uca test bütün zinciri doğrular.

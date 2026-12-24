@@ -12,6 +12,9 @@ Klasör adı İngilizcedir (`news`, iç ad); ziyaretçinin gördüğü Türkçe 
 ```
 Blog sayfasıyla aynı bileşenler; yalnızca tür farklı. Metadata `posts.news` çevirilerinden ve `"/news"` iç adından üretilir.
 
+## Phase 8: SEO ve erişilebilirlik
+`buildPageMetadata` kullanılır: bağlantı önizlemesi eklendi.
+
 ## Kullanılan kavramlar
 - **Localized pathnames**, **Thin pages**, **Metadata API**
 

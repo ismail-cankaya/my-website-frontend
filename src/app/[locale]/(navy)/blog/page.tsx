@@ -3,17 +3,23 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { PostIndex } from "@/features/posts/components/PostIndex";
 import { PostsIntro } from "@/features/posts/components/PostsIntro";
-import { buildAlternates } from "@/lib/i18n/alternates";
+import { buildPageMetadata } from "@/lib/seo/pageMetadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const t = await getTranslations("posts.blog");
 
-  return {
+  const metadata = buildPageMetadata({
+    locale,
     title: t("metaTitle"),
     description: t("metaDescription"),
+    hrefFor: () => "/blog",
+  });
+
+  return {
+    ...metadata,
     alternates: {
-      ...buildAlternates(locale, () => "/blog"),
+      ...metadata.alternates,
       types: { "application/rss+xml": `/${locale}/rss.xml` },
     },
   };

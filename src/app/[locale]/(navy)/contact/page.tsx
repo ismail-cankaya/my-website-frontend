@@ -3,17 +3,18 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { ContactIntro } from "@/features/contact/components/ContactIntro";
 import { ContactSection } from "@/features/contact/components/ContactSection";
-import { buildAlternates } from "@/lib/i18n/alternates";
+import { buildPageMetadata } from "@/lib/seo/pageMetadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const t = await getTranslations("contact");
 
-  return {
+  return buildPageMetadata({
+    locale,
     title: t("metaTitle"),
     description: t("metaDescription"),
-    alternates: buildAlternates(locale, () => "/contact"),
-  };
+    hrefFor: () => "/contact",
+  });
 }
 
 // /tr/iletisim and /en/contact

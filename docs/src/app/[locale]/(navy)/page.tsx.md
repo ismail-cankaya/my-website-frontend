@@ -35,6 +35,9 @@ return (
 ```
 **Fragment (`<>...</>`):** Birden çok bölümü fazladan bir `div` üretmeden döndürür.
 
+## Phase 8: SEO ve erişilebilirlik
+`buildPageMetadata` kullanılır: bağlantı önizlemesi eklendi.
+
 ## Kullanılan kavramlar
 - **Thin pages**, **Composition**, **Metadata API**, **Fragment**
 

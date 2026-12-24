@@ -48,6 +48,9 @@ hreflang bağlantılarında her dil **kendi** slug'ını kullanır; arama motoru
 ## Phase 7d–7e: kişisel site
 Tek proje varken "Sonraki proje" gösterilmez.
 
+## Phase 8: SEO ve erişilebilirlik
+`buildPageMetadata` kullanılır: bağlantı önizlemesi eklendi.
+
 ## Kullanılan kavramlar
 - **Dynamic routes, generateStaticParams, Static Site Generation (SSG)**
 - **Cache Components / Partial Prerendering, Streaming, HTTP status codes**

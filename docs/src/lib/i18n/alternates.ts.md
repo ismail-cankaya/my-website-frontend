@@ -32,6 +32,9 @@ type Href = Parameters<typeof getPathname>[0]["href"];
 ```
 Tipi elle yazmak yerine `getPathname`'in kabul ettiği `href` tipinden türetir. next-intl güncellenince tip kendiliğinden uyumlu kalır.
 
+## Phase 8: SEO ve erişilebilirlik
+`x-default` eklendi: dili ne Türkçe ne İngilizce olan ziyaretçi için.
+
 ## Kullanılan kavramlar
 - **SEO: canonical ve hreflang**
 - **Higher-order function / callback**

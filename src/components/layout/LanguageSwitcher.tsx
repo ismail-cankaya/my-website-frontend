@@ -38,7 +38,8 @@ export function LanguageSwitcher() {
             locale={locale}
             lang={locale}
             hrefLang={locale}
-            aria-label={t(locale)}
+            // Starts with the visible letters, so voice control finds it by them.
+            aria-label={`${locale.toUpperCase()}, ${t(locale)}`}
             aria-current={isCurrent ? "true" : undefined}
             className={isCurrent ? `${styles.option} ${styles.current}` : styles.option}
           >

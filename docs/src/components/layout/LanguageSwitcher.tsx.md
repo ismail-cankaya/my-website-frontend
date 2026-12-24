@@ -32,6 +32,9 @@ aria-current={isCurrent ? "true" : undefined}
 - `aria-label`: "TR" kısaltması yerine "Türkçe" okunur.
 - `aria-current`: hangi dilin seçili olduğunu bildirir; CSS de seçili dili bununla vurgular.
 
+## Phase 8: SEO ve erişilebilirlik
+Erişilebilir ad görünen harflerle başlar ("TR, Türkçe").
+
 ## Kullanılan kavramlar
 - **Client Component**, **i18n**, **Localized pathnames**
 - **Type assertion** (ve neden az kullanılmalı)

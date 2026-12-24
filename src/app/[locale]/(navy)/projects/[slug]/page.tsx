@@ -8,8 +8,8 @@ import { ProjectHeader } from "@/features/projects/components/ProjectHeader";
 import { ProjectResults } from "@/features/projects/components/ProjectResults";
 import { ProjectStory } from "@/features/projects/components/ProjectStory";
 import { ProjectVisual } from "@/features/projects/components/ProjectVisual";
-import { buildAlternates } from "@/lib/i18n/alternates";
 import { redirect } from "@/lib/i18n/navigation";
+import { buildPageMetadata } from "@/lib/seo/pageMetadata";
 import { toSlugParams } from "@/lib/static-params";
 
 type ProjectPageProps = PageProps<"/[locale]/projects/[slug]">;
@@ -34,14 +34,16 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 
   if (!project) return {};
 
-  return {
+  return buildPageMetadata({
+    locale,
     title: project.title,
     description: project.summary,
-    alternates: buildAlternates(locale, (language) => ({
+    image: project.image,
+    hrefFor: (language) => ({
       pathname: "/projects/[slug]",
       params: { slug: project.slugs[language] },
-    })),
-  };
+    }),
+  });
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {

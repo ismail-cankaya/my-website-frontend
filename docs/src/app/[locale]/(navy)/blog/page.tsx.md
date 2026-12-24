@@ -23,6 +23,9 @@ Haber sayfası aynı bileşenleri `type="news"` ile çizer.
 ## Phase 7g: arama, etiketler, RSS
 Tarayıcılar beslemeyi `<head>` içindeki bağlantıdan bulur.
 
+## Phase 8: SEO ve erişilebilirlik
+`buildPageMetadata` kullanılır: bağlantı önizlemesi eklendi.
+
 ## Kullanılan kavramlar
 - **Thin pages**, **Metadata API**, **Route groups**
 

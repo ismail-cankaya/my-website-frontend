@@ -14,6 +14,9 @@ Kapanış çağrısı ana sayfadakiyle aynıdır ("Birlikte bir şey yapalım" �
 ## Phase 7d–7e: kişisel site
 Sayfa profilden beslenir: tanıtım, yetkinlikler, zaman çizelgesi. `AboutIntro` ve `HowWeWork` kaldırıldı.
 
+## Phase 8: SEO ve erişilebilirlik
+`buildPageMetadata` kullanılır: bağlantı önizlemesi eklendi.
+
 ## Kullanılan kavramlar
 - **Thin pages**, **Page-level composition**, **Metadata API**
 

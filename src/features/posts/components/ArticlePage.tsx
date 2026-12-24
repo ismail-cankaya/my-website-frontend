@@ -10,6 +10,7 @@ import type { PostType } from "../types";
 import { ArticleBody } from "./ArticleBody";
 import { ArticleCover } from "./ArticleCover";
 import { ArticleHeader } from "./ArticleHeader";
+import { ArticleJsonLd } from "./ArticleJsonLd";
 import { ArticleTags } from "./ArticleTags";
 import { RelatedPosts } from "./RelatedPosts";
 
@@ -36,6 +37,7 @@ export async function ArticlePage({ type, slug }: ArticlePageProps) {
 
   return (
     <>
+      <ArticleJsonLd post={post} />
       <ReadingProgress />
       <article>
         <ArticleHeader post={post} />

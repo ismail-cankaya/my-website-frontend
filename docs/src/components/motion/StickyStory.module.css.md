@@ -24,6 +24,9 @@ Soluklaşma yalnızca JavaScript çalışıyorsa (`data-enhanced`) uygulanır.
 ```
 Telefonda sabitleme kapanır, görsel adımların üstünde durur ve adımlar soluklaşmaz.
 
+## Phase 8: SEO ve erişilebilirlik
+Etkin olmayan adımlar soluklaştırılmaz, soluk metin rengini alır; kontrast yeterli kalır.
+
 ## Kullanılan kavramlar
 - **position: sticky / absolute, CSS Grid, attribute selectors, media queries**
 

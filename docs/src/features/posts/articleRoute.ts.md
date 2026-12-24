@@ -18,6 +18,9 @@ alternates: buildAlternates(locale, (language) => getPostHref(post.type, post.sl
 ```
 `canonical` ve `hreflang` bağlantıları her dilin **kendi slug'ını** gösterir: `/tr/blog/monolitten-...` ↔ `/en/blog/from-monolith-...`. Adres yazının gerçek adresi değilse (başka dil ya da tür; sayfa zaten yönlendirir) meta bilgisi boş döner.
 
+## Phase 8: SEO ve erişilebilirlik
+`buildPageMetadata` kullanılır.
+
 ## Kullanılan kavramlar
 - **generateStaticParams**, **Metadata API**, **hreflang / canonical**, **DRY**
 

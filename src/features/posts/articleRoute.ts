@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
 
-import { buildAlternates } from "@/lib/i18n/alternates";
+import { buildPageMetadata } from "@/lib/seo/pageMetadata";
 import { toSlugParams } from "@/lib/static-params";
 
 import { getAllPostSlugs, getPost } from "./api";
@@ -26,9 +26,12 @@ export async function getArticleMetadata(type: PostType, slug: string): Promise<
 
   if (!post || post.type !== type || post.slug !== slug) return {};
 
-  return {
+  return buildPageMetadata({
+    locale,
     title: post.title,
     description: post.excerpt,
-    alternates: buildAlternates(locale, (language) => getPostHref(post.type, post.slugs[language])),
-  };
+    image: post.image,
+    publishedAt: post.publishedAt,
+    hrefFor: (language) => getPostHref(post.type, post.slugs[language]),
+  });
 }
