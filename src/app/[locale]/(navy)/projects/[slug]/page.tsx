@@ -65,7 +65,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <ProjectVisual project={project} />
       <ProjectStory project={project} />
       <ProjectResults project={project} />
-      <NextProject project={nextProject} />
+      {nextProject && <NextProject project={nextProject} />}
     </>
   );
 }

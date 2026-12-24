@@ -7,11 +7,11 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 import styles from "./Story.module.css";
 
-// The three steps of how a product comes to life, each with its own screen.
-const STEPS: { id: "plan" | "track" | "ship"; visual: ProductMockVariant }[] = [
+// How I work: the three steps from an idea to a running product, each with its own screen.
+const STEPS: { id: "plan" | "build" | "ship"; visual: ProductMockVariant }[] = [
   { id: "plan", visual: "list" },
-  { id: "track", visual: "grid" },
-  { id: "ship", visual: "code" },
+  { id: "build", visual: "code" },
+  { id: "ship", visual: "chart" },
 ];
 
 export function Story() {

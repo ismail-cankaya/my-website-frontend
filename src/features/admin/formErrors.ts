@@ -24,7 +24,7 @@ export const EMPTY_FORM_ERRORS: FormErrors = {
 // Fields the form shows as one box. An error deep inside one
 // ("translations.tr.body.content.3.content.0.text") or on one item ("tags.2")
 // is shown on the whole field ("translations.tr.body", "tags").
-const WHOLE_FIELDS = ["body", "tags", "technologies"];
+const WHOLE_FIELDS = ["body", "tags", "technologies", "items"];
 
 function toWholeField(path: string): string {
   const parts = path.split(".");

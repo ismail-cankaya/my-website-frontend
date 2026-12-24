@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { siteConfig } from "@/config/site";
+
 import { emptyPostContent } from "./postDraft";
 import { updatePostTranslation } from "./postForm";
 
@@ -35,6 +37,6 @@ describe("updatePostTranslation", () => {
     const content = updatePostTranslation(original, "tr", { author: "Ekip" });
 
     expect(content).not.toBe(original);
-    expect(original.translations.tr.author).toBe("");
+    expect(original.translations.tr.author).toBe(siteConfig.name);
   });
 });

@@ -5,6 +5,9 @@
 ## Nasıl çalışır?
 Dil alınır, `getProjects(locale)` ile projeler istenir ve `ProjectGrid`'e verilir. Kart başlıkları `h2`'dir, çünkü sayfada bunların üstünde yalnızca `h1` vardır.
 
+## Phase 7d–7e: kişisel site
+Proje yoksa kısa bir cümle gösterilir.
+
 ## Kullanılan kavramlar
 - **Async Server Component**, **Facade**
 

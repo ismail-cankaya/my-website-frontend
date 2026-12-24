@@ -13,5 +13,8 @@ const locale = useLocale();
 ```
 Sayı biçimi için aktif dil (`%40` / `40%`).
 
+## Phase 7d–7e: kişisel site
+Ölçülmüş sonuç yoksa bölüm görünmez.
+
 ## Bağlantılı dosyalar
 - `ProjectResults.module.css`, `src/components/ui/StatList.tsx`, `SectionHeading.tsx`

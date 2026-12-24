@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
+import { EmptyState } from "@/components/ui/EmptyState";
 
 import { getPosts } from "../api";
 import type { PostType } from "../types";
@@ -19,7 +20,7 @@ export async function PostIndex({ type }: PostIndexProps) {
   const t = await getTranslations(`posts.${type}`);
   const [newestPost, ...olderPosts] = await getPosts(locale, type);
 
-  if (!newestPost) return null;
+  if (!newestPost) return <EmptyState text={t("empty")} />;
 
   return (
     <section className={styles.section}>

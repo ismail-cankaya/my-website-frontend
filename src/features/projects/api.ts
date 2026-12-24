@@ -56,11 +56,14 @@ export async function getProject(
 }
 
 // The project after this one; after the last project it starts again from the first.
+// null when this is the only project.
 export async function getNextProject(
   locale: AppLocale,
   currentId: string,
-): Promise<LocalizedProject> {
+): Promise<LocalizedProject | null> {
   const projects = await getProjects(locale);
+  if (projects.length < 2) return null;
+
   const currentIndex = projects.findIndex((project) => project.id === currentId);
   const nextIndex = (currentIndex + 1) % projects.length;
 

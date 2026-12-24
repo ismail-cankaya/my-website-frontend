@@ -34,6 +34,9 @@ export type PageTheme = "navy" | "sand";
 ```
 Tema yalnızca iki değerden biri olabilir. `theme="dark"` gibi yanlış bir değer derlemede hata verir.
 
+## Phase 7d–7e: kişisel site
+`showNews` ve `footer` dışarıdan gelir (`SiteFrame`).
+
 ## Kullanılan kavramlar
 - **Layout component / Template Method fikri:** Çerçeve sabit, içerik değişken.
 - **Async Server Component**, **Landmarks**, **Skip link**, **Union types**

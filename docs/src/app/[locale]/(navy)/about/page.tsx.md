@@ -1,18 +1,18 @@
 # `src/app/[locale]/(navy)/about/page.tsx`
 
-> **Özet:** Hakkımızda sayfası: `/tr/hakkimizda`, `/en/about`.
+> **Özet:** Hakkımda sayfası: `/tr/hakkimda`, `/en/about`.
 
 ## Ne işe yarar?
-Bölümleri sıraya koyar: başlık → ifade (kaydırdıkça aydınlanan kelimeler) → ilkeler → rakamlar → çalışma biçimi (sabitlenen anlatım) → kapanış çağrısı. Gerçek kişi bilgisi olmadığı için ekip bölümü yoktur; şirket kurulunca eklenecek (plan).
+Bölümleri sıraya koyar: kişi (ad, unvan, bağlantılar, CV, fotoğraf) → tanıtım → ifade (kaydırdıkça aydınlanan kelimeler) → yetkinlikler → zaman çizelgesi → ilkeler → kapanış çağrısı. Panelde doldurulmayan bölümler görünmez.
 
 ## Kod üzerinden açıklama
 ```tsx
 import { ClosingCta } from "@/features/home/components/ClosingCta";
 ```
-Kapanış çağrısı ana sayfadakiyle aynıdır ("Birlikte bir şey inşa edelim" → iletişim). Özellikler birbirini içe aktarmaz; ama **sayfalar** farklı özelliklerin bileşenlerini bir araya getirebilir (ana sayfa da projeler ve yazılar özelliklerini kullanır).
+Kapanış çağrısı ana sayfadakiyle aynıdır ("Birlikte bir şey yapalım" → iletişim). Özellikler birbirini içe aktarmaz; ama **sayfalar** farklı özelliklerin bileşenlerini bir araya getirebilir (ana sayfa da projeler ve yazılar özelliklerini kullanır).
 
-## Phase 7c
-Uydurma rakamlar bölümü (`AboutStats`) kaldırıldı.
+## Phase 7d–7e: kişisel site
+Sayfa profilden beslenir: tanıtım, yetkinlikler, zaman çizelgesi. `AboutIntro` ve `HowWeWork` kaldırıldı.
 
 ## Kullanılan kavramlar
 - **Thin pages**, **Page-level composition**, **Metadata API**

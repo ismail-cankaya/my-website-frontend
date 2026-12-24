@@ -16,6 +16,9 @@ E-posta ve konum **marka dosyasından** gelir; şirket kurulunca yalnızca `site
 - `dl/dt/dd` (**description list**): "ad – değer" çiftleri için doğru HTML. Etiket `dl`'ye değil `section`'a verilir (`dl` üzerinde `aria-label` geçersizdir, Phase 3a dersi).
 - `mailto:` bağlantısı ziyaretçinin e-posta programını açar.
 
+## Phase 7d–7e: kişisel site
+Bilgiler profilden gelir; doldurulmayan gösterilmez. Verilmemiş bir söz olan "iki iş günü" satırı kaldırıldı.
+
 ## Kullanılan kavramlar
 - **Description list (`dl`)**, **Single source of truth (marka bilgisi)**, **`mailto:` bağlantısı**
 

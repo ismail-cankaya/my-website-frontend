@@ -18,6 +18,9 @@ Server Action'da tazeleme, açık sayfayı (panelin formunu) da yeniden çizer. 
 - `/admin` altında olduğu için çerezsiz istek `proxy.ts`'te giriş sayfasına yönlenir; asıl kontrol yine API'dedir.
 - Yalnızca iki sabit etiketten biri boşaltılabilir.
 
+## Phase 7d–7e: kişisel site
+Profil kaydedilince de çağrılır.
+
 ## Kullanılan kavramlar
 - **Route Handler**, **on-demand revalidation**, **cache tag**.
 

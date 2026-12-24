@@ -9,10 +9,10 @@ test.describe("home page", () => {
     const headings = page.getByRole("heading", { level: 2 });
     await expect(headings).toHaveText([
       "Ekiplerin bütün işi tek ekranda.",
-      "Bir fikirden canlı ürüne",
+      "Nasıl çalışıyorum",
       "Projeler",
       "Son yazılar",
-      "Birlikte bir şey inşa edelim.",
+      "Birlikte bir şey yapalım.",
     ]);
   });
 
@@ -20,7 +20,7 @@ test.describe("home page", () => {
     await page.goto("/tr");
 
     // The repeated copies are inert, so only the four real tiles count as links.
-    const strip = page.getByRole("list", { name: "Geliştirdiğimiz projeler" });
+    const strip = page.getByRole("list", { name: "Geliştirdiğim projeler" });
     await expect(strip.getByRole("link")).toHaveCount(4);
     await expect(strip.getByRole("link").first()).toHaveAttribute(
       "href",
@@ -32,7 +32,7 @@ test.describe("home page", () => {
     test.skip(isMobile, "on phones the tiles sit still in a grid");
     await page.goto("/tr");
 
-    const strip = page.getByRole("list", { name: "Geliştirdiğimiz projeler" });
+    const strip = page.getByRole("list", { name: "Geliştirdiğim projeler" });
     const section = page.locator("section").filter({ has: strip });
     const columnOffsets = () =>
       section
@@ -63,7 +63,7 @@ test.describe("home page", () => {
     test.skip(isMobile, "on phones the tiles sit still in a grid");
     await page.goto("/tr");
 
-    const strip = page.getByRole("list", { name: "Geliştirdiğimiz projeler" });
+    const strip = page.getByRole("list", { name: "Geliştirdiğim projeler" });
     const tiles = strip.getByRole("link");
     const pin = page.locator("section").filter({ has: strip }).locator("[data-pin]");
 
@@ -116,7 +116,7 @@ test.describe("home page", () => {
       "/tr/projeler/gorev-takibi",
       "/tr/blog",
       "/tr/blog/monolitten-servislere-gecis",
-      "/tr/hakkimizda",
+      "/tr/hakkimda",
       "/tr/iletisim",
     ]) {
       await page.goto(path);

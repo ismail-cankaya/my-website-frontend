@@ -24,6 +24,9 @@ export const NAVIGATION_ITEMS = [
 ```
 Menüde yalnızca **anahtar** ve **adres** var, görünen metin yok. Metin `messages/*.json`'daki `navigation.projects` anahtarından gelir. Böylece menü sırası tek yerde, çeviriler kendi dosyalarında kalır (**separation of concerns**).
 
+## Phase 7d–7e: kişisel site
+Ad artık İsmail Çankaya. E-posta, konum ve hesaplar buradan çıktı; panelden düzenlenen profile taşındı.
+
 ## Kullanılan kavramlar
 - **Single Source of Truth**, **Configuration as code**, **Twelve-Factor App (config)**, **Separation of concerns**
 

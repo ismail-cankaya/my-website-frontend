@@ -13,13 +13,19 @@ import styles from "./SiteHeader.module.css";
 
 const MOBILE_MENU_ID = "mobile-menu";
 
+type SiteHeaderProps = {
+  showNews: boolean;
+};
+
 // Fixed top bar. Gets thinner (72 -> 56px) and shows a bottom line once the page scrolls.
 // On small screens the menu collapses behind a button.
-export function SiteHeader() {
+export function SiteHeader({ showNews }: SiteHeaderProps) {
   const t = useTranslations("navigation");
   const pathname = usePathname();
   const isScrolled = useScrolled();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const items = NAVIGATION_ITEMS.filter((item) => item.key !== "news" || showNews);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -53,7 +59,7 @@ export function SiteHeader() {
         <Logo homeLabel={t("home")} />
 
         <nav aria-label={t("label")} className={styles.desktopNav}>
-          {NAVIGATION_ITEMS.map((item) => (
+          {items.map((item) => (
             <Link
               key={item.key}
               href={item.href}
@@ -90,7 +96,7 @@ export function SiteHeader() {
         hidden={!isMenuOpen}
       >
         <ul>
-          {[...NAVIGATION_ITEMS, CONTACT_ITEM].map((item) => (
+          {[...items, CONTACT_ITEM].map((item) => (
             <li key={item.key}>
               <Link href={item.href} className={styles.mobileLink} onClick={closeMenu}>
                 {t(item.key)}

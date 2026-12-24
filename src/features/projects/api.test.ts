@@ -89,7 +89,7 @@ describe("projects api", () => {
 
     const next = await getNextProject("tr", "e");
 
-    expect(next.id).toBe("a");
+    expect(next?.id).toBe("a");
   });
 
   it("lists every slug of every language", async () => {

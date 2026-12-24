@@ -47,6 +47,9 @@ Küçük yardımcılar (`post`, `put`) tekrarı önler: her fonksiyon tek satır
 ## Phase 7c
 `markMessage` ve `deleteMessage` eklendi.
 
+## Phase 7d–7e: kişisel site
+`saveProfile` eklendi.
+
 ## Kullanılan kavramlar
 - **Same-origin istek**, **optimistic locking**, **Facade** (bileşenler API'nin ayrıntısını bilmez).
 

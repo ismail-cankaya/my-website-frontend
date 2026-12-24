@@ -1,13 +1,13 @@
 {
   "metadata": {
-    "description": "Geliştirdiğimiz ürünler, mühendislik notlarımız ve şirketten haberler."
+    "description": "İsmail Çankaya’nın kişisel sitesi: geliştirdiğim projeler ve yazılım üzerine notlarım."
   },
   "navigation": {
     "label": "Ana menü",
     "projects": "Projeler",
     "blog": "Blog",
     "news": "Haberler",
-    "about": "Hakkımızda",
+    "about": "Hakkımda",
     "contact": "İletişim",
     "home": "Ana sayfa",
     "openMenu": "Menüyü aç",
@@ -24,20 +24,20 @@
     "privacy": "Gizlilik"
   },
   "home": {
-    "eyebrow": "Yazılım ve ürün geliştirme",
+    "eyebrow": "İsmail Çankaya · Yazılım geliştirici",
     "titleLines": {
-      "first": "Yazılımı,",
-      "second": "ölçeğe göre",
-      "third": "inşa ediyoruz."
+      "first": "Fikirleri,",
+      "second": "çalışan yazılıma",
+      "third": "çeviriyorum."
     },
-    "lead": "Ekiplerin her gün kullandığı ürünleri tasarlıyor, geliştiriyor ve yıllarca ayakta tutuyoruz.",
+    "lead": "Web, mobil ve masaüstü için uygulamalar geliştiriyorum. Burada yaptığım projeleri, aldığım kararları ve öğrendiklerimi paylaşıyorum.",
     "primaryAction": "Projeleri incele",
-    "secondaryAction": "Bize ulaşın",
-    "statement": "Karmaşık problemleri sade ürünlere dönüştürüyoruz. Her projede aynı ilkeyle çalışıyoruz: önce doğru soruyu sor, sonra ölçülebilir, sürdürülebilir ve kullanması keyifli yazılım üret.",
+    "secondaryAction": "Bana yazın",
+    "statement": "Bir projeyi öğrenmenin en iyi yolunun onu baştan sona yapmak olduğuna inanıyorum. Önce sorunu yazıyor, sonra en küçük çalışan hâlini kuruyor ve gerçek kullanımda düzelterek büyütüyorum.",
     "statementSection": {
-      "eyebrow": "Nasıl çalışıyoruz",
-      "side": "Projeler · {from} — {to}",
-      "projectsLabel": "Geliştirdiğimiz projeler",
+      "eyebrow": "Neden yapıyorum",
+      "side": "Projeler · {period}",
+      "projectsLabel": "Geliştirdiğim projeler",
       "action": "Tüm projeler"
     },
     "stats": {
@@ -47,25 +47,25 @@
       "articles": "Blog yazısı"
     },
     "showcase": {
-      "eyebrow": "Öne çıkan ürün",
+      "eyebrow": "Öne çıkan proje",
       "action": "Projeyi incele"
     },
     "story": {
-      "title": "Bir fikirden canlı ürüne",
+      "title": "Nasıl çalışıyorum",
       "plan": {
         "eyebrow": "01 · Planla",
-        "title": "İşleri tek listede topla.",
-        "body": "Ekiplerin bütün görevleri, öncelikleri ve sorumluları tek bir yerde. Kimin neyle uğraştığı her an görünür."
+        "title": "Önce yazarım.",
+        "body": "Koddan önce sorunu, seçenekleri ve kararı kısa bir belgeye dökerim. Neyi neden yaptığım sonradan da okunabilir."
       },
-      "track": {
-        "eyebrow": "02 · İzle",
-        "title": "İlerlemeyi anlık gör.",
-        "body": "Panolar, ekiplerin nerede takıldığını rapor beklemeden gösterir. Kararlar veriye dayanır."
+      "build": {
+        "eyebrow": "02 · Geliştir",
+        "title": "Küçük adımlarla ilerlerim.",
+        "body": "İşi parçalara böler, her parçayı testleriyle birlikte tamamlarım. Bir adım çalışmadan diğerine geçmem."
       },
       "ship": {
-        "eyebrow": "03 · Yayınla",
-        "title": "Tek komutla canlıya al.",
-        "body": "Test, derleme ve yayın tek akışta. Her sürüm izlenebilir, her değişiklik geri alınabilir."
+        "eyebrow": "03 · Kullan",
+        "title": "Kullanır ve düzeltirim.",
+        "body": "Yaptığımı gerçek kullanımda denerim. Aksayan yeri görür, düzeltir ve yeni bir sürüm çıkarırım."
       }
     },
     "featured": {
@@ -73,27 +73,27 @@
       "action": "Tüm projeler"
     },
     "closing": {
-      "title": "Birlikte bir şey inşa edelim.",
-      "lead": "Projeleriniz, iş birliği fikirleriniz ya da sorularınız için bize yazın.",
+      "title": "Birlikte bir şey yapalım.",
+      "lead": "Bir projeniz, bir fikriniz ya da bir sorunuz varsa bana yazın.",
       "action": "İletişime geç"
     }
   },
   "projects": {
     "metaTitle": "Projeler",
-    "metaDescription": "Tasarlayıp geliştirdiğimiz ve yıllarca ayakta tuttuğumuz ürünler.",
+    "metaDescription": "Web, mobil ve masaüstü için geliştirdiğim projeler: neyi, neden ve nasıl yaptım.",
     "eyebrow": "Projeler",
     "titleLines": {
-      "first": "Ekiplerin her gün",
-      "second": "kullandığı ürünler."
+      "first": "Yaptığım",
+      "second": "projeler."
     },
-    "lead": "Her biri gerçek bir sorundan doğdu; tasarımından bakımına kadar bizim elimizden çıktı.",
+    "lead": "Her birinde çözdüğüm sorunu, aldığım kararları ve ortaya çıkan sonucu anlatıyorum.",
     "listLabel": "Proje listesi",
     "cardAction": "İncele",
     "back": "Tüm projeler",
     "facts": {
       "year": "Yıl",
       "platform": "Platform",
-      "role": "Rolümüz",
+      "role": "Rolüm",
       "technologies": "Teknolojiler"
     },
     "story": {
@@ -112,7 +112,8 @@
       "live": "Siteyi aç",
       "download": "İndir",
       "repository": "Kaynak kod"
-    }
+    },
+    "empty": "Projelerim yakında burada olacak."
   },
   "posts": {
     "types": {
@@ -121,27 +122,29 @@
     },
     "blog": {
       "metaTitle": "Blog",
-      "metaDescription": "Mühendislik notlarımız: mimari, performans, tasarım ve test üzerine deneyimler.",
+      "metaDescription": "Yazılım geliştirirken aldığım notlar: denediklerim, kararlarım ve öğrendiklerim.",
       "eyebrow": "Blog",
       "titleLines": {
-        "first": "Yazılım yaparken",
-        "second": "öğrendiklerimiz."
+        "first": "Yaparken",
+        "second": "öğrendiklerim."
       },
-      "lead": "Mimari, performans, tasarım ve test üzerine notlar: denediğimiz ve ölçtüğümüz her şey.",
+      "lead": "Projelerimde karşılaştığım sorunlar, denediğim çözümler ve sonunda işe yarayanlar.",
       "listLabel": "Blog yazıları",
-      "back": "Tüm yazılar"
+      "back": "Tüm yazılar",
+      "empty": "İlk yazım yakında burada olacak."
     },
     "news": {
       "metaTitle": "Haberler",
-      "metaDescription": "Ürün sürümleri, lansmanlar ve şirketten duyurular.",
+      "metaDescription": "Projelerimden yeni sürümler ve duyurular.",
       "eyebrow": "Haberler",
       "titleLines": {
-        "first": "Şirketten",
+        "first": "Projelerimden",
         "second": "son gelişmeler."
       },
-      "lead": "Yeni sürümler, lansmanlar ve duyurular.",
+      "lead": "Yeni sürümler ve duyurular.",
       "listLabel": "Haberler",
-      "back": "Tüm haberler"
+      "back": "Tüm haberler",
+      "empty": "Şu anda haber yok."
     },
     "readingTime": "{minutes} dk okuma",
     "readAction": "Oku",
@@ -156,64 +159,55 @@
     }
   },
   "about": {
-    "metaTitle": "Hakkımızda",
-    "metaDescription": "Uzun ömürlü yazılım üreten küçük ve deneyimli bir ekibiz.",
-    "eyebrow": "Hakkımızda",
-    "titleLines": {
-      "first": "Az sayıda,",
-      "second": "iyi yazılım."
+    "metaTitle": "Hakkımda",
+    "metaDescription": "İsmail Çankaya: kim olduğum, neler yaptığım, eğitimim ve deneyimim.",
+    "eyebrow": "Hakkımda",
+    "lead": "Web, mobil ve masaüstü için uygulamalar geliştiriyorum.",
+    "downloadCv": "Özgeçmişi indir (PDF)",
+    "cvFileName": "ismail-cankaya-ozgecmis.pdf",
+    "statement": "Bir yazılımın değeri ilk günündeki parlaklığıyla değil, zamanla ne kadar rahat değiştirilebildiğiyle ölçülür. Bu yüzden okunabilir kod yazmaya, kararlarımı belgelemeye ve test etmeye önem veriyorum.",
+    "skills": {
+      "title": "Neyle çalışıyorum"
     },
-    "lead": "Küçük ve deneyimli bir ekibiz. Her projeye baştan sona aynı insanlarla ve uzun vadeli düşünerek bakıyoruz.",
-    "statement": "Bir ürünün değeri ilk günündeki parlaklığıyla değil, beşinci yılındaki sağlamlığıyla ölçülür. Bu yüzden her kararı, o ürünün bakımını yıllarca yapacak bir ekibin gözüyle veriyoruz.",
-    "principles": {
-      "title": "İlkelerimiz",
-      "question": {
-        "title": "Önce doğru soru",
-        "body": "Kod yazmadan önce sorunu kullanıcısıyla birlikte tanımlarız. Yanlış soruya verilen en iyi cevap bile işe yaramaz."
-      },
-      "measure": {
-        "title": "Ölçülebilir sonuç",
-        "body": "Her projenin başında başarının ölçüsünü belirleriz. Hız, kullanım ve hata oranı tahminle değil, veriyle konuşulur."
-      },
-      "lasting": {
-        "title": "Uzun ömürlü yazılım",
-        "body": "Okunabilir kod, otomatik testler ve yazılı kararlar. Yarın bu ürüne bakacak kişi de bugün yazan kadar rahat etmeli."
+    "timeline": {
+      "title": "Bugüne kadar",
+      "present": "devam ediyor",
+      "kinds": {
+        "work": "Deneyim",
+        "education": "Eğitim",
+        "competition": "Yarışmalar",
+        "certificate": "Sertifikalar"
       }
     },
-    "process": {
-      "title": "Nasıl çalışıyoruz",
-      "discover": {
-        "eyebrow": "01 · Keşfet",
-        "title": "Sorunu birlikte tanımlarız.",
-        "body": "Kullanıcılarla konuşur, mevcut süreci izler ve neyin ölçüleceğine birlikte karar veririz."
+    "principles": {
+      "title": "İlkelerim",
+      "question": {
+        "title": "Önce doğru soru",
+        "body": "Kod yazmadan önce sorunu tanımlarım. Yanlış soruya verilen en iyi cevap bile işe yaramaz."
       },
-      "build": {
-        "eyebrow": "02 · Geliştir",
-        "title": "Küçük adımlarla ilerleriz.",
-        "body": "Her iki haftada çalışan bir sürüm. Geri bildirim erken gelir, yön erken düzeltilir."
+      "measure": {
+        "title": "Denemeden bitmez",
+        "body": "Bir iş, çalıştığını gördüğümde biter. Tahmin yerine test, ölçüm ve gerçek kullanım."
       },
-      "maintain": {
-        "eyebrow": "03 · Sürdür",
-        "title": "Yayından sonra da buradayız.",
-        "body": "İzleme, güncelleme ve yeni özellikler. Ürün büyüdükçe aynı ekip yanında kalır."
+      "lasting": {
+        "title": "Okunabilir kod",
+        "body": "Kısa fonksiyonlar, açık isimler, yazılı kararlar. Altı ay sonra dönüp bakan kişi de rahat etmeli."
       }
     }
   },
   "contact": {
     "metaTitle": "İletişim",
-    "metaDescription": "Projeleriniz, iş birliği fikirleriniz ve sorularınız için bize yazın.",
+    "metaDescription": "Projeleriniz, fikirleriniz ve sorularınız için bana yazın.",
     "eyebrow": "İletişim",
     "titleLines": {
-      "first": "Birlikte bir şey",
-      "second": "inşa edelim."
+      "first": "Bana",
+      "second": "yazın."
     },
-    "lead": "Projenizi, fikrinizi ya da sorunuzu birkaç cümleyle anlatın. İki iş günü içinde dönüş yapıyoruz.",
+    "lead": "Projenizi, fikrinizi ya da sorunuzu birkaç cümleyle anlatın. Okuyup size döneceğim.",
     "details": {
       "label": "İletişim bilgileri",
-      "email": "E-posta",
-      "location": "Konum",
-      "response": "Yanıt süresi",
-      "responseValue": "İki iş günü"
+      "links": "Diğer kanallar",
+      "location": "Konum"
     },
     "form": {
       "label": "İletişim formu",
@@ -225,7 +219,7 @@
       "honeypot": "Bu alanı boş bırakın",
       "submit": "Gönder",
       "pending": "Gönderiliyor…",
-      "success": "Teşekkürler, mesajınız bize ulaştı. En kısa sürede dönüş yapacağız.",
+      "success": "Teşekkürler, mesajınız bana ulaştı. En kısa sürede döneceğim.",
       "error": "Lütfen işaretli alanları düzeltin.",
       "tooMany": "Kısa sürede çok fazla mesaj gönderildi. Lütfen bir süre sonra tekrar deneyin.",
       "failed": "Mesajınız gönderilemedi. Yazdıklarınız duruyor; lütfen biraz sonra tekrar deneyin.",
@@ -277,6 +271,14 @@
         "title": "Haklarınız",
         "body": "6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 11. maddesine göre hakkınızda hangi bilgilerin tutulduğunu öğrenebilir, düzeltilmesini ya da silinmesini isteyebilirsiniz. İletişim formundan yazmanız yeterlidir."
       }
+    }
+  },
+  "profile": {
+    "linksLabel": "Bağlantılarım",
+    "social": {
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
     }
   }
 }

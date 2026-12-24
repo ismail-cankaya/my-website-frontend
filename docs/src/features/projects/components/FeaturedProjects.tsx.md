@@ -15,6 +15,9 @@ next-intl'in sunucu fonksiyonu; dili `request.ts` üzerinden kök parametreden (
 
 **Neden `features/projects/` altında?** Ana sayfada gösterilse de proje verisini ve proje kartını kullanır; projeye ait bir parçadır. Ana sayfa yalnızca onu yerleştirir.
 
+## Phase 7d–7e: kişisel site
+Öne çıkan proje yoksa bölüm görünmez.
+
 ## Kullanılan kavramlar
 - **Async Server Component**, **Feature-Based Architecture**, **Facade**
 

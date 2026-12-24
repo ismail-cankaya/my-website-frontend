@@ -24,6 +24,9 @@ Bu bloktaki testler JavaScript'i kapalı bir tarayıcıda çalışır. Form yine
 
 **Neden tıklanmıyor?** Buton sayfanın en altındadır. Playwright onu görünür alana kaydırırken yumuşak kaydırma (Lenis) ve `Reveal` animasyonu da çalışır; tıklama hareket eden butonu bazen ıskalıyordu. Ara sıra geçen, ara sıra kalan teste **flaky test** denir ve güveni yok eder. Testin amacı butonun nereye gittiğidir; bu yüzden adres (`href`) doğrudan kontrol edilir. Bağlantıya tıklayıp sayfa değiştirmek zaten başka testlerde denenir.
 
+## Phase 7d–7e: kişisel site
+Beklenen metinler güncellendi.
+
 ## Kullanılan kavramlar
 - **End-to-end testing**, **Progressive enhancement testi**, **Accessibility assertions (`toHaveAccessibleDescription`)**
 

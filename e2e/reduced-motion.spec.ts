@@ -20,14 +20,14 @@ test.describe("reduced motion", () => {
     const stats = page.getByRole("region", { name: "Rakamlarla" });
     await expect(stats.locator("[aria-hidden='true']").last()).toHaveText("4");
 
-    const statement = page.getByText("Karmaşık problemleri sade ürünlere");
+    const statement = page.getByText("Bir projeyi öğrenmenin en iyi yolunun");
     await expect(statement).toHaveCSS("opacity", "1");
   });
 
   test("the film strip is not pinned and shows each project once", async ({ page }) => {
     await page.goto("/tr");
 
-    const strip = page.getByRole("list", { name: "Geliştirdiğimiz projeler" });
+    const strip = page.getByRole("list", { name: "Geliştirdiğim projeler" });
     const section = page.locator("section").filter({ has: strip });
 
     // Pinned, the section is 380vh tall; unpinned, it is only as tall as its content.
@@ -45,7 +45,7 @@ test.describe("reduced motion", () => {
       "/tr",
       "/tr/projeler/gorev-takibi",
       "/tr/blog/monolitten-servislere-gecis",
-      "/tr/hakkimizda",
+      "/tr/hakkimda",
     ]) {
       await page.goto(path);
 

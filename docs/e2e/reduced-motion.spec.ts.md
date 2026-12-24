@@ -41,6 +41,9 @@ Sayfadaki **bütün** hareketli elementler tek seferde kontrol edilir: hiçbiri 
 ## Phase 7c
 Rakamlar artık yayındaki içerikten sayılır; test son rakamın (örnek içerikteki blog yazısı sayısı) doğru yazıldığını denetler.
 
+## Phase 7d–7e: kişisel site
+Beklenen metin ve hakkımda adresi güncellendi.
+
 ## Kullanılan kavramlar
 - **Regression test**, **Media feature emulation**, **Computed style**
 

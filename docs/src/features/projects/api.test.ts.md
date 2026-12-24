@@ -9,5 +9,8 @@
 
 Facade'ın sözünü (davranışını) kayıt altına alır: **contract test**.
 
+## Phase 7d–7e: kişisel site
+`next` boş olabilir.
+
 ## Bağlantılı dosyalar
 - `api.ts`

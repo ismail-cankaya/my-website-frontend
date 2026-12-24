@@ -15,6 +15,8 @@ export async function FeaturedProjects() {
   const t = await getTranslations("home.featured");
   const projects = await getFeaturedProjects(locale);
 
+  if (projects.length === 0) return null;
+
   return (
     <section className={styles.section}>
       <Container>

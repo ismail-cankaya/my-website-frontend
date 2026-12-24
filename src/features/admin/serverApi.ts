@@ -7,6 +7,7 @@ import type {
   AdminMessage,
   AdminPost,
   AdminPostSummary,
+  AdminProfile,
   AdminProject,
   AdminProjectSummary,
   AdminUser,
@@ -108,4 +109,9 @@ export async function getAdminMessages(page: number, pageSize = 20): Promise<Mes
 export async function getUnreadMessageCount(): Promise<number> {
   const { meta } = await getAdminMessages(1, 1);
   return meta.unread;
+}
+
+/** The profile with both languages; an empty one before the first save. */
+export function getAdminProfile(): Promise<AdminProfile> {
+  return getFromApi<AdminProfile>("/admin/profile");
 }

@@ -30,6 +30,9 @@ const location = isAppLocale(locale) ? siteConfig.location[locale] : siteConfig.
 ## Phase 7c
 Gizlilik bağlantısı eklendi.
 
+## Phase 7d–7e: kişisel site
+Konum ve hesaplar `children` olarak gelir.
+
 ## Kullanılan kavramlar
 - **`"use cache"` directive**, **Cache lifetime**, **Deterministic rendering**
 - **Async Server Component**, **Type narrowing**

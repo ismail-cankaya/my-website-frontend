@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { AboutIntro } from "@/features/about/components/AboutIntro";
 import { AboutStatement } from "@/features/about/components/AboutStatement";
-import { HowWeWork } from "@/features/about/components/HowWeWork";
 import { Principles } from "@/features/about/components/Principles";
 import { ClosingCta } from "@/features/home/components/ClosingCta";
+import { getProfile } from "@/features/profile/api";
+import { Bio } from "@/features/profile/components/Bio";
+import { ProfileIntro } from "@/features/profile/components/ProfileIntro";
+import { Skills } from "@/features/profile/components/Skills";
+import { Timeline } from "@/features/profile/components/Timeline";
 import { buildAlternates } from "@/lib/i18n/alternates";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,14 +22,19 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-// /tr/hakkimizda and /en/about. Ends with the same call to action as the home page.
-export default function AboutPage() {
+// /tr/hakkimda and /en/about. The profile comes from the panel; its empty parts
+// are left out. Ends with the same call to action as the home page.
+export default async function AboutPage() {
+  const profile = await getProfile(await getLocale());
+
   return (
     <>
-      <AboutIntro />
+      <ProfileIntro profile={profile} />
+      <Bio text={profile.bio} />
       <AboutStatement />
+      <Skills groups={profile.skills} />
+      <Timeline entries={profile.timeline} />
       <Principles />
-      <HowWeWork />
       <ClosingCta />
     </>
   );

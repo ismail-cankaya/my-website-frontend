@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { alternates: buildAlternates(locale, () => "/") };
 }
 ```
-**Metadata API:** Next.js bu fonksiyonun sonucunu sayfanın `<head>`'ine yazar. Burada `canonical` ve `hreflang` bağlantıları üretilir. Başlık eklenmez; kök layout'taki varsayılan başlık (`Şirket Adı`) kullanılır.
+**Metadata API:** Next.js bu fonksiyonun sonucunu sayfanın `<head>`'ine yazar. Burada `canonical` ve `hreflang` bağlantıları üretilir. Başlık eklenmez; kök layout'taki varsayılan başlık (`İsmail Çankaya`) kullanılır.
 
 ```tsx
 return (

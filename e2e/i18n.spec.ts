@@ -19,7 +19,7 @@ test.describe("language routing", () => {
     await page.goto("/");
 
     await expect(page).toHaveURL(/\/en$/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("We build");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("I turn ideas");
     await context.close();
   });
 
