@@ -15,14 +15,15 @@ const nextConfig: NextConfig = {
   // (the "Network:" line of `next dev`) load the dev scripts. Without it,
   // React never starts on that address and no animation runs.
   allowedDevOrigins: ["192.168.56.1"],
-  // The browser calls the API at the site's own address (/api/v1/...); the
-  // Next.js server forwards it to Express (Phase 6, same-origin). Read at build time.
   // Do not tell visitors which framework and version the site runs on.
   poweredByHeader: false,
   async headers() {
     // Every page; the API answers under /api with its own headers.
     return [{ source: "/((?!api/).*)", headers: SECURITY_HEADERS }];
   },
+  // The browser calls the API at the site's own address (/api/v1/...); the
+  // Next.js server forwards it to Express (Phase 6, same-origin). Read at build time.
+  // On the live server Caddy does this itself (my-website-backend/deploy/Caddyfile).
   async rewrites() {
     return [{ source: "/api/v1/:path*", destination: `${getApiUrl()}/api/v1/:path*` }];
   },

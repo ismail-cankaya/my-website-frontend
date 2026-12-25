@@ -21,6 +21,9 @@ Server Action'da tazeleme, açık sayfayı (panelin formunu) da yeniden çizer. 
 ## Phase 7d–7e: kişisel site
 Profil kaydedilince de çağrılır.
 
+## Phase 9
+Sitenin açılışında bütün önbelleği boşaltan ayrı bir uç vardır: `src/app/api/refresh/route.ts`.
+
 ## Kullanılan kavramlar
 - **Route Handler**, **on-demand revalidation**, **cache tag**.
 
