@@ -64,6 +64,10 @@ API'ye **sitenin kendi adresinden** ulaşılır: tarayıcı `/api/v1/...` ister,
 
 Komut iki sunucuyu sırayla kendisi açar: API (4100, `npm run e2e:serve`) ve sitenin derlenmiş hâli. Ayrıntı: `docs/playwright.config.ts.md`, `docs/playwright.admin.config.ts.md`.
 
+## Canlı sunucu ve otomatik testler
+
+Site canlıda Docker ile çalışır (`Dockerfile`); derleme ve yayın backend reposundaki `deploy/release.sh` ile yapılır. İşletme kılavuzu: `my-website-docs/operations.md`. Her push'ta GitHub Actions bütün kontrolleri ve uçtan uca testleri çalıştırır (`.github/workflows/ci.yml`).
+
 ## Klasör yapısı
 
 ```

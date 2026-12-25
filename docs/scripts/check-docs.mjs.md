@@ -31,6 +31,9 @@ process.exit(1);
 ```
 Komut satırı programlarında `0` başarı, `0` dışı her değer hata demektir. Husky çıkış kodu `1` görünce commit'i iptal eder.
 
+## Phase 9: uzantısı kod olmayan dosyalar
+`EXTRA_FILES`: `Dockerfile` ve `.github/workflows/ci.yml` için de rehber istenir.
+
 ## Kullanılan kavramlar
 - **Recursion (özyineleme):** Bir fonksiyonun problemi küçülterek kendini çağırması.
 - **Exit code:** Programın işletim sistemine bildirdiği sonuç kodu.

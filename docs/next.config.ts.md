@@ -36,6 +36,9 @@ Bu, **Decorator / Higher-Order Function** fikridir: bir fonksiyon, ayar nesnesin
 ## Phase 8: SEO ve erişilebilirlik
 Güvenlik başlıkları eklendi, `X-Powered-By` kapatıldı.
 
+## Phase 9: canlıda /api/v1
+Canlı sunucuda `/api/v1` isteklerini Caddy doğrudan API'ye iletir; buradaki `rewrites` yalnızca yerelde ve testlerde kullanılır. Next.js ziyaretçinin adresini iletmediği için canlıda bu yol giriş sınırını bozardı.
+
 ## Kullanılan kavramlar
 - **Cache Components / Partial Prerendering (PPR):** Bir sayfanın statik ve dinamik parçalarını ayırıp statik kısmı önceden üretme.
 - **Plugin (eklenti):** Bir aracın davranışını, aracın koduna dokunmadan genişletmek.

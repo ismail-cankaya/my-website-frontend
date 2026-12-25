@@ -17,6 +17,8 @@ const ROOT_FILES = [
   "vitest.setup.ts",
   "playwright.config.ts",
 ];
+// Not code by extension, but worth a guide: they build and test the site.
+const EXTRA_FILES = ["Dockerfile", path.join(".github", "workflows", "ci.yml")];
 const IGNORED_FILES = new Set(["next-env.d.ts"]);
 
 function listFilesRecursively(folder) {
@@ -40,7 +42,9 @@ function getGuidePath(codePath) {
 const codeFiles = [
   ...SCANNED_FOLDERS.flatMap(listFilesRecursively),
   ...ROOT_FILES.filter((file) => existsSync(file)),
-].filter(isCodeFile);
+]
+  .filter(isCodeFile)
+  .concat(EXTRA_FILES.filter((file) => existsSync(file)));
 
 const missingGuides = codeFiles.filter((file) => !existsSync(getGuidePath(file)));
 
